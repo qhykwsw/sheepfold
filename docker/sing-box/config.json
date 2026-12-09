@@ -1,0 +1,26 @@
+{
+  "log": { "level": "warn", "timestamp": true },
+  "dns": { "servers": [{ "type": "local", "tag": "local" }] },
+  "inbounds": [{ "type": "mixed", "tag": "mixed-in", "listen": "0.0.0.0", "listen_port": 2080 }],
+  "outbounds": [{ "type": "direct", "tag": "direct" }],
+  "route": {
+    "rules": [
+      {
+        "domain_suffix": [
+          "substack.com",
+          "dwarkesh.com",
+          "meta.com",
+          "facebook.com",
+          "fbcdn.net",
+          "insider-gaming.com",
+          "kotaku.com",
+          "xiaoheihe.cn",
+          "rawg.io"
+        ],
+        "outbound": "proxy"
+      }
+    ],
+    "final": "direct",
+    "default_domain_resolver": "local"
+  }
+}

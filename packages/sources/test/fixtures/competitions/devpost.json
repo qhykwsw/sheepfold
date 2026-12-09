@@ -1,0 +1,88 @@
+{
+  "hackathons": [
+    {
+      "id": 31808,
+      "title": "#BuildHybridAI 2026",
+      "url": "https://firebasehybridaihackathon.devpost.com/",
+      "open_state": "open",
+      "organization_name": "Google",
+      "submission_period_dates": "Nov 11 - 30, 2026",
+      "prize_amount": "$<span data-currency-value>30,000</span>",
+      "prizes_counts": {
+        "cash": 6,
+        "other": 0
+      },
+      "themes": [
+        {
+          "id": 6,
+          "name": "Machine Learning/AI"
+        },
+        {
+          "id": 26,
+          "name": "Mobile"
+        },
+        {
+          "id": 25,
+          "name": "Web"
+        }
+      ],
+      "invite_only": false
+    },
+    {
+      "id": 32026,
+      "title": "Open Agentic Web Challenge",
+      "url": "https://cognizant-agenticweb.devpost.com/",
+      "open_state": "open",
+      "organization_name": "Cognizant",
+      "submission_period_dates": "Nov 11, 2026 - Jan 11, 2027",
+      "prize_amount": "$<span data-currency-value>10,000</span>",
+      "prizes_counts": {
+        "cash": 3,
+        "other": 1
+      },
+      "themes": [
+        {
+          "id": 6,
+          "name": "Machine Learning/AI"
+        },
+        {
+          "id": 25,
+          "name": "Web"
+        },
+        {
+          "id": 13,
+          "name": "Social Good"
+        }
+      ],
+      "invite_only": false
+    },
+    {
+      "id": 32019,
+      "title": "Hack AI x Stan",
+      "url": "https://hackai-toronto.devpost.com/",
+      "open_state": "upcoming",
+      "organization_name": "Stan",
+      "submission_period_dates": "Dec 05 - 06, 2026",
+      "prize_amount": "$CAD <span data-currency-value>23,000</span>",
+      "prizes_counts": {
+        "cash": 5,
+        "other": 0
+      },
+      "themes": [
+        {
+          "id": 6,
+          "name": "Machine Learning/AI"
+        },
+        {
+          "id": 11,
+          "name": "Productivity"
+        }
+      ],
+      "invite_only": true
+    }
+  ],
+  "meta": {
+    "total_count": 3,
+    "per_page": 40
+  }
+}

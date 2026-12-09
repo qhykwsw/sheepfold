@@ -1,0 +1,19 @@
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/coverage
+.git
+# 部署时写进 private/ 的版本记录不进构建上下文，免得每次部署都重建镜像
+private/*
+!private/worker.ts
+!private/taptap
+.env
+.env.*
+!.env.example
+.secrets
+docker/sing-box/outbound.json
+doc
+AGENTS.md
+CLAUDE.md
+README.md

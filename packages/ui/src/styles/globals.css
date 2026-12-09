@@ -1,0 +1,290 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+@source "../../../apps/**/*.{ts,tsx}";
+@source "../**/*.{ts,tsx}";
+
+@theme inline {
+    --font-heading: var(--font-sans);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-subtle-foreground: var(--subtle-foreground);
+    --color-brand: var(--brand);
+    --color-brand-foreground: var(--brand-foreground);
+    --color-rise: var(--rise);
+    --color-fall: var(--fall);
+    --color-ok: var(--ok);
+    --color-warn: var(--warn);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    /* 字体文件由各自的 layout 引入 */
+    --font-sans: 'Rubik Variable', 'Noto Sans SC Variable', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    /* 像素字只有西文和数字 */
+    --font-pixel: 'Silkscreen', 'Rubik Variable', ui-monospace, monospace;
+    --color-lcd: var(--lcd);
+    --color-wash: var(--wash);
+    --color-pop: var(--pop);
+    --color-brand-deep: var(--brand-deep);
+    --shadow-hard-sm: 3px 3px 0 var(--foreground);
+    --shadow-hard: 4px 4px 0 var(--foreground);
+    --shadow-hard-lg: 6px 6px 0 var(--foreground);
+    --shadow-hard-xl: 8px 8px 0 var(--foreground);
+    --animate-blink: blink 1s steps(1) infinite;
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+}
+
+:root {
+    --background: #efefef;
+    --foreground: #1d1c18;
+    --card: #ffffff;
+    --card-foreground: #1d1c18;
+    --popover: #ffffff;
+    --popover-foreground: #1d1c18;
+    --primary: #1d1c18;
+    --primary-foreground: #ffffff;
+    --secondary: #e4e2da;
+    --secondary-foreground: #1d1c18;
+    --muted: #e4e2da;
+    --muted-foreground: #55534c;
+    --subtle-foreground: #858279;
+    --accent: #fff3cc;
+    --accent-foreground: #1d1c18;
+    --destructive: #d2321c;
+    --border: #d9d6cc;
+    --input: #1d1c18;
+    --ring: #7b3ff2;
+    --brand: #ffc833;
+    --brand-foreground: #1d1c18;
+    --brand-deep: #f2ae00;
+    --rise: #e5432a;
+    --fall: #12864a;
+    --ok: #12864a;
+    --warn: #a86400; /* 明黄做文字读不清，留意用深琥珀 */
+    --lcd: #d2cfc3;
+    --wash: #fff3cc;
+    --pop: #7b3ff2;
+    --chart-1: #1d1c18;
+    --chart-2: #55534c;
+    --chart-3: #858279;
+    --chart-4: #aeaba1;
+    --chart-5: #d2cfc3;
+    --radius: 0.75rem;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #1d1c18;
+    --sidebar-primary: #1d1c18;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #fff3cc;
+    --sidebar-accent-foreground: #1d1c18;
+    --sidebar-border: #1d1c18;
+    --sidebar-ring: #7b3ff2;
+    color-scheme: light;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    }
+}
+
+::selection {
+    background: var(--brand);
+    color: var(--foreground);
+}
+
+:focus-visible {
+    outline: 3px solid var(--pop);
+    outline-offset: 3px;
+}
+/* 放在层外面，才盖得住 typography 插件自带的颜色 */
+.prose {
+    --tw-prose-body: var(--foreground);
+    --tw-prose-headings: var(--foreground);
+    --tw-prose-lead: var(--muted-foreground);
+    --tw-prose-links: var(--foreground);
+    --tw-prose-bold: var(--foreground);
+    --tw-prose-counters: var(--subtle-foreground);
+    --tw-prose-bullets: var(--subtle-foreground);
+    --tw-prose-hr: var(--border);
+    --tw-prose-quotes: var(--foreground);
+    --tw-prose-quote-borders: var(--foreground);
+    --tw-prose-captions: var(--subtle-foreground);
+    --tw-prose-code: var(--foreground);
+    --tw-prose-pre-code: var(--foreground);
+    --tw-prose-pre-bg: var(--muted);
+    --tw-prose-th-borders: var(--input);
+    --tw-prose-td-borders: var(--border);
+    font-size: 1.0625rem;
+    line-height: 1.9;
+}
+
+@utility frame-sm {
+  --hard: 3px;
+  border: 2px solid var(--foreground);
+  border-radius: 14px;
+  background-color: var(--card);
+  box-shadow: var(--hard) var(--hard) 0 var(--foreground);
+}
+
+@utility frame {
+  --hard: 4px;
+  border: 2.5px solid var(--foreground);
+  border-radius: 20px;
+  background-color: var(--card);
+  box-shadow: var(--hard) var(--hard) 0 var(--foreground);
+}
+
+@utility frame-lg {
+  --hard: 6px;
+  border: 3px solid var(--foreground);
+  border-radius: 26px;
+  background-color: var(--card);
+  box-shadow: var(--hard) var(--hard) 0 var(--foreground);
+}
+
+@utility press {
+  transition:
+    transform 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: calc(var(--hard, 3px) + 2px) calc(var(--hard, 3px) + 2px) 0 var(--foreground);
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--foreground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
+
+@utility hl {
+  background-image: linear-gradient(var(--brand), var(--brand));
+  background-size: 0 100%;
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-size 180ms ease;
+
+  &:hover {
+    background-size: 100% 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* 关掉抗锯齿才是一格一格的 */
+@utility pixel {
+  font-family: var(--font-pixel);
+  -webkit-font-smoothing: none;
+  letter-spacing: 0;
+}
+
+@utility dither-25 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%231D1C18'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%231D1C18'/%3E%3C/svg%3E");
+  background-size: 4px 4px;
+  image-rendering: pixelated;
+}
+
+@utility dither-25-lg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%231D1C18'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%231D1C18'/%3E%3C/svg%3E");
+  background-size: 8px 8px;
+  image-rendering: pixelated;
+}
+
+@utility dither-50 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%231D1C18'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%231D1C18'/%3E%3C/svg%3E");
+  background-size: 2px 2px;
+  image-rendering: pixelated;
+}
+
+@utility dither-50-lg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'%3E%3Crect width='1' height='1' fill='%231D1C18'/%3E%3Crect x='1' y='1' width='1' height='1' fill='%231D1C18'/%3E%3C/svg%3E");
+  background-size: 4px 4px;
+  image-rendering: pixelated;
+}
+
+@utility dither-75-lg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' fill='%231D1C18' d='M0 0h4v4H0zM0 0h1v1H0zM2 2h1v1H2z'/%3E%3C/svg%3E");
+  background-size: 8px 8px;
+  image-rendering: pixelated;
+}
+
+@utility rule-dots {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--foreground) 38%, transparent) 50%,
+    transparent 0
+  );
+  background-size: 4px 2px;
+  background-repeat: repeat-x;
+  background-position: top left;
+}
+
+@utility link-ul {
+  text-decoration-color: var(--brand-deep);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+
+  &:hover {
+    text-decoration-line: underline;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "@sheepfold/web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3000",
+    "typecheck": "next typegen && tsc -p ."
+  },
+  "dependencies": {
+    "@date-fns/tz": "catalog:",
+    "@fontsource-variable/noto-sans-sc": "catalog:",
+    "@fontsource-variable/rubik": "catalog:",
+    "@fontsource/silkscreen": "catalog:",
+    "@sheepfold/db": "workspace:*",
+    "@sheepfold/domain": "workspace:*",
+    "@sheepfold/queue": "workspace:*",
+    "@sheepfold/ui": "workspace:*",
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-table": "catalog:",
+    "date-fns": "catalog:",
+    "lucide-react": "catalog:",
+    "next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-markdown": "catalog:",
+    "recharts": "catalog:",
+    "remark-gfm": "catalog:"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "catalog:",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:"
+  }
+}

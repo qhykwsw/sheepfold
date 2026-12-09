@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+packages/db/drizzle/
+# shadcn CLI 生成的源码保持上游格式，便于日后对比和覆盖更新
+packages/ui/src/components/
+packages/ui/src/hooks/
+packages/ui/src/styles/
+# Claude 桌面端的 worktree：不忽略的话，在根目录格式化会改到别的会话正在用的文件
+.claude/

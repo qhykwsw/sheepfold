@@ -1,0 +1,185 @@
+name: sheepfold
+
+x-app-env: &app-env
+  DATABASE_URL: postgres://sheepfold:sheepfold@postgres:5432/sheepfold
+  RSSHUB_BASE_URL: http://rsshub:1200
+  WECHAT_RSS_BASE_URL: http://we-mp-rss:8001
+  LOG_LEVEL: info
+  TZ: Asia/Shanghai
+  SEC_CONTACT_EMAIL: ${SEC_CONTACT_EMAIL:-}
+  HTTP_PROXY: ${SHEEPFOLD_HTTP_PROXY:-}
+  HTTPS_PROXY: ${SHEEPFOLD_HTTP_PROXY:-}
+  NO_PROXY: localhost,127.0.0.1,postgres,rsshub,we-mp-rss${SHEEPFOLD_NO_PROXY:+,}${SHEEPFOLD_NO_PROXY:-}
+
+x-llm-env: &llm-env
+  LLM_BASE_URL: ${LLM_BASE_URL:-}
+  LLM_API_KEY_FILE: /run/llm-key/key
+  LLM_API_KEY: ${LLM_API_KEY:-}
+  LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-deepseek-flash}
+  LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-text-embedding-v4}
+
+services:
+  postgres:
+    build: ./docker/postgres
+    image: sheepfold/postgres:17
+    restart: unless-stopped
+    command:
+      - postgres
+      - -c
+      - shared_buffers=${POSTGRES_SHARED_BUFFERS:-1GB}
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+    # 并行查询用 /dev/shm，Docker 默认的 64MB 不够
+    shm_size: 256mb
+    environment:
+      POSTGRES_USER: sheepfold
+      POSTGRES_PASSWORD: sheepfold
+      POSTGRES_DB: sheepfold
+    ports:
+      # 用 5433：开发机本机的 Postgres 也是 5433，两边的连接串一样
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U sheepfold -d sheepfold']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  proxy:
+    image: ghcr.io/sagernet/sing-box:v1.13.11
+    restart: unless-stopped
+    command: ['run', '-c', '/etc/sing-box/config.json', '-c', '/etc/sing-box/outbound.json']
+    volumes:
+      - ./docker/sing-box/config.json:/etc/sing-box/config.json:ro
+      - ./docker/sing-box/outbound.json:/etc/sing-box/outbound.json:ro
+    ports:
+      - '127.0.0.1:2080:2080'
+
+  # 带浏览器的镜像：B 站排行等路由要用浏览器先取 Cookie 才拿得到数据，普通镜像会报 Playwright 找不到浏览器
+  rsshub:
+    image: diygod/rsshub:chromium-bundled
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PROXY_URI: ${SHEEPFOLD_HTTP_PROXY:-}
+      CACHE_TYPE: memory
+      CACHE_EXPIRE: 300
+      TWITTER_AUTH_TOKEN: ${TWITTER_AUTH_TOKEN:-}
+    ports:
+      - '127.0.0.1:1200:1200'
+
+  we-mp-rss:
+    image: ghcr.io/rachelos/we-mp-rss:latest
+    restart: unless-stopped
+    environment:
+      SECRET_KEY: ${WEMP_SECRET_KEY:?在 .env 配置 WEMP_SECRET_KEY}
+      ENABLE_JOB: 'True'
+      # 公众平台的文章列表接口持续返回 200013，只能走微信读书通道
+      GATHER.MODEL: weread_mp
+      GATHER.CONTENT_AUTO_CHECK: 'False'
+      RSS_FULL_CONTEXT: 'True'
+      TZ: Asia/Shanghai
+    ports:
+      - '127.0.0.1:8001:8001'
+    volumes:
+      - we-mp-rss-data:/app/data
+
+  weread-renewal:
+    image: ghcr.io/rachelos/we-mp-rss:latest
+    restart: unless-stopped
+    # 和 we-mp-rss 的 start.sh 一样先激活镜像里的 Python 环境
+    entrypoint:
+      [
+        'bash',
+        '-c',
+        'source "/app/env_$$(uname -m)/bin/activate" && exec python3 -u /renew/renew_weread.py',
+      ]
+    environment:
+      TZ: Asia/Shanghai
+      RENEW_INTERVAL_MINUTES: '60'
+    volumes:
+      - we-mp-rss-data:/app/data
+      - ./docker/we-mp-rss:/renew:ro
+    depends_on: [we-mp-rss]
+
+  migrate:
+    profiles: [app]
+    build: { context: ., dockerfile: docker/app/Dockerfile, target: worker }
+    image: sheepfold/app-worker
+    environment: *app-env
+    command: ['pnpm', '--filter', '@sheepfold/db', 'exec', 'tsx', 'src/migrate.ts']
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  worker:
+    profiles: [app]
+    image: sheepfold/app-worker
+    restart: unless-stopped
+    environment:
+      <<: [*app-env, *llm-env]
+      WEMP_ADMIN_PASSWORD: ${WEMP_ADMIN_PASSWORD:-}
+      ARTIFICIAL_ANALYSIS_API_KEY: ${ARTIFICIAL_ANALYSIS_API_KEY:-}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      RAWG_API_KEY: ${RAWG_API_KEY:-}
+      TWITTER_AUTH_TOKEN: ${TWITTER_AUTH_TOKEN:-}
+      WECHAT_REFRESH_PAUSED_UNTIL: ${WECHAT_REFRESH_PAUSED_UNTIL:-}
+      DEMO_DATABASE_URL: ${DEMO_DATABASE_URL:-}
+      DEMO_RETENTION_DAYS: ${DEMO_RETENTION_DAYS:-60}
+      SHEEPFOLD_FULL_TEXT: ${SHEEPFOLD_FULL_TEXT:-1}
+    volumes:
+      # 挂整个目录：轮换工具 rename 替换 key 文件，单文件挂载看不到新文件；不自动建目录，免得以 root 建出轮换工具写不进的目录
+      - type: bind
+        source: ${LLM_KEY_DIR:-./.secrets/llm}
+        target: /run/llm-key
+        read_only: true
+        bind: { create_host_path: false }
+    stop_grace_period: 40s
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      rsshub: { condition: service_started }
+      proxy: { condition: service_started }
+
+  admin:
+    profiles: [app]
+    build: { context: ., dockerfile: docker/app/Dockerfile, target: admin }
+    image: sheepfold/app-admin
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      WEMP_ADMIN_PASSWORD: ${WEMP_ADMIN_PASSWORD:-}
+      WECHAT_RSS_PUBLIC_URL: ${WECHAT_RSS_PUBLIC_URL:-}
+    ports:
+      - '127.0.0.1:3100:3100'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  api:
+    profiles: [app]
+    image: sheepfold/app-worker
+    restart: unless-stopped
+    environment:
+      <<: *app-env
+      API_HOST: 0.0.0.0
+      SITE_URL: ${SITE_URL:-http://127.0.0.1:3000}
+    command: ['pnpm', '--filter', '@sheepfold/api', 'start']
+    ports:
+      - '127.0.0.1:3200:3200'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+  web:
+    profiles: [app]
+    build: { context: ., dockerfile: docker/app/Dockerfile, target: web }
+    image: sheepfold/app-web
+    restart: unless-stopped
+    environment: *app-env
+    ports:
+      # 只绑本机，别的设备经 Tailscale Serve 访问
+      - '127.0.0.1:3000:3000'
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+
+volumes:
+  postgres-data:
+  we-mp-rss-data:

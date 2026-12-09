@@ -1,0 +1,163 @@
+# 领域：AI。文件名就是领域的 slug（ai）。改完运行 pnpm db:seed 同步；字段说明见 packages/domain/src/config.ts 和 entity.ts。
+# - description、importance：交给模型判断条目是否属于这个领域、打重要度。
+# - brief：每日简报里这一节的条数上限，写 false 表示不进简报。
+# - entities：关注对象（公司、人物、作品等）。accounts 里的账号按平台自动生成信源：hf、sec、bsky、youtube、bilibili 各生成一个，
+#   hk、cn 汇成这个领域的港股、A 股公告信源；x 汇进采集账号的关注名单（自动关注），wechat 没写 feedId 时自动搜索订阅。
+#   组织（organization）的账号发的内容算官方发布。aliases 用来在综合信源的标题里认出它，名称本身也要写进来才会匹配。
+# - xAccounts：不是关注对象、但要关注的 X 账号（KOL、记者、爆料人），帖子交给模型判断领域。
+# - sources：专属信源，条目直接属于这个领域；同时属于多个领域的写 domains，模型只在这几个领域里选。
+
+name: AI
+order: 1
+description: |
+  人工智能的技术、产品与产业：大模型和多模态模型的发布与评测，智能体和 AI 应用，AI 芯片与算力，开源模型与工具，AI 研究进展，AI 公司的融资、合作、人事与财报，各国的 AI 政策与监管。只是顺带用了 AI 的营销内容不算。
+importance: |
+  - 90 以上：头部实验室发布旗舰模型或重大产品，改变格局的研究突破，重大 AI 政策或监管出台，数十亿美元级的并购或融资
+  - 70–89：新模型或重要版本，有分量的研究、评测或数据，主要公司的重要合作、人事变动和财报
+  - 40–69：一般产品更新、工具发布、观点评论、常规研究论文
+  - 40 以下：营销软文、活动预告、重复转载、与 AI 关系很弱的内容
+brief:
+  limit: 5
+entities:
+  - slug: openai
+    name: OpenAI
+    kind: organization
+    tier: S
+    aliases:
+      - OpenAI
+      - ChatGPT
+    accounts:
+      x:
+        - OpenAI
+        - OpenAIDevs
+        - OpenAINewsroom
+  - slug: deepseek
+    name: DeepSeek
+    kind: organization
+    tier: S
+    aliases:
+      - DeepSeek
+      - 深度求索
+    accounts:
+      x:
+        - deepseek_ai
+      hf: deepseek-ai
+  - slug: zhipu
+    name: 智谱
+    kind: organization
+    tier: S
+    aliases:
+      - 智谱
+      - GLM
+      - Z.ai
+    accounts:
+      x:
+        - Zai_org
+      hf: zai-org
+      hk: '02513'
+  - slug: nvidia
+    name: NVIDIA
+    kind: organization
+    earningsSegment: 数据中心
+    aliases:
+      - NVIDIA
+      - 英伟达
+    accounts:
+      x:
+        - NVIDIAAI
+        - NVIDIAGeForce
+      sec: '0001045810'
+      us: NVDA
+  - slug: iflytek
+    name: 科大讯飞
+    kind: organization
+    aliases:
+      - 科大讯飞
+      - iFLYTEK
+    accounts:
+      cn:
+        code: '002230'
+        orgId: '9900004565'
+  - slug: andrej-karpathy
+    name: Andrej Karpathy
+    kind: person
+    aliases:
+      - Karpathy
+    accounts:
+      x:
+        - karpathy
+xAccounts:
+  - handle: ArtificialAnlys
+    name: Artificial Analysis
+    note: 模型评测榜单
+  - handle: testingcatalog
+    name: TestingCatalog
+    note: 产品灰度和新功能爆料
+sources:
+  - slug: openai-news
+    name: OpenAI News
+    type: official
+    tier: S
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: rss
+      url: https://openai.com/news/rss.xml
+  - slug: anthropic-news
+    name: Anthropic News
+    type: official
+    tier: S
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: rsshub
+      route: /anthropic/news
+    notes: 官网没有 RSS，经 RSSHub。
+  - slug: hf-daily-papers
+    name: Hugging Face Daily Papers
+    type: research
+    tier: A
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: json
+      url: https://huggingface.co/api/daily_papers?limit=50
+      itemsPath: $[*]
+      fields:
+        id: $.paper.id
+        title: $.title
+        url:
+          path: $.paper.id
+          prefix: https://huggingface.co/papers/
+        publishedAt:
+          path: $.publishedAt
+          format: iso
+        summary: $.summary
+    notes: 直接用官方 JSON，比 RSSHub /huggingface/daily-papers 少一跳；$.paper.upvotes 可作讨论度。
+  - slug: cac-wxfb
+    name: 网信办：网信发布（含生成式 AI 备案公告）
+    type: government
+    tier: S
+    language: zh
+    intervalMinutes: 360
+    config:
+      kind: html
+      url: https://www.cac.gov.cn/wxzw/wxfb/A093702index_1.htm
+      itemSelector: '#loadingInfoPage li'
+      fields:
+        title:
+          selector: h5 a
+        url:
+          selector: h5 a
+          attr: href
+    notes: 生成式人工智能服务备案公告发在这个栏目，备案名单多在附件里。
+  - slug: jiqizhixin
+    name: 机器之心（公众号）
+    type: media
+    tier: A
+    language: zh
+    intervalMinutes: 360
+    config:
+      kind: wechat
+      feedId: MP_WXS_3073282833
+    notes: AI 头部媒体，网站拦截脚本请求，改经 we-mp-rss 抓公众号

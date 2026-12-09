@@ -1,0 +1,74 @@
+# 综合信源：不属于任何一个领域、什么内容都有的信源（热榜、综合媒体、X 时间线等）。
+# 它们的条目逐条判断属于哪些领域，不属于任何领域的只保留标题和摘要存档，不进快讯、事件、简报，也不进搜索。
+# 字段说明见 packages/domain/src/source.ts 的 SourceSeed；改完运行 pnpm db:seed 同步。
+sources:
+  - slug: leiphone
+    name: 雷峰网
+    type: media
+    tier: B
+    language: zh
+    intervalMinutes: 30
+    config:
+      kind: rss
+      url: https://www.leiphone.com/feed
+    notes: AI 产业与融资报道多。
+  - slug: hn-front-page
+    name: Hacker News 首页
+    type: hotlist
+    tier: B
+    language: en
+    intervalMinutes: 30
+    config:
+      kind: json
+      url: https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50
+      itemsPath: $.hits[*]
+      fields:
+        id: $.objectID
+        title: $.title
+        url:
+          path: $.objectID
+          prefix: https://news.ycombinator.com/item?id=
+        publishedAt:
+          path: $.created_at_i
+          format: unix
+        author: $.author
+    notes: url 用 HN 讨论页（Ask HN 没有外链）；原文链接在 $.url，讨论度看 $.points 和 $.num_comments。
+  - slug: github-trending
+    name: GitHub Trending
+    type: hotlist
+    tier: B
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: html
+      url: https://github.com/trending
+      itemSelector: article.Box-row
+      fields:
+        title:
+          selector: h2 a
+        url:
+          selector: h2 a
+          attr: href
+        summary:
+          selector: p
+    notes: 没有官方 API，抓 Trending 页面。
+  - slug: bilibili-game-ranking
+    name: B 站游戏区排行
+    type: hotlist
+    tier: C
+    language: zh
+    intervalMinutes: 360
+    config:
+      kind: rsshub
+      route: /bilibili/ranking/game
+    notes: 游戏区近 3 天排行前 100，独立游戏专栏的 B 站播放取自这里。RSSHub 要用带浏览器的镜像（compose 里的 chromium-bundled）。
+  - slug: x-following
+    name: X
+    type: social
+    tier: A
+    language: en
+    intervalMinutes: 30
+    config:
+      kind: rsshub
+      route: /twitter/home_latest
+    notes: 采集账号的关注时间线。关注名单是各领域配置里关注对象的 x 账号加 xAccounts，worker 每天自动关注新加的账号；关注对象自己发的帖子直接归进它的领域。需要 .env 的 TWITTER_AUTH_TOKEN。

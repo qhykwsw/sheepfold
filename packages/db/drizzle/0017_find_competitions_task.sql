@@ -1,0 +1,1 @@
+ALTER TYPE "public"."agent_task_kind" ADD VALUE 'find_competitions';

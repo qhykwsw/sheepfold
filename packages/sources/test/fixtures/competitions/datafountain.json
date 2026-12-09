@@ -1,0 +1,93 @@
+{
+  "cmpt": {
+    "competitions": [
+      {
+        "id": 1169,
+        "title": "AI新睿人才“星探计划”",
+        "subTitle": " ",
+        "startTime": "2026-04-06T16:00:00.000Z",
+        "endTime": "2026-08-31T15:59:59.000Z",
+        "state": "OUT_SERVICE",
+        "isOpenSignup": 1,
+        "isRedance": 0,
+        "reward": "90000",
+        "rewardType": 1,
+        "typeLabel": "智能算法",
+        "tags": [
+          {
+            "id": 21,
+            "nameCn": "图像分割"
+          }
+        ],
+        "organizers": [
+          {
+            "id": 292,
+            "name": " 烟台睿创微纳技术股份有限公司",
+            "role": 1,
+            "roleName": "主办单位"
+          }
+        ]
+      },
+      {
+        "id": 1061,
+        "title": "数字信任赛道（香港赛区）",
+        "subTitle": "基于区块链、数字身份、密码学等技术，提交产品服务或解决方案。",
+        "startTime": "2024-10-24T16:00:00.000Z",
+        "endTime": "2025-03-05T15:59:59.000Z",
+        "state": "OUT_SERVICE",
+        "isOpenSignup": 0,
+        "isRedance": 0,
+        "reward": "15.5万港元",
+        "rewardType": 2,
+        "typeLabel": "方案应用",
+        "tags": [
+          {
+            "id": 410,
+            "nameCn": "区块链"
+          },
+          {
+            "id": 447,
+            "nameCn": "人工智能"
+          }
+        ],
+        "organizers": [
+          {
+            "id": 282,
+            "name": "中国互联网协会",
+            "role": 1,
+            "roleName": "主办单位"
+          },
+          {
+            "id": 252,
+            "name": "香港Web3.0协会",
+            "role": 1,
+            "roleName": "主办单位"
+          }
+        ]
+      },
+      {
+        "id": 993,
+        "title": "城市人口分析与预测",
+        "subTitle": "参赛者具备数据分析、统计建模、机器学习等相关领域的知识和技能。同时，参赛者还需要有良好的数据理解能力和创新思维，能够利用历史数据挖掘人口发展规律，并将其应用到未来的预测和决策中。",
+        "startTime": "2023-09-24T16:00:00.000Z",
+        "endTime": "2023-12-31T15:59:59.000Z",
+        "state": "IN_SERVICE",
+        "isOpenSignup": 0,
+        "isRedance": 1,
+        "reward": "50000",
+        "rewardType": 1,
+        "typeLabel": "智能算法",
+        "tags": [],
+        "organizers": [
+          {
+            "id": 4,
+            "name": "中国计算机学会",
+            "role": 1,
+            "roleName": "主办单位"
+          }
+        ]
+      }
+    ],
+    "total": 370
+  }
+}

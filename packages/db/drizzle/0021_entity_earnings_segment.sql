@@ -1,0 +1,1 @@
+ALTER TABLE "entities" ADD COLUMN "earnings_segment" text;

@@ -1,0 +1,6 @@
+#!/bin/sh
+# 用 node 加载 tsx 单进程运行：tsx 命令另起的子进程打不开调用方传来的文件描述符（如 --config <(...)），会一直卡住
+root=$(cd "$(dirname "$0")/.." && pwd)
+exec node --use-env-proxy --env-file-if-exists="$root/.env" \
+  --import "$root/apps/agent-runner/node_modules/tsx/dist/loader.mjs" \
+  "$root/apps/agent-runner/src/cli.ts" "$@"

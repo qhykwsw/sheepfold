@@ -1,0 +1,772 @@
+{
+  "response": {
+    "metadata": {
+      "total_matching_records": 11,
+      "start": 0,
+      "count": 11
+    },
+    "ids": [
+      {
+        "appid": 10
+      },
+      {
+        "appid": 730
+      },
+      {
+        "appid": 201270
+      },
+      {
+        "appid": 1145360
+      },
+      {
+        "appid": 2868840
+      },
+      {
+        "appid": 4529420
+      },
+      {
+        "appid": 5113550
+      },
+      {
+        "appid": 5113930
+      },
+      {
+        "appid": 5114950
+      },
+      {
+        "appid": 5159870
+      },
+      {
+        "appid": 5175310
+      }
+    ],
+    "store_items": [
+      {
+        "item_type": 0,
+        "id": 10,
+        "success": 1,
+        "visible": true,
+        "name": "Counter-Strike",
+        "store_url_path": "app/10/CounterStrike",
+        "appid": 10,
+        "type": 0,
+        "related_items": {
+          "provides_engine_appid": [70]
+        },
+        "tagids": [
+          19, 1663, 3859, 1774, 1693, 5711, 3839, 3878, 1708, 6691, 5055, 1775, 3916, 4168, 9,
+          97070, 1662, 5154, 7743, 14720
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 170967,
+            "percent_positive": 96,
+            "review_score": 9,
+            "review_score_label": "好评如潮"
+          },
+          "summary_language_specific": {
+            "review_count": 7981,
+            "percent_positive": 94,
+            "review_score": 8,
+            "review_score_label": "特别好评"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Valve",
+              "creator_clan_account_id": 4
+            }
+          ],
+          "developers": [
+            {
+              "name": "Valve",
+              "creator_clan_account_id": 4
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 973065600
+        },
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "steamos_linux": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 2,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 2
+        },
+        "best_purchase_option": {
+          "packageid": 7,
+          "purchase_option_name": "Counter-Strike: Condition Zero",
+          "final_price_in_cents": "3500",
+          "formatted_final_price": "¥35.00",
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 2,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 730,
+        "success": 1,
+        "visible": true,
+        "name": "Counter-Strike 2",
+        "store_url_path": "app/730/CounterStrike_2",
+        "appid": 730,
+        "type": 0,
+        "is_free": true,
+        "related_items": {
+          "provides_engine_appid": [730]
+        },
+        "tagids": [
+          1663, 1774, 3859, 3878, 19, 5711, 5055, 1708, 3839, 1775, 3843, 1685, 9, 4168, 1678, 4202,
+          4026, 4175, 1734, 1669
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 10007237,
+            "percent_positive": 85,
+            "review_score": 8,
+            "review_score_label": "特别好评"
+          },
+          "summary_language_specific": {
+            "review_count": 1424991,
+            "percent_positive": 88,
+            "review_score": 8,
+            "review_score_label": "特别好评"
+          },
+          "counts_all_purchases": true
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Valve",
+              "creator_clan_account_id": 4
+            }
+          ],
+          "developers": [
+            {
+              "name": "Valve",
+              "creator_clan_account_id": 4
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1505494800
+        },
+        "platforms": {
+          "windows": true,
+          "steamos_linux": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 2,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 1,
+          "steam_machine_compat_category": 2
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 201270,
+        "success": 1,
+        "visible": true,
+        "name": "全面战争：幕府将军2",
+        "store_url_path": "app/34330/全面战争幕府将军2",
+        "appid": 34330,
+        "type": 0,
+        "related_items": {
+          "demo_appid": [34350],
+          "demos": [
+            {
+              "appid": 34350,
+              "show_above_purchase": false
+            }
+          ]
+        },
+        "tagids": [
+          9, 3987, 1741, 1676, 4364, 1708, 4182, 3859, 10617, 3813, 4168, 6310, 1688, 1685, 4172,
+          1677, 1756, 1669, 19, 14139
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "SEGA",
+              "creator_clan_account_id": 32528477
+            },
+            {
+              "name": "Feral Interactive (Mac)"
+            },
+            {
+              "name": "Feral Interactive (Linux)",
+              "creator_clan_account_id": 33824648
+            }
+          ],
+          "developers": [
+            {
+              "name": "CREATIVE ASSEMBLY"
+            },
+            {
+              "name": "Feral Interactive (Mac)"
+            },
+            {
+              "name": "Feral Interactive (Linux)",
+              "creator_clan_account_id": 33824648
+            }
+          ],
+          "franchises": [
+            {
+              "name": "Total War",
+              "creator_clan_account_id": 32991376
+            }
+          ],
+          "capsule_headline": "#label_new_dlc_available",
+          "featured_creator_home_clan_account_ids": [32991376],
+          "first_franchise_clan_account_id": 32991376
+        },
+        "release": {
+          "steam_release_date": 1300194000,
+          "mac_release_date": 1406824080
+        },
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "steamos_linux": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 2,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 2
+        },
+        "best_purchase_option": {
+          "packageid": 7587,
+          "purchase_option_name": "全面战争：幕府将军2",
+          "final_price_in_cents": "13300",
+          "formatted_final_price": "¥133.00",
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 0,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 1145360,
+        "success": 1,
+        "visible": true,
+        "name": "Hades",
+        "store_url_path": "app/1145360/Hades",
+        "appid": 1145360,
+        "type": 0,
+        "tagids": [
+          42804, 3959, 1646, 492, 16094, 19, 1716, 4182, 1756, 1742, 1720, 122, 4711, 5851, 4026,
+          6815, 4231, 4166, 44868, 1759
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 288223,
+            "percent_positive": 97,
+            "review_score": 9,
+            "review_score_label": "好评如潮"
+          },
+          "summary_language_specific": {
+            "review_count": 53928,
+            "percent_positive": 96,
+            "review_score": 9,
+            "review_score_label": "好评如潮"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Supergiant Games",
+              "creator_clan_account_id": 3584665
+            }
+          ],
+          "developers": [
+            {
+              "name": "Supergiant Games",
+              "creator_clan_account_id": 3584665
+            }
+          ],
+          "franchises": [
+            {
+              "name": "Hades"
+            }
+          ],
+          "featured_creator_home_clan_account_ids": [3584665],
+          "first_franchise_clan_account_id": 3584665
+        },
+        "release": {
+          "steam_release_date": 1600353507,
+          "original_steam_release_date": 1575997560
+        },
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 3,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 3,
+          "steam_machine_compat_category": 3
+        },
+        "best_purchase_option": {
+          "packageid": 415372,
+          "purchase_option_name": "Hades",
+          "final_price_in_cents": "2300",
+          "original_price_in_cents": "9200",
+          "formatted_final_price": "¥23.00",
+          "formatted_original_price": "¥92.00",
+          "discount_pct": 75,
+          "active_discounts": [
+            {
+              "discount_amount": "6900",
+              "discount_description": "#discount_desc_preset_special",
+              "discount_end_date": 1796148000
+            }
+          ],
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 1,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 2868840,
+        "success": 1,
+        "visible": true,
+        "name": "Slay the Spire 2",
+        "store_url_path": "app/2868840/Slay_the_Spire_2",
+        "appid": 2868840,
+        "type": 0,
+        "is_early_access": true,
+        "tagids": [
+          1716, 1666, 32322, 1685, 9, 1091588, 3859, 4325, 791774, 492, 3959, 4026, 493, 3871, 4182,
+          4711, 1720, 1684, 5125, 11123
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 210613,
+            "percent_positive": 65,
+            "review_score": 5,
+            "review_score_label": "褒贬不一"
+          },
+          "summary_unfiltered": {
+            "review_count": 236196,
+            "percent_positive": 61,
+            "review_score": 5,
+            "review_score_label": "褒贬不一"
+          },
+          "summary_language_specific": {
+            "review_count": 98854,
+            "percent_positive": 35,
+            "review_score": 4,
+            "review_score_label": "多半差评"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Mega Crit",
+              "creator_clan_account_id": 33974508
+            }
+          ],
+          "developers": [
+            {
+              "name": "Mega Crit",
+              "creator_clan_account_id": 33974508
+            }
+          ],
+          "featured_creator_home_clan_account_ids": [33974508]
+        },
+        "release": {
+          "steam_release_date": 1772733048,
+          "is_early_access": true
+        },
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "steamos_linux": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 3,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 1,
+          "steam_machine_compat_category": 3
+        },
+        "best_purchase_option": {
+          "packageid": 1023134,
+          "purchase_option_name": "Slay the Spire 2",
+          "final_price_in_cents": "8800",
+          "formatted_final_price": "¥88.00",
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 1,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 4529420,
+        "success": 1,
+        "visible": true,
+        "name": "Mana Reactor",
+        "store_url_path": "app/4529420/Mana_Reactor",
+        "appid": 4529420,
+        "type": 0,
+        "is_early_access": true,
+        "related_items": {
+          "demo_appid": [4652740],
+          "demos": [
+            {
+              "appid": 4652740,
+              "show_above_purchase": true
+            }
+          ]
+        },
+        "tagids": [
+          19, 21, 4106, 3834, 1663, 3839, 1702, 1684, 5752, 3942, 1662, 492, 493, 7332, 1695, 6730,
+          1685, 3859, 4182
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Heavenly Demon"
+            }
+          ],
+          "developers": [
+            {
+              "name": "Heavenly Demon"
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1798704000,
+          "is_coming_soon": true,
+          "coming_soon_display": "date_year",
+          "is_early_access": true
+        },
+        "platforms": {
+          "windows": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 0,
+          "steam_os_compat_category": 0,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 0
+        },
+        "is_coming_soon": true
+      },
+      {
+        "item_type": 0,
+        "id": 5113550,
+        "success": 1,
+        "visible": true,
+        "name": "SOGUL: Den of the Deep",
+        "store_url_path": "app/5113550/SOGUL_Den_of_the_Deep",
+        "appid": 5113550,
+        "type": 0,
+        "related_items": {
+          "demo_appid": [5121590],
+          "demos": [
+            {
+              "appid": 5121590,
+              "show_above_purchase": false
+            }
+          ]
+        },
+        "tagids": [122, 1716, 1752, 1720, 3871, 3964, 1708, 1684, 4325, 4182],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "SoThanks Games"
+            }
+          ],
+          "developers": [
+            {
+              "name": "SoThanks Games"
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1806476400,
+          "is_coming_soon": true,
+          "coming_soon_display": "date_quarter"
+        },
+        "platforms": {
+          "windows": true,
+          "mac": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 0,
+          "steam_os_compat_category": 0,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 0
+        },
+        "is_coming_soon": true
+      },
+      {
+        "item_type": 0,
+        "id": 5113930,
+        "success": 1,
+        "visible": true,
+        "name": "履歴死ョ",
+        "store_url_path": "app/5113930/履歴死ョ",
+        "appid": 5113930,
+        "type": 0,
+        "tagids": [
+          21, 1667, 599, 4064, 4182, 492, 42089, 769306, 3839, 4175, 35079, 4191, 6971, 1698
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "ViRD"
+            }
+          ],
+          "developers": [
+            {
+              "name": "ViRD"
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1798704000,
+          "is_coming_soon": true,
+          "coming_soon_display": "date_month"
+        },
+        "platforms": {
+          "windows": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 0,
+          "steam_os_compat_category": 0,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 0
+        },
+        "is_coming_soon": true
+      },
+      {
+        "item_type": 0,
+        "id": 5114950,
+        "success": 1,
+        "visible": true,
+        "name": "Desktop Buddy",
+        "store_url_path": "app/5114950/Desktop_Buddy",
+        "appid": 5114950,
+        "type": 0,
+        "related_items": {
+          "demo_appid": [5228990],
+          "standalone_demo_appid": [5228990],
+          "demos": [
+            {
+              "appid": 5228990,
+              "show_above_purchase": false
+            }
+          ],
+          "standalone_demos": [
+            {
+              "appid": 5228990,
+              "show_above_purchase": false
+            }
+          ]
+        },
+        "tagids": [
+          599, 3968, 19, 1669, 3810, 3871, 597, 4342, 3916, 1654, 492, 4182, 4747, 84, 1674, 4305,
+          4878, 4136, 615955, 4004
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Vvoiddev",
+              "creator_clan_account_id": 46286479
+            }
+          ],
+          "developers": [
+            {
+              "name": "Vvoiddev",
+              "creator_clan_account_id": 46286479
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1796752800,
+          "is_coming_soon": true,
+          "coming_soon_display": "date_full"
+        },
+        "platforms": {
+          "windows": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 0,
+          "steam_os_compat_category": 0,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 0
+        },
+        "is_coming_soon": true
+      },
+      {
+        "item_type": 0,
+        "id": 5159870,
+        "success": 1,
+        "visible": true,
+        "name": "大海捞针模拟器",
+        "store_url_path": "app/5159870/大海捞针模拟器",
+        "appid": 5159870,
+        "type": 0,
+        "tagids": [
+          597, 599, 1738, 1239876, 3810, 560542, 9204, 3839, 4191, 255534, 4166, 1654, 1708, 3843,
+          3968, 5125, 3859, 4182, 1685, 113
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 0,
+            "percent_positive": 0,
+            "review_score": 0,
+            "review_score_label": "无用户评测"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "Polden Publishing",
+              "creator_clan_account_id": 45415348
+            }
+          ],
+          "developers": [
+            {
+              "name": "Studio Bitdot"
+            }
+          ]
+        },
+        "release": {
+          "is_coming_soon": true,
+          "custom_release_date_message": "即将推出",
+          "coming_soon_display": "text_comingsoon"
+        },
+        "platforms": {
+          "windows": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 0,
+          "steam_os_compat_category": 0,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 0
+        },
+        "is_coming_soon": true
+      },
+      {
+        "item_type": 0,
+        "id": 5175310,
+        "success": 1,
+        "visible": true,
+        "name": "我带过的最差一届",
+        "store_url_path": "app/5175310/我带过的最差一届",
+        "appid": 5175310,
+        "type": 0,
+        "tagids": [
+          3843, 3859, 1685, 5711, 745697, 7178, 4136, 1687, 1775, 3839, 19, 1719, 599, 3968, 4191,
+          597, 492, 4195, 5923, 4305
+        ],
+        "reviews": {
+          "summary_filtered": {
+            "review_count": 3818,
+            "percent_positive": 95,
+            "review_score": 9,
+            "review_score_label": "好评如潮"
+          },
+          "summary_language_specific": {
+            "review_count": 3560,
+            "percent_positive": 96,
+            "review_score": 9,
+            "review_score_label": "好评如潮"
+          }
+        },
+        "basic_info": {
+          "publishers": [
+            {
+              "name": "2P Games",
+              "creator_clan_account_id": 35106019
+            },
+            {
+              "name": " Elegoose Games"
+            }
+          ],
+          "developers": [
+            {
+              "name": "Funcore Games",
+              "creator_clan_account_id": 46459054
+            }
+          ]
+        },
+        "release": {
+          "steam_release_date": 1794268873
+        },
+        "platforms": {
+          "windows": true,
+          "vr_support": {},
+          "steam_deck_compat_category": 2,
+          "steam_os_compat_category": 2,
+          "steam_frame_compat_category": 0,
+          "steam_machine_compat_category": 2
+        },
+        "best_purchase_option": {
+          "packageid": 1791304,
+          "purchase_option_name": "我带过的最差一届",
+          "final_price_in_cents": "2800",
+          "formatted_final_price": "¥28.00",
+          "user_can_purchase_as_gift": true,
+          "hide_discount_pct_for_compliance": false,
+          "included_game_count": 1,
+          "must_purchase_as_set": false,
+          "package_group": "default",
+          "price_cannot_be_displayed_as_discount": false
+        }
+      }
+    ]
+  }
+}

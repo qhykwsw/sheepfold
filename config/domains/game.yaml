@@ -1,0 +1,155 @@
+# 领域：游戏。字段说明见 ai.yaml 开头的注释。
+
+name: 游戏
+order: 2
+description: |
+  电子游戏的产业与作品：游戏公司和平台（主机、PC、移动）的动态，新作公布、定档、发售与评测，版本更新与运营，版号与产业政策，财报、销量与市场数据，游戏引擎与开发技术，电竞产业，游戏里的 AI 应用。影视剧、动画、漫画、桌游等不是电子游戏的娱乐内容不算，改编自游戏的影视作品也不算。
+importance: |
+  - 90 以上：行业级重大事件，如头部公司的大额并购、主机或平台换代、现象级新作发售、重大产业政策调整、财报显著超预期或暴雷
+  - 70–89：重要新作公布或定档、重要版本更新、有分量的销量或市场数据、版号批次、主要公司的财报和人事变动
+  - 40–69：一般新闻、常规更新、评测与观点、活动预告
+  - 40 以下：营销软文、促销打折、重复转载、与游戏关系很弱的内容
+brief:
+  limit: 4
+entities:
+  - slug: tencent
+    name: 腾讯
+    kind: organization
+    earningsSegment: 游戏业务
+    aliases:
+      - 腾讯游戏
+      - 腾讯
+      - Tencent
+      - 天美
+      - 光子工作室
+    accounts:
+      x:
+        - LevelInfinite
+      hk: '00700'
+      wechat:
+        name: 腾讯游戏
+        feedId: MP_WXS_2706822640
+  - slug: take-two
+    name: Take-Two
+    kind: organization
+    earningsSegment: 游戏业务
+    aliases:
+      - Take-Two
+      - Rockstar Games
+    accounts:
+      x:
+        - RockstarGames
+      sec: '0000946581'
+      us: TTWO
+  - slug: 37games
+    name: 三七互娱
+    kind: organization
+    earningsSegment: 游戏业务
+    aliases:
+      - 三七互娱
+    accounts:
+      cn:
+        code: '002555'
+        orgId: '9900018279'
+  - slug: nintendo
+    name: 任天堂
+    kind: organization
+    aliases:
+      - 任天堂
+      - Nintendo
+      - Switch 2
+    accounts:
+      x:
+        - Nintendo
+        - NintendoAmerica
+  - slug: mihoyo
+    name: 米哈游
+    kind: organization
+    aliases:
+      - 米哈游
+      - miHoYo
+      - HoYoverse
+      - 原神
+      - 星穹铁道
+    accounts:
+      x:
+        - GenshinImpact
+        - HonkaiStarRail
+xAccounts:
+  - handle: SteamDB
+    name: SteamDB
+    note: Steam 数据和改动追踪
+  - handle: tomwarren
+    name: Tom Warren
+    note: The Verge，微软与 Xbox
+sources:
+  - slug: steam-news
+    name: Steam News
+    type: official
+    tier: S
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: rss
+      url: https://store.steampowered.com/feeds/news/app/593110/
+    notes: Steam 平台官方公告（appid 593110 是 Steam News Hub）。
+  - slug: nintendo-direct
+    name: Nintendo Direct
+    type: official
+    tier: S
+    language: en
+    intervalMinutes: 60
+    config:
+      kind: rsshub
+      route: /nintendo/direct
+    notes: 任天堂没有官方 RSS，经 RSSHub。
+  - slug: epic-free-games
+    name: Epic 喜加一
+    type: official
+    tier: A
+    language: zh
+    intervalMinutes: 60
+    config:
+      kind: json
+      url: https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions?locale=zh-CN&country=CN&allowCountries=CN
+      itemsPath: $.data.Catalog.searchStore.elements[?(@.promotions && @.promotions.promotionalOffers.length > 0 && @.price.totalPrice.discountPrice == 0)]
+      fields:
+        id: $.id
+        title: $.title
+        url:
+          path: $.offerMappings[0].pageSlug
+          prefix: https://store.epicgames.com/p/
+        publishedAt:
+          path: $.promotions.promotionalOffers[0].promotionalOffers[0].startDate
+          format: iso
+        summary: $.description
+    notes: 未公开文档的接口。itemsPath 用了 jsonpath-plus 的过滤表达式，只保留当前免费的条目，依赖默认的 safe eval（不能设 eval:false）。productSlug 常为 null，链接用 offerMappings[0].pageSlug。
+  - slug: nppa-game-approvals
+    name: 国家新闻出版署：游戏审批结果
+    type: government
+    tier: S
+    language: zh
+    intervalMinutes: 360
+    config:
+      kind: html
+      url: https://www.nppa.gov.cn/bsfw/jggs/yxspjg/
+      itemSelector: ul.m2nrul > li
+      fields:
+        title:
+          selector: div.ellipsis a
+        url:
+          selector: div.ellipsis a
+          attr: href
+        publishedAt:
+          selector: span
+    notes: 国产游戏每月一批，名单在详情页的表格里。
+  - slug: wechat-youxiputao
+    name: 公众号：游戏葡萄
+    type: media
+    tier: A
+    language: zh
+    intervalMinutes: 360
+    config:
+      kind: wechat
+      feedId: MP_WXS_2399768513
+    notes: 游戏行业头部媒体

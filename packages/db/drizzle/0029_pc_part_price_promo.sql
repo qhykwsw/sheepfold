@@ -1,0 +1,1 @@
+ALTER TABLE "pc_part_prices" ADD COLUMN "promo" text;

@@ -1,0 +1,55 @@
+{
+  "count": 3,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 2742,
+      "title": "2026 Genomes to Fields (G2F) Maize Genotype x Environment Prediction Competition",
+      "short_description": "Maize Yield Prediction Challenge hosted by the G2F Genotype by Environment Project",
+      "start_date": "2026-11-16T05:00:00Z",
+      "end_date": "2027-01-16T04:59:59Z",
+      "domain_name": null,
+      "list_tags": ["machine-learning", "agriculture", "data-science", "yield"],
+      "has_prize": false,
+      "is_registration_open": true,
+      "slug": "2026-genomes-to-fields-g2f-maize-genotype-x-environment-prediction-competition-2742",
+      "creator": {
+        "id": 1791,
+        "team_name": "G2F_GxE"
+      }
+    },
+    {
+      "id": 2672,
+      "title": "CVPR 2026 Roboflow-20VL Few-Shot Object Detection Challenge",
+      "short_description": "Few shot object detection challenge that welcomes use of state-of-the-art foundational vision-language models leveraging web-scale pre-training.",
+      "start_date": "2025-03-01T00:00:00Z",
+      "end_date": "2099-06-01T23:59:59Z",
+      "domain_name": "Computer Vision",
+      "list_tags": ["Detection", "FSOD", "Multi-Modal", "VLMs"],
+      "has_prize": false,
+      "is_registration_open": true,
+      "slug": "cvpr-2026-roboflow-20vl-few-shot-object-detection-challenge-2672",
+      "creator": {
+        "id": 3903,
+        "team_name": "roboflow-vl"
+      }
+    },
+    {
+      "id": 1243,
+      "title": "nuScenes panoptic segmentation and tracking challenge",
+      "short_description": "Panoptic segmentation and tracking challenge on the nuScenes dataset",
+      "start_date": "2021-08-23T00:00:00Z",
+      "end_date": "2099-02-28T23:59:59Z",
+      "domain_name": null,
+      "list_tags": [],
+      "has_prize": false,
+      "is_registration_open": false,
+      "slug": "nuscenes-panoptic-segmentation-and-tracking-challenge-1243",
+      "creator": {
+        "id": 375,
+        "team_name": "Motional"
+      }
+    }
+  ]
+}

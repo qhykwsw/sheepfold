@@ -1,0 +1,165 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "R_kgDOQ77-1A",
+        "nameWithOwner": "affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "homepageUrl": "https://ecc.tools",
+        "primaryLanguage": {
+          "name": "JavaScript"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "ai-agents"
+              }
+            },
+            {
+              "topic": {
+                "name": "anthropic"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude-code"
+              }
+            },
+            {
+              "topic": {
+                "name": "developer-tools"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "mcp"
+              }
+            },
+            {
+              "topic": {
+                "name": "productivity"
+              }
+            }
+          ]
+        },
+        "stargazerCount": 311368,
+        "forkCount": 45739,
+        "createdAt": "2026-01-18T00:51:51Z",
+        "pushedAt": "2026-11-23T04:55:48Z",
+        "isArchived": false,
+        "isFork": false,
+        "isPrivate": false
+      },
+      null,
+      {
+        "id": "R_kgDOPRF1Gw",
+        "nameWithOwner": "NousResearch/hermes-agent",
+        "description": "The agent that grows with you",
+        "homepageUrl": "https://hermes-agent.nousresearch.com",
+        "primaryLanguage": {
+          "name": "Python"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "ai"
+              }
+            },
+            {
+              "topic": {
+                "name": "ai-agent"
+              }
+            },
+            {
+              "topic": {
+                "name": "ai-agents"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "anthropic"
+              }
+            },
+            {
+              "topic": {
+                "name": "chatgpt"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude-code"
+              }
+            },
+            {
+              "topic": {
+                "name": "codex"
+              }
+            },
+            {
+              "topic": {
+                "name": "hermes"
+              }
+            },
+            {
+              "topic": {
+                "name": "hermes-agent"
+              }
+            },
+            {
+              "topic": {
+                "name": "nous-research"
+              }
+            },
+            {
+              "topic": {
+                "name": "openai"
+              }
+            }
+          ]
+        },
+        "stargazerCount": 266432,
+        "forkCount": 60445,
+        "createdAt": "2025-07-22T22:22:28Z",
+        "pushedAt": "2026-11-27T03:23:57Z",
+        "isArchived": false,
+        "isFork": false,
+        "isPrivate": false
+      }
+    ]
+  },
+  "errors": [
+    {
+      "type": "NOT_FOUND",
+      "path": ["nodes", 1],
+      "locations": [
+        {
+          "line": 1,
+          "column": 23
+        }
+      ],
+      "message": "Could not resolve to a node with the global id of 'R_kgDOAAAAAA'."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "flag": true,
+  "code": 0,
+  "desc": "成功",
+  "data": {
+    "totalPages": 1,
+    "totalElements": 3,
+    "content": [
+      {
+        "contest_flag": "Spark-X25",
+        "contest_name": "845",
+        "name_basic_problem": "Spark-X2.5端侧模型创新挑战赛",
+        "desc_basic_problem": "端侧人工智能正在从“可运行”走向“可用、好用、易部署”。相比仅依赖云端服务，端侧模型可在手机、个人电脑、开发板、机器人、可穿戴设备、车载终端及各类智能硬件上提供低时延、离线可用、数据不出设备和成本可控的智能能力。与此同时，端侧场景对模型效果、存储占用、运行内存、功耗、响应速度、芯片兼容性和工程稳定性提出了更严格的综合要求。",
+        "sponsorName_basic_problem": "词元星火科技有限公司",
+        "type_basic_problem": "application",
+        "industry": "办公",
+        "status": "2",
+        "bonus_basic_problem": "10",
+        "registerBegin_basic_problem": "2026-09-11",
+        "registerEnd_basic_problem": "2026-11-10",
+        "prelimBegin_basic_problem": "2026-09-11",
+        "prelimEnd_basic_problem": "2026-11-10",
+        "semiFinalEnd_basic_problem": "1999-09-09",
+        "finalBegin_basic_problem": "1999-09-09",
+        "finalEnd_basic_problem": "1999-09-09",
+        "external_link": null
+      },
+      {
+        "contest_flag": "SourceSTC",
+        "contest_name": "823",
+        "name_basic_problem": "声纹迷雾复杂场景说话人确认挑战赛",
+        "desc_basic_problem": "在人工智能与语音技术迅猛发展的当下，声纹识别作为生物特征识别的重要分支，已广泛应用于金融安全、智能终端、个性化服务等领域。然而，当前主流声纹识别系统在面对儿童用户、同性干扰、远场使用、超短测试音频等复杂场景时，仍存在显著的技术瓶颈：",
+        "sponsorName_basic_problem": "声网",
+        "type_basic_problem": "algorithem",
+        "industry": "语音技术",
+        "status": "1",
+        "bonus_basic_problem": "1",
+        "registerBegin_basic_problem": "2026-08-19",
+        "registerEnd_basic_problem": "2026-09-17",
+        "prelimBegin_basic_problem": "2026-08-19",
+        "prelimEnd_basic_problem": "2026-09-17",
+        "semiFinalEnd_basic_problem": "2026-09-24",
+        "finalBegin_basic_problem": "2026-10-24",
+        "finalEnd_basic_problem": "2026-10-24",
+        "external_link": null
+      },
+      {
+        "contest_flag": "Train-pet",
+        "contest_name": "739",
+        "name_basic_problem": "脑PET图像分析和疾病预测练手赛",
+        "desc_basic_problem": "脑PET全称为脑部正电子发射计算机断层显像(brain positron emission tomography PET)，是反映脑部病变的基因、分子、代谢及功能状态的显像。它是利用正电子核素标记葡萄糖等人体代谢物作为显像剂，通过病灶对显像剂的摄取来反映其代谢变化，从而为临床提供疾病的生物代谢信息，为脑癫痫病、脑肿瘤、帕金森病、阿尔茨海默综合症等提供了有效的检测手段。可利用脑PET图像检测出轻度认知障碍病灶，并提前介入治疗，从而延缓发病，对后续患者康复治疗有着积极的意义。因此本赛题以轻度认知障碍为例对脑PET图像进行分析与疾病预测。",
+        "sponsorName_basic_problem": "安徽大学",
+        "type_basic_problem": "train",
+        "industry": "计算机视觉",
+        "status": "2",
+        "bonus_basic_problem": "0",
+        "registerBegin_basic_problem": "2026-06-09",
+        "registerEnd_basic_problem": "2027-01-31",
+        "prelimBegin_basic_problem": "2026-06-09",
+        "prelimEnd_basic_problem": "2027-01-31",
+        "semiFinalEnd_basic_problem": "1999-09-09",
+        "finalBegin_basic_problem": "1999-09-09",
+        "finalEnd_basic_problem": "1999-09-09",
+        "external_link": null
+      }
+    ]
+  }
+}

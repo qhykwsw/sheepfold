@@ -1,0 +1,15 @@
+[Unit]
+Description=电子羊圈 agent-runner
+After=network-online.target
+
+[Service]
+# 交互式 zsh 才读得到 ~/.zshrc 里的 PATH（nvm 装的 Node、dsh）；不用 tsx 命令行：它的子进程 30 毫秒内没回应信号就被强杀，等不到手上的任务跑完
+ExecStart=/usr/bin/zsh -i -c 'cd "__REPO__/apps/agent-runner" && exec node --import tsx --use-env-proxy --env-file-if-exists=../../.env src/main.ts'
+Restart=always
+RestartSec=30
+# 只给主进程发 SIGTERM，让它等手上的 agent 任务跑完再退出；TimeoutStopSec 要比队列时限 AGENT_TASK_EXPIRE_SECONDS 长
+KillMode=mixed
+TimeoutStopSec=95min
+
+[Install]
+WantedBy=default.target

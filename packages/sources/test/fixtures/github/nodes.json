@@ -1,0 +1,199 @@
+{
+  "data": {
+    "nodes": [
+      {
+        "id": "R_kgDOQ77-1A",
+        "nameWithOwner": "affaan-m/ECC",
+        "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "homepageUrl": "https://ecc.tools",
+        "primaryLanguage": {
+          "name": "JavaScript"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "ai-agents"
+              }
+            },
+            {
+              "topic": {
+                "name": "anthropic"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude"
+              }
+            },
+            {
+              "topic": {
+                "name": "claude-code"
+              }
+            },
+            {
+              "topic": {
+                "name": "developer-tools"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "mcp"
+              }
+            },
+            {
+              "topic": {
+                "name": "productivity"
+              }
+            }
+          ]
+        },
+        "stargazerCount": 311368,
+        "forkCount": 45739,
+        "createdAt": "2026-01-18T00:51:51Z",
+        "pushedAt": "2026-11-23T04:55:48Z",
+        "isArchived": false,
+        "isFork": false,
+        "isPrivate": false
+      },
+      {
+        "id": "R_kgDOLeediw",
+        "nameWithOwner": "harry0703/MoneyPrinterTurbo",
+        "description": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成高清短视频。Generate HD short videos from a topic or keyword with an automated AI workflow.",
+        "homepageUrl": "",
+        "primaryLanguage": {
+          "name": "Python"
+        },
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "python"
+              }
+            },
+            {
+              "topic": {
+                "name": "tiktok"
+              }
+            },
+            {
+              "topic": {
+                "name": "ai-video-generator"
+              }
+            },
+            {
+              "topic": {
+                "name": "content-creation"
+              }
+            },
+            {
+              "topic": {
+                "name": "ffmpeg"
+              }
+            },
+            {
+              "topic": {
+                "name": "instagram-reels"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "short-video"
+              }
+            },
+            {
+              "topic": {
+                "name": "subtitles"
+              }
+            },
+            {
+              "topic": {
+                "name": "text-to-speech"
+              }
+            },
+            {
+              "topic": {
+                "name": "video-automation"
+              }
+            },
+            {
+              "topic": {
+                "name": "video-workflow"
+              }
+            },
+            {
+              "topic": {
+                "name": "workflow-automation"
+              }
+            },
+            {
+              "topic": {
+                "name": "youtube-shorts"
+              }
+            }
+          ]
+        },
+        "stargazerCount": 145880,
+        "forkCount": 23490,
+        "createdAt": "2024-03-11T02:57:34Z",
+        "pushedAt": "2026-11-27T02:44:45Z",
+        "isArchived": false,
+        "isFork": false,
+        "isPrivate": false
+      },
+      {
+        "id": "R_kgDOJwwGvg",
+        "nameWithOwner": "mlabonne/llm-course",
+        "description": "Course to get into Large Language Models (LLMs) with roadmaps and Colab notebooks.",
+        "homepageUrl": "https://mlabonne.github.io/blog/",
+        "primaryLanguage": null,
+        "repositoryTopics": {
+          "nodes": [
+            {
+              "topic": {
+                "name": "course"
+              }
+            },
+            {
+              "topic": {
+                "name": "llm"
+              }
+            },
+            {
+              "topic": {
+                "name": "machine-learning"
+              }
+            },
+            {
+              "topic": {
+                "name": "roadmap"
+              }
+            },
+            {
+              "topic": {
+                "name": "large-language-models"
+              }
+            }
+          ]
+        },
+        "stargazerCount": 85272,
+        "forkCount": 9899,
+        "createdAt": "2023-06-17T22:16:25Z",
+        "pushedAt": "2026-02-05T13:09:26Z",
+        "isArchived": false,
+        "isFork": false,
+        "isPrivate": false
+      }
+    ]
+  }
+}

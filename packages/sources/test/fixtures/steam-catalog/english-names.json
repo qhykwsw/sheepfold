@@ -1,0 +1,17 @@
+{
+  "response": {
+    "store_items": [
+      {
+        "item_type": 0,
+        "id": 5159870,
+        "success": 1,
+        "visible": true,
+        "name": "Needle In A Haystack Simulator",
+        "store_url_path": "app/5159870/Needle_In_A_Haystack_Simulator",
+        "appid": 5159870,
+        "type": 0,
+        "is_coming_soon": true
+      }
+    ]
+  }
+}

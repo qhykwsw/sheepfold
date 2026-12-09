@@ -1,0 +1,35 @@
+{
+  "name": "@sheepfold/sources",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./columns": "./src/columns/index.ts",
+    "./we-mp-rss": "./src/we-mp-rss.ts",
+    "./x-follow": "./src/x-follow.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@mozilla/readability": "catalog:",
+    "@sheepfold/domain": "workspace:*",
+    "cheerio": "catalog:",
+    "feedsmith": "catalog:",
+    "hyparquet": "catalog:",
+    "jsdom": "catalog:",
+    "jsonpath-plus": "catalog:",
+    "p-queue": "catalog:",
+    "pdfjs-dist": "catalog:",
+    "turndown": "catalog:",
+    "turndown-plugin-gfm": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/jsdom": "catalog:",
+    "@types/node": "catalog:",
+    "@types/turndown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

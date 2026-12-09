@@ -1,0 +1,18 @@
+{
+  "outbounds": [
+    {
+      "type": "vless",
+      "tag": "proxy",
+      "server": "<节点域名>",
+      "server_port": 0,
+      "uuid": "<uuid>",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "<Reality 伪装域名>",
+        "utls": { "enabled": true, "fingerprint": "chrome" },
+        "reality": { "enabled": true, "public_key": "<public_key>", "short_id": "<short_id>" }
+      }
+    }
+  ]
+}

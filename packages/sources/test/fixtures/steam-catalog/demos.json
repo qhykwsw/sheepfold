@@ -1,0 +1,47 @@
+{
+  "response": {
+    "metadata": {
+      "total_matching_records": 2,
+      "start": 0,
+      "count": 2
+    },
+    "ids": [
+      {
+        "appid": 4652740
+      },
+      {
+        "appid": 4652760
+      }
+    ],
+    "store_items": [
+      {
+        "item_type": 0,
+        "id": 4652740,
+        "success": 1,
+        "visible": true,
+        "name": "Mana Reactor Demo",
+        "store_url_path": "app/4652740/Mana_Reactor_Demo",
+        "appid": 4652740,
+        "type": 1,
+        "is_free": true,
+        "related_items": {
+          "parent_appid": 4529420
+        }
+      },
+      {
+        "item_type": 0,
+        "id": 4652760,
+        "success": 1,
+        "visible": true,
+        "name": "Backpack Alchemist: Medieval Shop Simulator Demo",
+        "store_url_path": "app/4652760/Backpack_Alchemist_Medieval_Shop_Simulator_Demo",
+        "appid": 4652760,
+        "type": 1,
+        "is_free": true,
+        "related_items": {
+          "parent_appid": 4534730
+        }
+      }
+    ]
+  }
+}

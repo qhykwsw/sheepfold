@@ -1,0 +1,51 @@
+{
+  "data": [
+    {
+      "id": "telcoretrieve-challenge-unlocking-telco-knowledge",
+      "title": "TelcoRetrieve Challenge: Unlocking Telco Knowledge",
+      "kind": "competition",
+      "organization": "ITU",
+      "start_time": "2026-11-13T12:00:00.000Z",
+      "end_time": "2027-01-13T22:55:00.000Z",
+      "entries_close_at": "2027-01-06T23:59:00.000Z",
+      "reward": "€25 000 EUR",
+      "reward_type": "prize",
+      "open": true,
+      "secret_code_required": false,
+      "is_access_restricted": false
+    },
+    {
+      "id": "GenAI-for-Good-Challenge",
+      "title": "GenAI for Good Challenge: Cities Edition (Phase 1 Technical Assessment)",
+      "kind": "competition",
+      "organization": "IEEE Humanitarian Technologies x UNDP",
+      "start_time": "2026-11-05T16:30:00.000Z",
+      "end_time": "2026-12-13T04:59:00.000Z",
+      "entries_close_at": null,
+      "reward": "$40 000 USD",
+      "reward_type": "prize",
+      "open": true,
+      "secret_code_required": false,
+      "is_access_restricted": false
+    },
+    {
+      "id": "indabax-drc",
+      "title": "IndabaX DRC 2026: Kongo MT Challenge",
+      "kind": "hackathon",
+      "organization": "IndabaX",
+      "start_time": "2026-11-23T22:00:00.000Z",
+      "end_time": "2026-11-28T08:00:00.000Z",
+      "entries_close_at": "2026-11-28T07:55:00.000Z",
+      "reward": "$450 USD",
+      "reward_type": "prize",
+      "open": true,
+      "secret_code_required": true,
+      "is_access_restricted": true
+    }
+  ],
+  "meta": {
+    "total_count": 528,
+    "open_count": 11,
+    "per_page": 20
+  }
+}

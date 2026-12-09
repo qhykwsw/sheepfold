@@ -1,0 +1,2203 @@
+# 大厂名单：独立游戏、大厂游戏两个专栏按它分类（GLOSSARY「大厂」）。开发商或发行商任何一方命中就是大厂游戏，
+# 否则是独立游戏；格式和比对规则见 packages/domain/src/major-studios.ts。worker 启动时读一次，改完重建 worker 生效，
+# 已经分好类的游戏要等下次分类（或 bin/sheepfold games rerun）才按新名单改。
+#
+# 大厂：自身或控股它的母公司上一财年总收入 ≥ 10 亿美元的游戏开发商、发行商，连同它控股（持股过半，或并表/全资）的工作室和发行品牌。
+# 只是少数股权不算控股。一家公司本身是另一家大厂的子公司时，放在母公司的 subsidiaries 里，不单列。
+#
+# 核实日期 2026-11-27，收购、出售、关闭以这一天为准。已关闭的工作室保留（老游戏的开发商字段还会出现），stake 里注明；
+# 已出售、已独立的不放进来，写在文末"不收"。
+#
+# fiscalYear：自然年财年写年份；非自然年财年写覆盖的月份区间，如 "2025.04-2026.03"。私营公司写有可靠报道的最近一年。
+# revenue：原文口径的总收入。revenueUsd：十亿美元，按该年大致平均汇率换算（约 7.19 元人民币、150 日元、1,422 韩元、
+# 9.9 瑞典克朗、0.88 欧元、1.54 澳元兑 1 美元），只用来判断是否过 10 亿美元。
+#
+# names 写本体、直属发行品牌和自有工作室群在商店"开发商/发行商"字段和媒体报道里的写法；subsidiaries 每项的 name 和 names 同样参与匹配。
+# 匹配时不分大小写、全半角，忽略标点和空格，去掉结尾的公司后缀后精确比较；多个单词的英文、6 个字母以上的单词、2 个以上汉字的中文还会匹配以它开头的写法。
+# 因此泛词一律写全称（如 "Rare Ltd"、"Playground Games"、"Monolith Productions"），个别会做前缀匹配、可能误伤的写法在行尾注明。
+studios:
+  - slug: tencent
+    name: 腾讯
+    names:
+      - Tencent
+      - Tencent Games
+      - 腾讯
+      - 腾讯游戏
+      - 腾讯互娱
+      - Level Infinite
+      - Proxima Beta
+      - TiMi Studio Group
+      - TiMi Studios
+      - 天美工作室群
+      - Team Jade # 《三角洲行动》Steam 开发商字段，天美旗下
+      - Lightspeed Studios
+      - LightSpeed LA
+      - 光子工作室群
+      - Morefun Studios
+      - 魔方工作室群
+      - 北极光工作室群
+      - NExT Studios # Steam 上写作 NEXT Studios，比对不分大小写
+    fiscalYear: '2025'
+    revenue: 7517.66 亿元人民币
+    revenueUsd: 105
+    source: https://www.prnewswire.com/apac/news-releases/tencent-announces-2025-annual-and-fourth-quarter-results-302717280.html
+    subsidiaries:
+      - name: Riot Games
+        names: [拳头游戏]
+        stake: 全资（2011 年取得 93%，2015 年收购剩余 7%）
+        source: https://en.wikipedia.org/wiki/Riot_Games
+      - name: Riot Forge
+        stake: 全资（Riot Games 的发行品牌，2024 年 1 月已关闭）
+        source: https://techcrunch.com/2024/01/23/riot-games-cuts-530-jobs-shuts-down-publishing-arm-riot-forge
+      - name: Radiant Entertainment
+        stake: 全资（Riot Games 2016 年收购）
+        source: https://en.wikipedia.org/wiki/Riot_Games
+      - name: Supercell
+        stake: 控股（腾讯持 Halti 51.2% 投票权并表，Halti 持 Supercell 81.4%）
+        source: https://www.caixinglobal.com/2019-10-22/tencent-strengthens-control-over-supercell-with-increased-interest-in-affiliate-101474081.html
+      - name: Space Ape Games
+        names: [Space Ape]
+        stake: 全资（Supercell 2024 年 11 月增持至 100%）
+        source: https://www.pocketgamer.biz/supercell-establishes-london-studio-with-100-acquisition-of-space-ape/
+      - name: Grinding Gear Games
+        stake: 控股（2018 年取得约 80%）
+        source: https://gamingbolt.com/tencent-acquires-80-percent-majority-stake-in-path-of-exile-dev
+      - name: Digital Extremes
+        stake: 控股（经乐游科技 Leyou，2020 年 12 月腾讯完成收购乐游）
+        source: https://www.gamedeveloper.com/game-platforms/tencent-officially-acquires-splash-damage-parent-leyou-in-1-5-billion-deal
+      - name: Funcom
+        names: [Funcom Oslo]
+        stake: 全资（2020 年收购）
+        source: https://gameinformer.com/2025/10/06/metal-hellsinger-developer-the-outsiders-is-shutting-down
+      - name: The Outsiders
+        stake: 全资（Funcom 2021 年收购，2025 年 10 月已关闭）
+        source: https://gameinformer.com/2025/10/06/metal-hellsinger-developer-the-outsiders-is-shutting-down
+      - name: Sumo Digital
+        names: [Sumo Group]
+        stake: 全资（2022 年 1 月收购 Sumo Group；2025 年 Sumo Group 只留下 Sumo Digital）
+        source: https://en.wikipedia.org/wiki/Sumo_Group
+      - name: Atomhawk
+        stake: 全资（经 Sumo，2025 年 11 月关闭加拿大办公室，英国照常运营）
+        source: https://www.pocketgamer.biz/atomhawk-closes-canadian-studio-as-part-of-restructuring/
+      - name: Red Kite Games
+        stake: 全资（经 Sumo Digital）
+        source: https://en.wikipedia.org/wiki/Sumo_Group
+      - name: Lab42
+        stake: 全资（经 Sumo Digital）
+        source: https://en.wikipedia.org/wiki/Sumo_Group
+      - name: Midoki
+        stake: 全资（经 Sumo Digital，2023 年收购）
+        source: https://en.wikipedia.org/wiki/Sumo_Group
+      - name: Klei Entertainment
+        names: [Klei]
+        stake: 控股（2021 年取得多数股权）
+        source: https://www.gematsu.com/2021/01/tencent-to-acquire-majority-stake-in-klei-entertainment
+      - name: Techland
+        names: [Techland Publishing]
+        stake: 控股（2023 年取得约 67%）
+        source: https://www.gamepressure.com/newsroom/tencents-acquisition-of-techland-the-biggest-deal-of-2023-in-pola/z46743
+      - name: Sharkmob
+        names: [Sharkmob AB, Sharkmob London]
+        stake: 全资（2019 年收购；伦敦工作室 2024 年基本裁撤）
+        source: https://www.videogameschronicle.com/news/tencent-acquires-studio-formed-by-division-devs
+      - name: Miniclip
+        stake: 控股（2015 年取得多数股权）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: SYBO
+        names: [SYBO Games]
+        stake: 全资（Miniclip 2022 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Easybrain
+        stake: 全资（Miniclip 2025 年 1 月完成从 Embracer 收购）
+        source: https://embracer.com/releases/closing-of-easybrain-divestment/
+      - name: Masomo
+        stake: 全资（Miniclip 2019 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Gamebasics
+        stake: 全资（Miniclip 2021 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Green Horse Games
+        stake: 全资（Miniclip 2021 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Supersonic Software
+        stake: 全资（Miniclip 2021 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Eight Pixels Square
+        stake: 全资（Miniclip 2020 年收购）
+        source: https://en.wikipedia.org/wiki/Miniclip
+      - name: Turtle Rock Studios
+        stake: 全资（2021 年 12 月收购母公司 Slamfire）
+        source: https://gematsu.com/2021/12/tencent-acquires-turtle-rock-studios
+      - name: Yager Development
+        names: [YAGER, YAGER Development GmbH]
+        stake: 控股（2021 年取得多数股权）
+        source: https://www.berlin.de/gamescapital/news/tencent-acquires-majority-stake-in-berlin-based-studio-yager-1581817.en.php
+      - name: Stunlock Studios
+        stake: 控股（2021 年 7 月取得多数股权）
+        source: https://gamedeveloper.com/business/tencent-grabs-majority-stake-in-i-battlerite-i-and-i-v-rising-i-developer-stunlock-studios
+      - name: Fatshark
+        names: [Fatshark AB]
+        stake: 控股（2019 年先取得 36%，2021 年 1 月增至多数股权）
+        source: https://nordic9.com/news/fatshark-gets-tencent-as-major-shareholder-in-a-sek-82m-capital-raise-deal-news9535539123
+      - name: 库洛游戏
+        names: [KURO GAMES, 库洛, 广州库洛科技有限公司]
+        stake: 控股（2024 年 11 月合计持股 51.4%，库洛称独立运营）
+        source: https://www.donews.com/news/detail/1/4627054.html
+      - name: 网元圣唐
+        names:
+          [
+            北京网元圣唐娱乐科技有限公司,
+            上海烛龙,
+            上海烛龙信息科技有限公司,
+            烛龙,
+            Aurogon,
+            Aurogon Shanghai,
+          ]
+        stake: 控股（2024 年 2 月收购后合计约 87%–94%，各报道口径不一但都过半）
+        source: https://www.gamespark.jp/article/2024/02/07/138276.html
+      - name: Inflexion Games
+        stake: 全资（2022 年 2 月从 Improbable 收购；2024 年关闭英国分部）
+        source: https://gamedeveloper.com/business/nightingale-dev-inflexion-games-lays-off-staff-as-uk-office-shuts-down
+      - name: Lucid Games
+        stake: 收购（2023 年 7 月由光子工作室群收购，比例未披露）
+        source: https://www.gematsu.com/2023/07/tencent-subsidiary-lightspeed-studios-acquires-lucid-games
+      - name: Tequila Works
+        stake: 控股（2022 年 3 月取得多数股权；2024 年破产，作品版权拍卖）
+        source: https://levelinfinite.com/news/tencent-now-majority-shareholder-in-madrid-based-studio-tequila-works
+      - name: Wake Up Interactive
+        names: [Valhalla Game Studios] # 旗下 Soleil Ltd. 去掉后缀只剩泛词 "Soleil"，会误伤同名开头的独立工作室，没有写
+        stake: 控股（2021 年取得约 90%，彭博报道；Soleil、Valhalla Game Studios 是其全资子公司）
+        source: https://www.gematsu.com/2021/11/tencent-acquires-soleil-and-valhalla-game-studios-parent-company-wake-up-interactive
+
+  - slug: netease
+    name: 网易
+    names:
+      - NetEase
+      - NetEase Games
+      - 网易
+      - 网易游戏
+      - NetEase Interactive Entertainment
+      - NetEase Games Montreal
+      # 雷火事业群及其下属工作室（英文维基：Thunder Fire 下辖 24 Entertainment、Naked Rain、Bad Guitar 等）
+      - 雷火
+      - 网易雷火
+      - Thunder Fire Studio
+      - NetEase Thunder Fire
+      # 自有工作室在 Steam 开发商字段里的写法（均为网易发行的游戏，已在 Steam 核对）
+      - Everstone Studio # 《燕云十六声》Where Winds Meet
+      - 24 Entertainment # 《永劫无间》NARAKA: BLADEPOINT
+      - Starry Studio # 《七日世界》Once Human
+      - Bad Guitar Studio # FragPunk
+      - Naked Rain Studio # 《无限大》ANANTA
+      - Joker Studio # 《遗忘之海》Sea of Remnants
+    fiscalYear: '2025'
+    revenue: 1126.26 亿元人民币
+    revenueUsd: 16.1
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0211/2026021100732.pdf
+    subsidiaries:
+      - name: Quantic Dream
+        names: [Spotlight by Quantic Dream] # 旗下发行品牌，Steam 发行商字段
+        stake: 全资（2022 年收购；2026 年有出售传闻，未见成交）
+        source: https://www.videogameschronicle.com/news/quantic-dream-is-being-acquired-by-netease/
+      - name: SkyBox Labs
+        stake: 控股（2023 年收购，比例未披露）
+        source: https://www.gematsu.com/2023/01/netease-games-acquires-skybox-labs
+      - name: GPTRACK50
+        stake: 全资（官网写 NetEase Games 100% 出资）
+        source: https://www.gptrack50.com/
+      - name: Nagoshi Studio
+        names: [名越スタジオ]
+        stake: 全资（2026-10-31 股东会决议解散）
+        source: https://automaton-media.com/articles/newsjp/20261102-477071/
+      - name: Ouka Studios
+        stake: 全资（2024 年已关闭）
+        source: https://www.gematsu.com/2024/08/bloomberg-netease-games-plans-to-close-visions-of-mana-developer-ouka-studios
+
+  - slug: bilibili
+    name: 哔哩哔哩
+    names:
+      - bilibili
+      - 哔哩哔哩
+      - 哔哩哔哩游戏
+      - Bilibili Games
+      - Team Soda # 自研《逃离鸭科夫》Escape From Duckov，20-F 称 in-house developed
+    fiscalYear: '2025'
+    revenue: 303.48 亿元人民币
+    revenueUsd: 4.34
+    source: https://www.sec.gov/Archives/edgar/data/1723690/000119312526157842/d91984d20f.htm
+
+  - slug: alibaba
+    name: 阿里巴巴
+    names:
+      - Alibaba
+      - Alibaba Group
+      - 阿里巴巴
+      - Alibaba Games
+      - 阿里游戏
+      - Lingxi Games # 20-F 列为集团"所有其他"业务之一
+      - 灵犀互娱
+    fiscalYear: '2025.04-2026.03'
+    revenue: 10236.70 亿元人民币
+    revenueUsd: 148.4
+    source: https://www.sec.gov/Archives/edgar/data/1577552/000110465926060224/tm2614494d1_ex99-1.htm
+
+  - slug: bytedance
+    name: 字节跳动
+    names:
+      - ByteDance
+      - 字节跳动
+      - Nuverse # 朝夕光年，Steam 开发商字段写作 "Nuverse Pte.Ltd."
+      - 朝夕光年
+      - 字节游戏 # 报道里的写法（如《不问凡尘》）
+    fiscalYear: '2025'
+    revenue: 约 2000 亿美元（公司不公布财报，The Information 等媒体据知情人士报道）
+    revenueUsd: 200
+    source: https://www.analyticsinsight.net/news/bytedance-revenue-hits-usd-120b-ai-spending-cuts-profit
+    subsidiaries:
+      - name: Moonton
+        names: [沐瞳, 沐瞳科技, 上海沐瞳, Moonton Games]
+        stake: 全资（2021 年收购；2026-03 已同意以约 60 亿美元卖给 Savvy Games Group，未查到交割公告）
+        source: https://delmorganco.com/bytedance-divests-moonton-to-savvy-games-group-for-6bn/
+
+  - slug: mihoyo
+    name: 米哈游
+    names:
+      - miHoYo
+      - 米哈游
+      - 上海米哈游
+      - HoYoverse
+      - Cognosphere # 新加坡发行主体，Steam 写作 "COGNOSPHERE PTE. LTD."
+      - COGNOSPHERE PTE. LTD.
+    # 私营公司，最近一个有可靠报道的年度是 2022 年（光明日报）；2023–2025 年没有可靠的公司口径数字，见文末存疑
+    fiscalYear: '2022'
+    revenue: 273.4 亿元人民币（主营业务收入）
+    revenueUsd: 4.1
+    source: https://m.thepaper.cn/newsDetail_forward_23418214
+
+  - slug: 37-interactive
+    name: 三七互娱
+    names:
+      - 三七互娱
+      - 37互娱
+      - 37 Interactive Entertainment
+      - 37Games
+      - 三七游戏
+      - 37手游
+    fiscalYear: '2025'
+    revenue: 159.66 亿元人民币
+    revenueUsd: 2.2
+    source: https://pdf.dfcfw.com/pdf/H2_AN202604161821264723_1.pdf # 三七互娱 2025 年年度报告摘要（营业收入 15,965,709,257.73 元）
+
+  - slug: century-huatong
+    name: 世纪华通
+    names:
+      - 世纪华通
+      - 浙江世纪华通
+      - Century Huatong
+    fiscalYear: '2025'
+    revenue: 378.98 亿元人民币
+    revenueUsd: 5.3
+    source: https://www.yzwb.net/news/ch/202604/t20260430_348264.html # 2025 年年报披露的营业收入
+    subsidiaries:
+      - name: 盛趣游戏
+        names: [Shengqu Games, 盛大游戏, Shanda Games, 盛跃网络]
+        stake: 全资（盛跃网络科技（上海）有限公司）
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF # 世纪华通 2024 年年报：盛跃网络为全资子公司
+      - name: 点点互动
+        names: [Century Games, DianDian Interactive, Diandian Interactive]
+        stake: 全资（点点互动（北京）、Century Games Pte. Ltd. 均 100%）
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+      - name: Actoz Soft
+        names: [액토즈소프트, 亚拓士]
+        stake: 控股 52.97%
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+      - name: Eyedentity Games
+        names: [아이덴티티게임즈]
+        stake: 全资
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+      - name: XII Braves
+        stake: 控股 93.42%
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+      - name: 天游软件
+        names: [上海天游]
+        stake: 全资
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+      - name: 七酷网络
+        names: [无锡七酷]
+        stake: 全资
+        source: https://static.cninfo.com.cn/finalpage/2025-04-29/1223382771.PDF
+
+  - slug: kingsoft
+    name: 金山软件
+    names:
+      - 金山软件
+      - Kingsoft Corporation
+      - 金山游戏
+    fiscalYear: '2025'
+    revenue: 96.83 亿元人民币
+    revenueUsd: 1.35
+    source: https://zaikei.co.jp/releases/3363148/ # Kingsoft 2025 年全年业绩新闻稿（收入 RMB 9,682.9 million）
+    subsidiaries:
+      - name: 西山居
+        names:
+          [Seasun, Seasun Games, Kingsoft Seasun, Amazing Seasun Games, Seasun Holdings, 金山西山居]
+        stake: 控股（金山软件三大主要附属公司之一）
+        source: https://zaikei.co.jp/releases/3363148/
+      - name: 金山世游
+        names: [Kingsoft Shiyou]
+        stake: 控股（金山软件三大主要附属公司之一）
+        source: https://zaikei.co.jp/releases/3363148/
+
+  - slug: kuaishou
+    name: 快手
+    names:
+      - 快手
+      - 快手游戏
+      - Kuaishou
+      - Kuaishou Technology
+      - Kuaishou Games
+    fiscalYear: '2025'
+    revenue: 1428 亿元人民币
+    revenueUsd: 19.9
+    source: https://www.itiger.com/news/2622702641 # 快手 2025 年全年业绩：总收入 1428 亿元
+    subsidiaries:
+      - name: 弹指宇宙
+        stake: 全资（快手关联公司北京慕远科技 2021 年设立；2024–2025 年北京、上海团队收缩）
+        source: https://www.36kr.com/p/3619265600652290
+
+  - slug: chinese-universe-publishing
+    name: 中文传媒
+    names:
+      - 中文传媒
+      - 中文天地出版传媒
+    fiscalYear: '2025'
+    revenue: 77.56 亿元人民币
+    revenueUsd: 1.08
+    source: https://finance.eastmoney.com/a/202604183709438139.html # 2025 年营业收入 77.56 亿元，同比下降 16.64%
+    subsidiaries:
+      - name: 智明星通
+        names: [Elex, Elex Technology, Beijing ELEX Technology, ELEX Wireless, 北京智明星通]
+        stake: 控股 99.15%
+        source: https://pdf.dfcfw.com/pdf/H2_AN202508271735445507_1.pdf # 智明星通 2025 年半年报：中文传媒持股 99.1453%
+
+  - slug: sea
+    name: 冬海集团
+    names:
+      - Sea Limited
+      - Sea Ltd
+      - 冬海集团
+    fiscalYear: '2025'
+    revenue: 229.38 亿美元
+    revenueUsd: 22.9
+    source: https://www.stocktitan.net/news/SE/sea-limited-reports-fourth-quarter-and-full-year-2025-ott8n3a9bwcf.html # Sea 2025 年四季度及全年业绩新闻稿
+    subsidiaries:
+      - name: Garena
+        names: [Garena Online, Garena International, 竞舞娱乐, 111dots Studio]
+        stake: 全资（Sea 的数字娱乐业务）
+        source: https://www.stocktitan.net/news/SE/sea-limited-reports-fourth-quarter-and-full-year-2025-ott8n3a9bwcf.html
+
+  - slug: nexon
+    name: Nexon
+    names:
+      - Nexon
+      - NEXON Co., Ltd.
+      - Nexon Korea
+      - Nexon America
+      - Nexon Europe
+      - Nexon Japan
+      - 넥슨
+      - ネクソン
+      - 纳克森
+    fiscalYear: '2025'
+    revenue: 4751 亿日元
+    revenueUsd: 3.2
+    source: https://www.digitaltoday.co.kr/en/view/3812/nexon-2025-revenue-record-arc-raiders-maplestory # 2025 年合并收入 4,751 亿日元（约 4.51 万亿韩元）
+    subsidiaries:
+      - name: Neople
+        names: [네오플]
+        stake: 全资
+        source: https://www.gamespress.com/Nexon-and-Tencent-Partner-to-Bring-Project-OVERKILL-to-China
+      - name: Nexon Games
+        names: [넥슨게임즈, NAT Games, 넷게임즈, Nexon GT]
+        stake: 控股（Nexon Korea 持股约 60%，2022 年由 NAT Games 与 Nexon GT 合并而成）
+        source: https://en.wikipedia.org/wiki/Nexon
+      - name: Embark Studios
+        stake: 全资（2019 年起控股，2021 年完成全资收购）
+        source: https://en.wikipedia.org/wiki/Embark_Studios
+      - name: MINTROCKET
+        names: [민트로켓]
+        stake: 全资（2024 年 9 月从 Nexon 拆分为 Nexon Korea 的全资子公司）
+        source: https://view.asiae.co.kr/en/article/2024091117175248313
+      - name: Big Huge Games
+        stake: 全资（2016 年收购）
+        source: https://en.wikipedia.org/wiki/Nexon
+      - name: gloops
+        stake: 控股（Nexon 集团公司）
+        source: https://en.wikipedia.org/wiki/Nexon
+
+  - slug: krafton
+    name: Krafton
+    names:
+      - Krafton
+      - KRAFTON, Inc.
+      - 크래프톤
+      - 魁匠团
+      - 蓝洞
+    fiscalYear: '2025'
+    revenue: 3.3266 万亿韩元
+    revenueUsd: 2.3
+    source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+    subsidiaries:
+      - name: PUBG Studios
+        names: [PUBG Corporation]
+        stake: 全资（Krafton 内部工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: Bluehole Studio
+        names: [Bluehole, 블루홀]
+        stake: 全资
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: Striking Distance Studios
+        stake: 全资（2019 年设立）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Unknown Worlds Entertainment
+        names: [Unknown Worlds]
+        stake: 控股（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Tango Gameworks
+        names: [タンゴゲームワークス]
+        stake: 全资（2024 年 8 月从微软接手，含 Hi-Fi Rush IP）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Neon Giant
+        stake: 全资（2022 年宣布收购）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Eleventh Hour Games
+        stake: 控股（2025 年 7 月收购，首期对价 9,600 万美元）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: 5minlab
+        names: [5minlab Corp.]
+        stake: 控股（2022 年收购）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Dreamotion
+        names: [Dreamotion Inc.]
+        stake: 控股（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: RisingWings
+        stake: 全资（2020 年由 Pnix 与 Delusion 合并而成）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: ReLU Games
+        stake: 全资（内部工作室）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: Flyway Games
+        stake: 全资（内部工作室）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: KRAFTON Montréal Studio
+        names: [Krafton Montreal Studio]
+        stake: 全资（2023 年设立）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: inZOI Studio
+        stake: 全资（内部工作室）
+        source: https://en.wikipedia.org/wiki/Krafton
+      - name: JOFSOFT
+        names: [JofSoft]
+        stake: 控股（Krafton 旗下工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: OmniCraft Labs
+        stake: 全资（内部工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: Olivetree Games
+        stake: 控股（Krafton 旗下工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: Loonshot Games
+        stake: 控股（Krafton 旗下工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+      - name: 9B STUDIO
+        stake: 控股（Krafton 旗下工作室）
+        source: https://press.krafton.com/KRAFTON-RECORDS-ANNUAL-REVENUE-OF-KRW-33266-TRILLION-IN-2025
+
+  - slug: netmarble
+    name: 网石
+    names:
+      - Netmarble
+      - Netmarble Corp.
+      - 넷마블
+      - 网石
+      - 网石游戏
+    fiscalYear: '2025'
+    revenue: 2.8351 万亿韩元
+    revenueUsd: 2.0
+    source: https://www.gamemeca.com/en/view.php?gid=1771137
+    subsidiaries:
+      - name: Kabam
+        names: [Kabam Games]
+        stake: 全资（2017 年收购）
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: Kung Fu Factory
+        stake: 控股（2021 年由 Kabam 收购）
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: SpinX Games
+        names: [SpinX]
+        stake: 控股（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: Netmarble Neo
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: 'Netmarble F&C'
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: Netmarble Nexus
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: Netmarble N2
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/Netmarble
+      - name: Netmarble Monster
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/Netmarble
+
+  - slug: ncsoft
+    name: NCSoft
+    names:
+      - NC
+      - NCSOFT
+      - NC Soft
+      - NCSOFT West
+      - 엔씨소프트
+      - 엔씨
+    fiscalYear: '2025'
+    revenue: 1.5069 万亿韩元
+    revenueUsd: 1.06
+    source: https://www.m-economynews.com/mobile/article.html?no=64603 # 2025 年合并收入 1 万亿 5,069 亿韩元；2026 年 4 月更名为 NC
+    subsidiaries:
+      - name: ArenaNet
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/NCSoft
+      - name: FirstSpark Games
+        stake: 全资（2025 年 2 月拆分设立，负责 Throne and Liberty）
+        source: https://en.wikipedia.org/wiki/NCSoft
+      - name: BigFire Games
+        names: [Big Fire Games]
+        stake: 全资（2025 年 2 月拆分设立）
+        source: https://en.wikipedia.org/wiki/NCSoft
+      - name: Ntreev Soft
+        names: [엔트리브소프트]
+        stake: 控股 76%（2024 年 1 月已结业）
+        source: https://en.wikipedia.org/wiki/NCSoft
+      - name: Carbine Studios
+        stake: 全资（2018 年已关闭）
+        source: https://en.wikipedia.org/wiki/NCSoft
+
+  - slug: smilegate
+    name: Smilegate
+    names:
+      - Smilegate
+      - Smilegate Holdings
+      - Smilegate RPG
+      - Smilegate Entertainment
+      - 스마일게이트
+      - 笑门
+    fiscalYear: '2025'
+    revenue: 1.4365 万亿韩元（合并口径）
+    revenueUsd: 1.01
+    source: https://www.ddaily.co.kr/page/view/2026041417073986105 # 审计报告：2025 年收入 1 万亿 4,365 亿韩元；2026-01-01 起控股公司与 Entertainment、RPG 合并为一家
+    subsidiaries:
+      - name: Super Creative
+        stake: 控股（Smilegate 集团子公司）
+        source: https://en.wikipedia.org/wiki/Smilegate
+      - name: Smilegate Megaport
+        stake: 控股（Smilegate 集团子公司）
+        source: https://en.wikipedia.org/wiki/Smilegate
+      - name: Smilegate STOVE
+        stake: 控股（Smilegate 集团子公司）
+        source: https://en.wikipedia.org/wiki/Smilegate
+      - name: Smilegate West
+        stake: 控股（Smilegate 集团子公司）
+        source: https://en.wikipedia.org/wiki/Smilegate
+
+  - slug: nhn
+    name: NHN
+    names:
+      - NHN
+      - NHN Corp
+      - NHN Corporation
+      - NHN Entertainment
+      - Hangame
+      - 한게임
+      - 엔에이치엔
+    fiscalYear: '2025'
+    revenue: 2.5163 万亿韩元
+    revenueUsd: 1.77
+    source: https://www.smarttoday.co.kr/ko-kr/articles/103241 # 2025 年合并收入 2 万亿 5,163 亿韩元（游戏部门约 4,789 亿韩元）
+    subsidiaries:
+      - name: NHN Bigfoot
+        names: [NHN Big Foot]
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/NHN_Corporation
+      - name: NHN PixelCube
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/NHN_Corporation
+      - name: NHN Japan
+        names: [NHN Japan Corporation]
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/NHN_Corporation
+      - name: NHN PlayArt
+        stake: 控股
+        source: https://en.wikipedia.org/wiki/NHN_Corporation
+
+  - slug: sony
+    name: 索尼
+    names:
+      - Sony
+      - 索尼
+      - ソニー
+      - Sony Interactive Entertainment
+      - Sony Computer Entertainment
+      - SIE
+      - 索尼互动娱乐
+      - ソニー・インタラクティブエンタテインメント
+      - PlayStation Publishing
+      - PlayStation Publishing LLC
+      - PlayStation PC LLC
+      - PlayStation Mobile Inc
+      - PlayStation Studios
+    fiscalYear: '2025.04-2026.03'
+    revenue: 12.48 万亿日元（持续经营业务销售额 12,479,620 百万日元）
+    revenueUsd: 83
+    source: https://www.sec.gov/Archives/edgar/data/0000313838/000110465926057451/tm2613222d1_6k.htm
+    subsidiaries:
+      - name: Naughty Dog
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Insomniac Games
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Santa Monica Studio
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Sucker Punch Productions
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Guerrilla Games
+        # Steam 上 Horizon 早期版本的开发商字段就是单独的 "Guerrilla"（9 个字母，会做前缀匹配，
+        # 理论上可能碰到 "Guerrilla Tea" 这类无关小厂，误伤多时可删掉）
+        names: [Guerrilla]
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Media Molecule
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Polyphony Digital
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Bend Studio
+        names: [SIE Bend Studio]
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Housemarque
+        stake: 全资（2021 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Haven Studios
+        stake: 全资（2022 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Firesprite
+        stake: 全资（2021 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Nixxes Software
+        names: [Nixxes]
+        stake: 全资（2021 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Valkyrie Entertainment
+        stake: 全资（2021 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Team Asobi
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: San Diego Studio
+        names: [SIE San Diego Studio]
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: teamLFG
+        stake: 全资
+        source: https://www.playstation.com/en-us/corporate/playstation-studios/
+      - name: Bungie
+        stake: 全资（2022 年收购）
+        source: https://kotaku.com/sonys-ps5-era-studio-acquisition-spree-has-been-a-disaster-2000671404
+      - name: Bluepoint Games
+        stake: 全资（2026 年 2 月已关闭）
+        source: https://www.videogameschronicle.com/news/sony-is-shutting-down-bluepoint-developer-of-demons-souls-remake
+      - name: Firewalk Studios
+        stake: 全资（2024 年已关闭）
+        source: https://tech4gamers.com/playstation-shut-down-6-studios-ps5-generation/
+      - name: Neon Koi
+        stake: 全资（2024 年已关闭）
+        source: https://tech4gamers.com/playstation-shut-down-6-studios-ps5-generation/
+      - name: PlayStation London Studio
+        names: [SIE London Studio, SCE London Studio]
+        stake: 全资（2024 年已关闭）
+        source: https://tech4gamers.com/playstation-shut-down-6-studios-ps5-generation/
+      - name: PixelOpus
+        stake: 全资（2023 年已关闭）
+        source: https://tech4gamers.com/playstation-shut-down-6-studios-ps5-generation/
+      - name: SIE Japan Studio
+        names: [SCE Japan Studio]
+        stake: 全资（2021 年已解散）
+        source: https://tech4gamers.com/playstation-shut-down-6-studios-ps5-generation/
+      - name: Dark Outlaw Games
+        stake: 全资（2026 年 3 月已关闭）
+        source: https://www.gamesradar.com/games/playstation-reportedly-closes-another-first-party-studio-weeks-after-bluepoint-killing-black-ops-vets-aaa-project-and-laying-off-50-devs/
+      - name: Aniplex
+        # Steam 上的发行商字段有 "Aniplex Inc." 和 PC 品牌 "ANIPLEX.EXE"
+        names: [Aniplex Inc., ANIPLEX.EXE, Aniplex of America, アニプレックス]
+        stake: 全资（索尼音乐娱乐日本 100% 持有）
+        source: https://www.aniplex.co.jp/eng/index.html
+      - name: Lasengle
+        names: [ラセングル]
+        stake: 全资（Aniplex 2022 年取得全部股份，《Fate/Grand Order》开发运营）
+        source: https://gamebiz.jp/news/342432
+
+  - slug: nintendo
+    name: 任天堂
+    names:
+      - Nintendo
+      - 任天堂
+      - Nintendo EPD
+      - Nintendo EAD
+      - Nintendo of America
+      - Nintendo of Europe
+    fiscalYear: '2025.04-2026.03'
+    revenue: 23,130 亿日元
+    revenueUsd: 15.4
+    source: https://www.nintendo.co.jp/ir/pdf/2026/annual2603e.pdf
+    subsidiaries:
+      - name: Monolith Soft
+        names: [MONOLITH SOFTWARE, モノリスソフト]
+        stake: 控股（约 97%）
+        source: https://www.nintendo.co.jp/corporate/en/outline/index.html
+      - name: 1-UP Studio
+        stake: 全资
+        source: https://www.nintendo.co.jp/corporate/en/outline/index.html
+      - name: Nintendo Cube
+        names: [NDcube, Nd Cube]
+        stake: 控股（原 NDcube，现名 Nintendo Cube）
+        source: https://www.nintendo.co.jp/corporate/en/outline/index.html
+      - name: SRD
+        names: [Systems Research & Development]
+        stake: 全资（2022 年收购）
+        source: https://www.nintendo.co.jp/corporate/en/outline/index.html
+      - name: Next Level Games
+        stake: 全资（2021 年收购）
+        source: https://www.gamespot.com/articles/nintendo-buys-hogwarts-legacy-mortal-kombat-port-studio-ahead-of-switch-2-launch/1100-6523597/
+      - name: Shiver Entertainment
+        stake: 全资（2024 年从 Embracer 收购）
+        source: https://www.nintendo.co.jp/ir/pdf/2024/240521e.pdf
+      - name: Retro Studios
+        stake: 全资（经 Nintendo of America 持有）
+        source: https://www.retrostudios.com/
+
+  - slug: the-pokemon-company
+    name: 宝可梦公司
+    names:
+      - The Pokémon Company
+      - The Pokemon Company
+      - Pokémon Company
+      - 株式会社ポケモン
+      - 宝可梦公司
+      - The Pokémon Company International
+    fiscalYear: '2025.03-2026.02'
+    revenue: 5,314 亿日元
+    revenueUsd: 3.5
+    source: https://gamebiz.jp/news/426891
+    # 任天堂只持股约 32%（权益法），Game Freak、Creatures 各持一部分，三方都不过半，所以单列
+    subsidiaries: []
+
+  - slug: bandai-namco
+    name: 万代南梦宫
+    names:
+      - Bandai Namco
+      - BANDAI NAMCO Entertainment
+      - Bandai Namco Entertainment Inc.
+      - Bandai Namco Holdings
+      - Namco Bandai Games
+      - Bandai
+      - Namco
+      - 万代南梦宫
+      - 万代南梦宫娱乐
+      - バンダイナムコ
+      - バンダイナムコエンターテインメント
+    fiscalYear: '2025.04-2026.03'
+    revenue: 13,482.46 亿日元
+    revenueUsd: 9.0
+    source: https://www.bandainamco.co.jp/files/ir/financialstatements/pdf/20260513_en_Complement.pdf
+    subsidiaries:
+      - name: Bandai Namco Studios
+        names: [バンダイナムコスタジオ]
+        stake: 全资（万代南梦宫娱乐旗下）
+        source: https://www.bandainamco.co.jp/en/ir/library/assets/pdf/2024/integratedreports2024_en_128-129.pdf
+      - name: Bandai Namco Forge Digitals
+        names: [B.B. Studio, Bandai Namco Forge Digital]
+        stake: 全资（原 B.B. Studio，2025 年改名，Bandai Namco Studios 旗下）
+        source: https://www.gematsu.com/companies/bandai-namco-entertainment/bandai-namco-studios/bandai-namco-forge-digitals
+      - name: Bandai Namco Aces
+        stake: '51%（与 ILCA 合资，ILCA 持 49%）'
+        source: https://www.bandainamco.co.jp/files/BANDAI20NAMCO20ENTERTAINMENT20INC.20AND20ILCA20INC.pdf
+
+  - slug: square-enix
+    name: 史克威尔艾尼克斯
+    names:
+      - Square Enix
+      - SQUARE ENIX CO., LTD.
+      - Square Enix Holdings
+      - スクウェア・エニックス
+      - 史克威尔艾尼克斯
+      - 史克威尔·艾尼克斯
+      - 史克威尔
+    fiscalYear: '2025.04-2026.03'
+    revenue: 2,976.61 亿日元
+    revenueUsd: 1.98
+    source: https://www.hd.square-enix.com/eng/news/pdf/26q4release.pdf
+    subsidiaries:
+      - name: Taito
+        names: [TAITO CORPORATION, TAITO CORP., タイトー, 太东]
+        stake: 全资
+        source: https://www.hd.square-enix.com/eng/company/group.html
+
+  - slug: capcom
+    name: 卡普空
+    names:
+      - Capcom
+      - CAPCOM Co., Ltd.
+      - カプコン
+      - 卡普空
+    fiscalYear: '2025.04-2026.03'
+    revenue: 1,953.65 亿日元
+    revenueUsd: 1.30
+    source: https://www.capcom.co.jp/ir/english/news/pdf/e260513b.pdf
+    subsidiaries: []
+
+  - slug: sega-sammy
+    name: 世嘉飒美
+    names:
+      - SEGA
+      - SEGA CORPORATION
+      - SEGA Games
+      - SEGA of America
+      - SEGA Europe
+      - Sega Sammy
+      - Sonic Team
+      - Ryu Ga Gotoku Studio
+      - RGG Studio
+      - 世嘉
+      - 世嘉飒美
+      - セガ
+      - セガサミー
+      - 如龙工作室
+    fiscalYear: '2025.04-2026.03'
+    revenue: 约 4,875 亿日元
+    revenueUsd: 3.25
+    source: https://www.segasammy.co.jp/cms/wp-content/uploads/pdf/en/ir/20260512_q4_tanshin_e.pdf
+    subsidiaries:
+      - name: Atlus
+        names: ['ATLUS CO., LTD.', Atlus USA, アトラス]
+        stake: 全资
+        source: https://www.sega.co.jp/en/group/summary/
+      - name: Creative Assembly
+        names: [The Creative Assembly]
+        stake: 全资
+        source: https://www.sega.co.jp/en/group/summary/
+      - name: Sports Interactive
+        stake: 全资
+        source: https://www.sega.co.jp/en/group/summary/
+      - name: Two Point Studios
+        stake: 全资
+        source: https://www.sega.co.jp/en/group/summary/
+      - name: Rovio Entertainment
+        names: [Rovio]
+        stake: 全资（2023 年收购，2026 年计提减值并重组）
+        source: https://www.sega.co.jp/en/group/summary/
+      - name: Sega Hardlight
+        names: [HARDlight Studio]
+        stake: 全资
+        source: https://www.sega.co.jp/en/group/summary/
+
+  - slug: konami
+    name: 科乐美
+    names:
+      - KONAMI
+      - Konami Digital Entertainment
+      - Konami Group
+      - コナミ
+      - コナミデジタルエンタテインメント
+      - 科乐美
+    fiscalYear: '2025.04-2026.03'
+    revenue: 4,936.77 亿日元
+    revenueUsd: 3.29
+    source: https://img.konami.com/ir/en/ir-data/statements/2026/en0508_mxk5dz.pdf
+    subsidiaries: []
+
+  - slug: kadokawa
+    name: 角川
+    names:
+      - KADOKAWA
+      - KADOKAWA CORPORATION
+      - KADOKAWA GAMES
+      - 角川
+      - 角川游戏
+      - 角川ゲームス
+    fiscalYear: '2025.04-2026.03'
+    revenue: 2,829.08 亿日元
+    revenueUsd: 1.89
+    source: https://www2.jpx.co.jp/disc/94680/081220260511523375_tse-acedjpsm-94680-20260514394680-ixbrl.htm
+    # 索尼约 10%、Oasis 约 13.76%，都不控股，角川自己单列
+    subsidiaries:
+      - name: FromSoftware
+        names: ['FromSoftware, Inc.', From Software, フロム・ソフトウェア]
+        stake: '69.7%（腾讯 Sixjoy 约 16.25%、SIE 约 14.09% 为少数股东）'
+        source: https://edinetdb.jp/company/E30731/text?fy=2024
+      - name: Spike Chunsoft
+        names: ['Spike Chunsoft Co., Ltd.', Chunsoft, スパイク・チュンソフト]
+        stake: 全资（间接持有 100%）
+        source: https://edinetdb.jp/company/E30731/text?fy=2024
+      - name: Acquire
+        # Steam 写法 "ACQUIRE Corp."；"Acquire" 是 7 个字母的普通英文词，会做前缀匹配，有少量误伤风险
+        names: [ACQUIRE Corp., アクワイア]
+        stake: 全资（2024 年 100% 子公司化）
+        source: https://www.gamebusiness.jp/article/2024/02/08/22743.html
+
+  - slug: cyberagent
+    name: CyberAgent
+    names:
+      - CyberAgent
+      - CyberAgent, Inc.
+      - サイバーエージェント
+    fiscalYear: '2025.10-2026.09'
+    revenue: 9,706 亿日元
+    revenueUsd: 6.4
+    source: https://www2.jpx.co.jp/disc/47510/081220261111572869_tse-acedjpsm-47510-20261111347510-ixbrl.htm
+    subsidiaries:
+      - name: Cygames
+        names: ['Cygames, Inc.', サイゲームス]
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: Applibot
+        names: [アプリボット]
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: QualiArts
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: Sumzap
+        names: [サムザップ]
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: Colorful Palette
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: GOODROID
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+      - name: Grenge
+        names: [グレンジ]
+        stake: 控股（并表子公司）
+        source: https://www.cyberagent.co.jp/corporate/group/
+
+  - slug: mixi
+    name: MIXI
+    names:
+      - MIXI
+      - MIXI, Inc.
+      - 株式会社MIXI
+      - ミクシィ
+      - XFLAG
+    fiscalYear: '2025.04-2026.03'
+    revenue: 1,713.69 亿日元
+    revenueUsd: 1.14
+    source: https://www2.jpx.co.jp/disc/21210/081220260514535353_tse-acedjpsm-21210-20260515321210-ixbrl.htm
+    # 本财年增收主要来自新并表的 PointsBet（体育博彩）；游戏所在的数字娱乐事业约 839 亿日元
+    subsidiaries: []
+
+  - slug: toho
+    name: 东宝
+    names:
+      - TOHO
+      - TOHO CO., LTD.
+      - TOHO Games
+      - 東宝
+      - 东宝
+    fiscalYear: '2025.03-2026.02'
+    revenue: 3,606.63 亿日元（营业收入）
+    revenueUsd: 2.4
+    source: https://www2.jpx.co.jp/disc/96020/081220260410501786_tse-acedjpsm-96020-20260414396020-ixbrl.htm
+    # TOHO Games 是东宝自己的游戏事业品牌，不是独立子公司，写在 names 里
+    subsidiaries: []
+
+  - slug: kodansha
+    name: 讲谈社
+    names:
+      - Kodansha
+      - 講談社
+      - 讲谈社
+      - Kodansha Game Creators Lab
+      - 講談社ゲームクリエイターズラボ
+    fiscalYear: '2024.12-2025.11'
+    revenue: 1,691 亿日元
+    revenueUsd: 1.12
+    # 讲谈社非上市，数字来自汇总官报决算公告的 catr.jp（只在搜索结果里看到，直接打开 403）；
+    # 和讲谈社历年 1,700 亿日元上下的规模一致。Steam 上发行商字段写 "Kodansha"，约 50 款。
+    source: https://catr.jp/companies/41005/76300
+    subsidiaries: []
+
+  - slug: microsoft
+    name: 微软
+    names:
+      - Microsoft
+      - 微软
+      - Xbox Game Studios
+      - Xbox Game Studios Publishing
+      - Xbox # 报道里常只写 Xbox（如《OD》），4 个字母只做精确匹配
+      - Microsoft Studios
+      - Microsoft Game Studios
+      - Microsoft Casual Games
+    fiscalYear: '2025.07-2026.06'
+    revenue: 3318.39 亿美元
+    revenueUsd: 331.8
+    source: https://news.microsoft.com/source/2026/07/29/microsoft-cloud-and-ai-strength-fuels-fourth-quarter-results-4
+    subsidiaries:
+      # Xbox Game Studios（2026 年 9 月起部分工作室改由动视、Bethesda、King 管理，仍都在微软内部）
+      - name: Halo Studios
+        names: [343 Industries]
+        stake: 全资（2024 年由 343 Industries 更名；2026 年 Halo 系列改由动视新团队开发，工作室缩编保留）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: The Coalition
+        names: [Black Tusk Studios]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: Playground Games
+        names: [Playground Games Redmond]
+        stake: 全资（2018 年收购；2026 年 9 月与 Turn 10 合并）
+        source: https://news.microsoft.com/source/2018/06/10/microsoft-doubles-its-game-development-studios-and-showcases-more-than-50-games-on-e3-stage-including-18-console-launch-exclusives-and-15-world-premieres/
+      - name: Turn 10 Studios
+        stake: 全资（2026 年 9 月并入 Playground Games，改名 Playground Games Redmond）
+        source: https://www.engadget.com/2265293/xbox-reset-continues-with-268-job-cuts-activision-making-the-next-halo-game/
+      - name: Rare Ltd
+        names: [Rare Ltd.]
+        stake: 全资（2002 年收购；2026 年改由动视管理）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: Obsidian Entertainment
+        stake: 全资（2018 年收购；2026 年改归 Bethesda/ZeniMax 管理）
+        source: https://news.xbox.com/en-us/2018/11/10/obsidian-inxile-join-microsoft-studios/
+      - name: inXile Entertainment
+        stake: 全资（2018 年收购）
+        source: https://news.xbox.com/en-us/2018/11/10/obsidian-inxile-join-microsoft-studios/
+      - name: Mojang Studios
+        names: [Mojang AB, Mojang]
+        stake: 全资（2014 年收购）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: World's Edge
+        stake: 全资（2026 年改由动视管理）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: Ninja Theory
+        stake: 全资（2026 年两笔出售协议告吹，9 月起就拟关闭与员工协商）
+        source: https://www.pushsquare.com/news/2026/09/microsoft-closing-hellblade-dev-ninja-theory-after-failed-buyout-talks
+      - name: The Initiative
+        stake: 全资（2025 年 7 月已关闭）
+        source: https://www.windowscentral.com/gaming/xbox/microsoft-is-closing-down-xbox-studio-the-initiative
+      - name: Lionhead Studios
+        stake: 全资（2016 年已关闭）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      - name: Ensemble Studios
+        stake: 全资（2009 年已关闭）
+        source: https://en.wikipedia.org/wiki/Xbox_Game_Studios
+      # Bethesda / ZeniMax
+      - name: ZeniMax Media
+        names: [ZeniMax]
+        stake: 全资（2021 年收购）
+        source: https://news.xbox.com/en-us/2021/03/09/officially-welcoming-bethesda-to-the-xbox-family/
+      - name: Bethesda Softworks
+        names: [Bethesda, 贝塞斯达, B社]
+        stake: 全资（ZeniMax 旗下）
+        source: https://news.xbox.com/en-us/2021/03/09/officially-welcoming-bethesda-to-the-xbox-family/
+      - name: Bethesda Game Studios
+        stake: 全资（含 Montreal、Dallas、Austin）
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      - name: id Software
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      - name: MachineGames
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      - name: ZeniMax Online Studios
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      - name: Roundhouse Studios
+        stake: 全资（2024 年并入 ZeniMax Online Studios）
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      - name: Arkane Studios
+        names: [Arkane Lyon]
+        stake: 全资（里昂工作室 2026 年 7 月起就出售、分拆或关闭协商中，期限 2026-12-13）
+        source: https://www.engadget.com/2265293/xbox-reset-continues-with-268-job-cuts-activision-making-the-next-halo-game/
+      - name: Arkane Austin
+        stake: 全资（2024 年已关闭）
+        source: https://en.wikipedia.org/wiki/ZeniMax_Media
+      # Activision Blizzard King
+      - name: Activision
+        names: [Activision Blizzard, Activision Publishing, 动视, 动视暴雪]
+        stake: 全资（2023 年 10 月收购完成）
+        source: https://news.xbox.com/en-us/2023/10/13/xbox-activision-blizzard/
+      - name: Infinity Ward
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Treyarch
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Sledgehammer Games
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Raven Software
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: High Moon Studios
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Beenox
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Demonware
+        stake: 全资（动视旗下，技术支持）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Digital Legends Entertainment
+        stake: 全资（2021 年由动视收购）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Elsewhere Entertainment
+        stake: 全资（2024 年动视新建）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Solid State Studios
+        stake: 全资（动视旗下）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Neversoft Entertainment
+        names: [Neversoft]
+        stake: 全资（2014 年并入 Infinity Ward）
+        source: https://en.wikipedia.org/wiki/Activision
+      - name: Blizzard Entertainment
+        names: ['Blizzard Entertainment, Inc.', Blizzard, 暴雪, 暴雪娱乐]
+        stake: 全资
+        source: https://news.xbox.com/en-us/2023/10/13/xbox-activision-blizzard/
+      - name: Blizzard Albany
+        names: [Vicarious Visions]
+        stake: 全资（原 Vicarious Visions，2022 年更名）
+        source: https://en.wikipedia.org/wiki/Blizzard_Entertainment
+      - name: Proletariat
+        names: [Blizzard Boston]
+        stake: 全资（2022 年由暴雪收购）
+        source: https://en.wikipedia.org/wiki/Blizzard_Entertainment
+      - name: King Digital Entertainment
+        names: [King.com, King] # 报道里常只写 King（如 Candy Crush），4 个字母只做精确匹配
+        stake: 全资
+        source: https://news.xbox.com/en-us/2023/10/13/xbox-activision-blizzard/
+
+  - slug: take-two
+    name: Take-Two
+    names:
+      - Take-Two Interactive
+      - Take-Two Interactive Software
+      - Take 2 Interactive
+      - Take-Two
+    fiscalYear: '2025.04-2026.03'
+    revenue: 66.56 亿美元（GAAP 净收入）
+    revenueUsd: 6.66
+    source: https://ir.take2games.com/node/32161/pdf
+    subsidiaries:
+      - name: 2K
+        names: [2K Games, 2K Sports, 2K Play, 2K Czech, 2K Marin, 2K Australia, 2K China]
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Rockstar Games
+        names:
+          - R星
+          - Rockstar North
+          - Rockstar San Diego
+          - Rockstar Toronto
+          - Rockstar Leeds
+          - Rockstar Lincoln
+          - Rockstar London
+          - Rockstar New England
+          - Rockstar India
+          - Rockstar Dundee
+          - Rockstar Australia
+          - Rockstar Studios
+          - Rockstar Vancouver
+          - Rockstar Vienna
+          - DMA Design
+          - Ruffian Games
+          - Video Games Deluxe
+        stake: 全资（Rockstar Vancouver 2012 年并入 Toronto，Rockstar Vienna 2006 年已关闭）
+        source: https://en.wikipedia.org/wiki/Rockstar_Games
+      - name: Firaxis Games
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Visual Concepts
+        names: [Visual Concepts Entertainment]
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Hangar 13
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Cloud Chamber
+        stake: 全资（2K 2019 年新建）
+        source: https://www.nasdaq.com/press-release/2k-announces-newly-formed-studio-cloud-chambertm-developing-next-iteration-in
+      - name: 31st Union
+        names: [2K Silicon Valley]
+        stake: 全资（2K 2019 年新建）
+        source: https://2k.com/en-US/blog/2k-silicon-valley-announces-official-studio-name/
+      - name: Cat Daddy Games
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: HB Studios
+        stake: 全资（2021 年收购）
+        source: https://ir.take2games.com/node/27456/pdf
+      - name: Ghost Story Games
+        names: [Irrational Games, 2K Boston]
+        stake: 全资（前身 Irrational Games）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Gearbox Software
+        names: [Gearbox Entertainment, Gearbox Publishing, Gearbox Studio Quebec]
+        stake: 全资（2024 年 6 月从 Embracer 收购）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025038963/ttwo-20250630.htm
+      - name: Zynga
+        names: [Zynga Inc.]
+        stake: 全资（2022 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Small Giant Games
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: NaturalMotion
+        names: [NaturalMotion Games]
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Peak Games
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Rollic
+        names: [Rollic Games]
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Gram Games
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: StarLark
+        names: [StarLark Games]
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Socialpoint
+        names: [Social Point]
+        stake: 全资（Zynga 旗下）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Nordeus
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Popcore
+        names: [Popcore Games]
+        stake: 全资
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Echtra Games
+        stake: 全资（截至 2025-03 的 SEC 子公司清单仍列出）
+        source: https://www.sec.gov/Archives/edgar/data/946581/000162828025026694/ex-21103312025.htm
+      - name: Roll7
+        stake: 全资（2024 年已关闭）
+        source: https://www.gameinformer.com/news/2024/05/02/take-two-interactive-is-closing-the-studios-behind-rollerdrome-and-kerbal-space
+      - name: Intercept Games
+        stake: 全资（2024 年已关闭）
+        source: https://www.gameinformer.com/news/2024/05/02/take-two-interactive-is-closing-the-studios-behind-rollerdrome-and-kerbal-space
+      - name: Playdots
+        stake: 全资（已关闭，Two Dots 转给 Zynga 其他工作室）
+        source: https://www.gamedeveloper.com/game-platforms/take-two-to-shutdown-i-dots-i-developer-playdots
+
+  - slug: ubisoft
+    name: 育碧
+    names:
+      - Ubisoft
+      - Ubisoft Entertainment
+      - 育碧
+    fiscalYear: '2025.04-2026.03'
+    revenue: 13.957 亿欧元（IFRS 15 销售额；净预订额 15.251 亿欧元）
+    revenueUsd: 1.6
+    source: https://mfn.se/all/a/ubisoft-entertainment-sa/ubisoft-reports-full-year-2025-26-earnings-figures-16d613e6
+    subsidiaries:
+      # 以 Ubisoft 开头的工作室（Ubisoft Montreal、Ubisoft Quebec 等）已由本体的 "Ubisoft" 前缀覆盖，这里只列名字不带 Ubisoft 的
+      - name: Vantage Studios
+        stake: 控股（腾讯持 26.32% 经济权益，育碧独家控制并表）
+        source: https://gamesbeat.com/tencent-completes-investment-in-ubisofts-vantage-studios/
+      - name: Massive Entertainment
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Red Storm Entertainment
+        stake: 全资（2025 年起不再自主开发，转为支持工作室）
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: RedLynx
+        stake: 全资（2026 年 10 月宣布拟关闭）
+        source: https://en.wikipedia.org/wiki/RedLynx
+      - name: Nadeo
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Ivory Tower
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Blue Mammoth Games
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Blue Byte
+        names: [Blue Byte Software]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Related Designs
+        stake: 全资（现 Ubisoft Mainz）
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Reflections Interactive
+        stake: 全资（现 Ubisoft Reflections）
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Kolibri Games
+        stake: 全资
+        source: https://www.pocketgamer.biz/ubisoft-moves-mobile-studios-and-ip-into-new-creative-house-under-wide-ranging-restructure/
+      - name: Ketchapp
+        stake: 全资
+        source: https://www.pocketgamer.biz/ubisoft-moves-mobile-studios-and-ip-into-new-creative-house-under-wide-ranging-restructure/
+      - name: Green Panda Games
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Owlient
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: 1492 Studio
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: FreeStyleGames
+        stake: 全资（后改名 Ubisoft Leamington，2025 年已关闭）
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+      - name: Future Games of London
+        stake: 全资（后改名 Ubisoft London，2023 年已关闭）
+        source: https://en.wikipedia.org/wiki/List_of_Ubisoft_subsidiaries
+
+  - slug: embracer
+    name: Embracer
+    names:
+      - Embracer Group
+      - Embracer
+      - Fellowship Entertainment # Embracer 计划分拆的业务板块，目前仍在集团内
+    fiscalYear: '2025.04-2026.03' # 不含已分拆的 Coffee Stain Group
+    revenue: 159.06 亿瑞典克朗
+    revenueUsd: 1.67
+    source: https://www.inderes.dk/en/releases/embracer-group-publishes-interim-report-q4-january-march-2026-adjusted-ebit-amounted-to-sek-360-million
+    subsidiaries:
+      # 控股关系以 Embracer 维基百科页的子公司清单为准（官网的公司列表是脚本渲染，取不到）；Fellowship Entertainment 计划 2027 年分拆，目前仍在集团内
+      - name: THQ Nordic
+        names: [Nordic Games]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: HandyGames
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Bugbear Entertainment
+        names: [Bugbear]
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: DigixArt
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Purple Lamp
+        names: [Purple Lamp Studios]
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Snapshot Games
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Tarsier Studios
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Zen Studios
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Experiment 101
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Grimlore Games
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Kaiko
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Alkimia Interactive
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Gate21
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Nine Rocks Games
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Ashborne Games
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Massive Miniteam
+        stake: 全资（THQ Nordic 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Piranha Bytes
+        stake: 全资（2024 年已关闭）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Pieces Interactive
+        stake: 全资（2024 年已关闭）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Mirage Game Studios
+        stake: 全资（2025 年已关闭）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Plaion
+        names: [Koch Media, Prime Matter]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Milestone S.r.l.
+        stake: 全资（Plaion 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Vertigo Games
+        stake: 全资（Plaion 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Deep Silver
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Dambuster Studios
+        names: [Deep Silver Dambuster Studios]
+        stake: 全资（Deep Silver 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Fishlabs
+        names: [Deep Silver Fishlabs]
+        stake: 全资（Deep Silver 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Volition
+        names: [Deep Silver Volition]
+        stake: 全资（2023 年已关闭）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Free Radical Design
+        stake: 全资（2023 年已关闭）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Crystal Dynamics
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Eidos-Montréal
+        names: [Eidos Montreal, Eidos Interactive]
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Warhorse Studios
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: 4A Games
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Flying Wild Hog
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Gunfire Games
+        stake: 全资（Fellowship Entertainment 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: RedOctane Games
+        names: [RedOctane]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Tripwire Interactive
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Aspyr Media
+        names: [Aspyr]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Beamdog
+        stake: 全资（Aspyr 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Deca Games
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: A Thinking Ape Entertainment
+        names: [A Thinking Ape]
+        stake: 全资（Deca Games 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: CrazyLabs
+        stake: 控股（并表，Deca Games 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Demiurge Studios
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: DestinyBit
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+      - name: Limited Run Games
+        stake: 全资（Freemode 旗下）
+        source: https://en.wikipedia.org/wiki/Embracer_Group
+
+  - slug: hasbro
+    name: 孩之宝
+    names:
+      - Hasbro
+      - 孩之宝
+    fiscalYear: '2025'
+    revenue: 47.013 亿美元
+    revenueUsd: 4.70
+    source: https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm
+    subsidiaries:
+      - name: Wizards of the Coast
+        names: [威世智]
+        stake: 全资
+        source: https://en.wikipedia.org/wiki/Wizards_of_the_Coast
+      - name: Archetype Entertainment
+        stake: 全资（威世智旗下）
+        source: https://en.wikipedia.org/wiki/Wizards_of_the_Coast
+      - name: Invoke Studios
+        names: [Tuque Games]
+        stake: 全资（威世智 2019 年收购，原名 Tuque Games）
+        source: https://en.wikipedia.org/wiki/Wizards_of_the_Coast
+      - name: Skeleton Key
+        stake: 全资（威世智旗下；在研项目据报 2026 年取消，工作室现状未确认）
+        source: https://en.wikipedia.org/wiki/Wizards_of_the_Coast
+      - name: Atomic Arcade
+        stake: 全资（2026 年 2 月已关闭）
+        source: https://gematsu.com/2026/05/wizards-of-the-coast-cancels-giant-skulls-dungeons-dragons-action-adventure-game
+
+  - slug: mtg
+    name: MTG
+    names:
+      - Modern Times Group
+      - MTG
+      - Playamp
+    fiscalYear: '2025'
+    revenue: 115.79 亿瑞典克朗
+    revenueUsd: 1.17 # 按 2025 年均汇率约 9.9 瑞典克朗/美元换算；2025 年起并入 Plarium 后过线
+    source: https://www.mtg.com/press-releases/all-time-high-revenues-and-adjusted-ebitda-underscore-strong-finish-to-the-year-with-8-organic-growth-for-q4-and-9-for-2025/
+    subsidiaries:
+      - name: Plarium
+        names: [Plarium Global]
+        stake: 全资（2025 年从 Aristocrat 收购）
+        source: https://www.mtg.com/playamp/
+      - name: InnoGames
+        stake: 全资
+        source: https://www.mtg.com/playamp/
+      - name: Hutch Games
+        names: [Hutch]
+        stake: 控股（并表）
+        source: https://www.mtg.com/playamp/
+      - name: Snowprint Studios
+        names: [Snowprint]
+        stake: 控股（并表）
+        source: https://www.mtg.com/playamp/
+      - name: Ninja Kiwi
+        stake: 控股（并表）
+        source: https://www.mtg.com/playamp/
+      - name: Futureplay
+        names: [Futureplay Games]
+        stake: 全资（2021 年被 Plarium 收购，2025 年随 Plarium 并入 MTG）
+        source: https://www.mtg.com/playamp/futureplay/
+      - name: PlaySimple
+        names: [PlaySimple Games]
+        stake: 控股（并表）
+        source: https://www.mtg.com/playsimple/playsimple/
+
+  - slug: electronic-arts
+    name: 艺电
+    names:
+      - Electronic Arts
+      - EA
+      - EA Games
+      - EA Sports
+      - EA Swiss Sarl
+      - EA Entertainment
+      - Battlefield Studios
+      - EA Vancouver
+      - EA Canada
+      - EA Orlando
+      - EA Tiburon
+      - EA Romania
+      - EA Korea
+      - EA Capital Games
+      - EA Mobile
+      - EA Gothenburg
+      - Ghost Games
+      - EA Black Box
+      - EA Los Angeles
+      - EA Phenomic
+      - 美国艺电
+    fiscalYear: '2025.04-2026.03'
+    revenue: '75.31 亿美元'
+    revenueUsd: 7.53
+    source: https://s204.q4cdn.com/701424631/files/doc_financials/2026/q4/Q4-FY26-Earnings-Release_FINAL.pdf
+    # 2026-08-04 完成私有化，PIF 持股约 93.4%、Silver Lake 约 5.5%、Affinity 约 1.1%；
+    # PIF 直接持有，没有并入 Savvy Games Group（2026 年 9 月有合并传闻，未落地），所以单列。
+    subsidiaries:
+      - name: Respawn Entertainment
+        names: [Respawn, 重生娱乐]
+        stake: 全资（2017 年收购）
+        source: https://www.ea.com/studios
+      - name: DICE
+        names: [EA DICE, EA Digital Illusions CE]
+        stake: 全资（2006 年收购）
+        source: https://www.ea.com/studios
+      - name: Criterion Games
+        names: [Criterion Software]
+        stake: 全资（2004 年收购）
+        source: https://www.ea.com/studios
+      - name: Motive Studio
+        names: [Motive] # Steam 上《死亡空间》重制版的开发商就写 "Motive"
+        stake: 全资（2015 年自建）
+        source: https://www.ea.com/studios
+      - name: Ripple Effect Studios
+        stake: 全资（原 DICE Los Angeles）
+        source: https://www.ea.com/studios
+      - name: Maxis
+        stake: 全资（1997 年收购）
+        source: https://www.ea.com/studios
+      - name: Codemasters
+        names: [科德大师]
+        stake: 全资（2021 年收购）
+        source: https://www.ea.com/studios
+      - name: Full Circle
+        stake: 全资（2021 年自建）
+        source: https://www.ea.com/studios
+      - name: PopCap Games
+        names: [宝开]
+        stake: 全资（2011 年收购）
+        source: https://www.ea.com/studios
+      - name: Firemonkeys Studios
+        names: [Firemonkeys]
+        stake: 全资（2012 年合并 Firemint 与 Iron Monkey 而成）
+        source: https://www.ea.com/studios
+      - name: Playdemic
+        stake: 全资（2021 年收购）
+        source: https://www.ea.com/studios
+      - name: Metalhead Software
+        stake: 全资（2021 年收购）
+        source: https://www.ea.com/studios
+      - name: Glu Mobile
+        stake: 全资（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: BioWare
+        names: [BioWare Corp]
+        stake: 全资（2007 年收购，2026 年 10 月宣布关闭）
+        source: https://kotaku.com/ea-to-shut-down-bioware-and-cancel-the-next-mass-effect-game-2000748374
+      - name: Cliffhanger Games
+        stake: 全资（2025 年 5 月已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Visceral Games
+        stake: 全资（2017 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Westwood Studios
+        stake: 全资（2003 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Bullfrog Productions
+        stake: 全资（2001 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Origin Systems
+        stake: 全资（2004 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Pandemic Studios
+        stake: 全资（2009 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Mythic Entertainment
+        names: [EA Mythic]
+        stake: 全资（2014 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Danger Close Games
+        stake: 全资（2013 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Playfish
+        stake: 全资（2013 年已关闭）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+      - name: Chillingo
+        names: [EA Chillingo]
+        stake: 全资（2023 年已解散）
+        source: https://en.wikipedia.org/wiki/Electronic_Arts
+
+  - slug: skydance
+    name: 派拉蒙天舞
+    names:
+      - Skydance
+      - Paramount Skydance
+      - Paramount Games
+      - Paramount Games Studio
+      - 派拉蒙
+    fiscalYear: '2025'
+    revenue: '288.91 亿美元（2025 年前身期 1–8 月 166.22 亿美元 + 继任期 8–12 月 122.69 亿美元）'
+    revenueUsd: 28.9
+    source: https://www.sec.gov/Archives/edgar/data/2041610/000204161026000011/psky-20251231.htm
+    # 2026-02 华纳兄弟探索改与派拉蒙天舞签约（Netflix 退出），2026-10-06 交割，合并后公司改名 Skydance；
+    # 华纳兄弟游戏随之并入，和 Paramount Games Studio 合并成一个游戏部门。华纳不再单列。
+    subsidiaries:
+      - name: Warner Bros. Games
+        names:
+          [
+            WB Games,
+            Warner Bros. Interactive Entertainment,
+            Warner Bros. Interactive,
+            Portkey Games,
+            华纳兄弟游戏,
+            华纳游戏,
+          ]
+        stake: 全资（2026 年 10 月随华纳兄弟探索并入）
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: Avalanche Software # 不要写 "Avalanche"：瑞典的 Avalanche Studios Group 是独立公司
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: NetherRealm Studios
+        names: [NetherRealm]
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: Rocksteady Studios
+        names: [Rocksteady]
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: TT Games
+        names: [Traveller's Tales, TT Fusion]
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: Warner Bros. Games Montréal
+        names: [Warner Bros. Games Montreal, WB Games Montréal, WB Games Montreal]
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: WB Games Boston
+        names: [Warner Bros. Games Boston, Turbine]
+        stake: 全资
+        source: https://www.videogameschronicle.com/news/paramount-and-warner-bros-combine-video-game-divisions-after-110bn-skydance-merger/
+      - name: Monolith Productions # 不要写单独的 "Monolith"：会按前缀误配任天堂的 Monolith Soft
+        stake: 全资（2025 年 2 月已关闭）
+        source: https://gamedeveloper.com/business/wb-games-shuts-down-three-internal-devs-including-monolith-and-player-first
+      - name: Player First Games
+        stake: 全资（2024 年收购，2025 年 2 月已关闭）
+        source: https://gamedeveloper.com/business/wb-games-shuts-down-three-internal-devs-including-monolith-and-player-first
+      - name: Warner Bros. Games San Diego
+        names: [WB Games San Diego]
+        stake: 全资（2025 年 2 月已关闭）
+        source: https://gamedeveloper.com/business/wb-games-shuts-down-three-internal-devs-including-monolith-and-player-first
+      - name: Skydance Interactive
+        names: [Skydance Games, Skydance New Media]
+        stake: 全资（2026 年 6 月并入 Paramount Games Studio）
+        source: https://www.skydance.com/news/paramount-forms-unified-games-studio-names-tony-driscoll-as-president
+
+  - slug: disney
+    name: 迪士尼
+    names:
+      - Disney
+      - The Walt Disney Company
+      - Walt Disney
+      - Disney Games
+      - Disney Interactive
+      - Disney Interactive Studios
+      - Disney & Pixar Games
+      - Marvel Games # 不要写单独的 "Marvel"：会按前缀误配 Marvelous
+      - 迪士尼
+      - 华特迪士尼
+    fiscalYear: '2025.10-2026.09' # 截至 2026-10-03（53 周）
+    revenue: '1023.44 亿美元'
+    revenueUsd: 102.3
+    source: https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/dis-20261003.htm
+    subsidiaries:
+      - name: Lucasfilm Games
+        names: [Lucasfilm, LucasArts, 卢卡斯影业, 卢卡斯艺术]
+        stake: 全资（2012 年迪士尼收购卢卡斯影业）
+        source: https://en.wikipedia.org/wiki/Lucasfilm
+
+  - slug: netflix
+    name: 奈飞
+    names:
+      - Netflix
+      - Netflix Games
+      - 网飞
+    fiscalYear: '2025'
+    revenue: '451.83 亿美元'
+    revenueUsd: 45.2
+    source: https://www.sec.gov/Archives/edgar/data/1065280/000106528026000034/nflx-20251231.htm
+    subsidiaries:
+      - name: Next Games
+        stake: 全资（2022 年收购，截至 2026 年 8 月是 Netflix 仅剩的自有工作室）
+        source: https://aftermath.site/netflix-games-studio-shut-down-night-school-unhinged-oxenfree/
+      - name: Night School Studio
+        stake: 全资（2021 年收购，2026 年 8 月已关闭）
+        source: https://gameinformer.com/2026/08/13/netflix-closes-two-gaming-studios-including-oxenfree-developer-night-school
+      - name: Boss Fight Entertainment
+        stake: 全资（2022 年收购，2025 年已关闭）
+        source: https://aftermath.site/netflix-games-studio-shut-down-night-school-unhinged-oxenfree/
+
+  - slug: amazon
+    name: 亚马逊
+    names:
+      - Amazon Games
+      - Amazon Game Studios
+      - 亚马逊游戏
+    fiscalYear: '2025'
+    revenue: '7169.24 亿美元'
+    revenueUsd: 716.9
+    source: https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm
+    # 2025 年 10 月大幅裁撤，停掉大部分自研 3A/MMO；New World 停止更新、服务器开到 2026 年底。
+    subsidiaries:
+      - name: Amazon Games Orange County
+        names: [Double Helix Games]
+        stake: 全资（2014 年收购 Double Helix，2025 年裁员后仍在）
+        source: https://en.wikipedia.org/wiki/Amazon_Game_Studios
+      - name: Relentless Studios
+        names: [Amazon Game Studios Seattle]
+        stake: 全资（亚马逊自建）
+        source: https://en.wikipedia.org/wiki/Amazon_Game_Studios
+      - name: Amazon Games San Diego
+        stake: 全资（亚马逊自建）
+        source: https://en.wikipedia.org/wiki/Amazon_Game_Studios
+
+  - slug: savvy-games-group
+    name: Savvy Games Group
+    names:
+      - Savvy Games Group
+      - Savvy Games
+      - Savvy游戏集团
+    fiscalYear: '2024'
+    revenue: '约 19.9 亿美元（只算 Scopely：AppMagic 估算的 2024 年应用内购买净收入，已扣平台分成；Savvy 未公布集团收入）'
+    revenueUsd: 2.0
+    source: https://mobilegamer.biz/the-top-grossing-mobile-game-publishers-of-2024/
+    # PIF 全资。Scopely 累计收入 2024 年底过 100 亿美元、2026 年 3 月过 150 亿美元，2025 年实际收入远超 10 亿美元。
+    # 2026 年 3 月签约收购沐瞳（Moonton），截至今天未见交割，暂不放进来，见文末存疑。
+    subsidiaries:
+      - name: Scopely
+        stake: 控股（2023 年 7 月以 49 亿美元收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: Scopely Explore
+        names: [Niantic]
+        stake: 全资（Scopely 2025 年 5 月收购 Niantic 游戏业务，2026 年改名 Scopely Explore；AR 平台 Niantic Spatial 不在内）
+        source: https://www.scopely.com/en/news/inside-the-deal-scopely-leaders-reflect-on-the-niantic-games-acquisition-one-year-in
+      - name: GSN Games
+        stake: 全资（Scopely 2021 年从索尼收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: DIGIT Game Studios
+        stake: 全资（Scopely 2019 年收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: PierPlay
+        stake: 全资（Scopely 2020 年收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: FoxNext Games
+        names: [FoxNext Games Los Angeles]
+        stake: 全资（Scopely 2020 年从迪士尼收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: Tag Games
+        stake: 全资（Scopely 2023 年收购）
+        source: https://en.wikipedia.org/wiki/Scopely
+      - name: Loom Games
+        stake: 控股（Scopely 2026 年 2 月收购多数股权）
+        source: https://www.pocketgamer.biz/the-brian-ward-era-how-savvy-built-saudi-arabias-games-industry-and-what-happens-next/
+      - name: Steer Studios
+        names: [Savvy Games Studios]
+        stake: 全资（Savvy 自建）
+        source: https://www.savvygames.com/news/savvy-games-group-publishes-annual-report-for-2024
+
+  - slug: epic-games
+    name: Epic Games
+    names:
+      - Epic Games
+      - Epic Games Publishing
+      - Epic MegaGames
+    fiscalYear: '2022'
+    revenue: '约 60 亿美元（Forbes 2023-11 报道的 2022 年收入；Epic 不公开财报，之后年份没有可靠数字）'
+    revenueUsd: 6
+    source: https://en.wikipedia.org/wiki/Epic_Games
+    # 腾讯约 28%、迪士尼约 9%、索尼约 5% 都是少数股权，Tim Sweeney 控制，单列。
+    subsidiaries:
+      - name: Psyonix
+        stake: 全资（2019 年收购）
+        source: https://en.wikipedia.org/wiki/Epic_Games
+      - name: Mediatonic
+        names: [Tonic Games Group]
+        stake: 全资（2021 年收购 Tonic Games Group）
+        source: https://en.wikipedia.org/wiki/Epic_Games
+      - name: Harmonix
+        names: [Harmonix Music Systems]
+        stake: 全资（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Epic_Games
+      - name: Epic Games Brasil
+        names: [Aquiris, Aquiris Game Studio]
+        stake: 全资（2023 年收购 Aquiris）
+        source: https://en.wikipedia.org/wiki/Epic_Games
+      - name: Chair Entertainment
+        stake: 全资（已关闭）
+        source: https://en.wikipedia.org/wiki/Epic_Games
+
+  - slug: valve
+    name: V社
+    names:
+      - Valve
+      - Valve Corporation
+      - Valve Software
+      - 维尔福
+    fiscalYear: '2023'
+    revenue: '约 50 亿美元（Forbes Australia 2024-12 的估算，Valve 不公开财报）'
+    revenueUsd: 5
+    source: https://www.forbes.com.au/covers/magazine/how-valve-founder-gabe-newell-turned-half-life-into-a-nearly-10-billion-fortune/
+    subsidiaries:
+      - name: Campo Santo
+        stake: 全资（2018 年收购）
+        source: https://en.wikipedia.org/wiki/Valve_Corporation
+
+  - slug: roblox
+    name: Roblox
+    names:
+      - Roblox
+      - Roblox Corporation
+      - 罗布乐思
+    fiscalYear: '2025'
+    revenue: '48.91 亿美元'
+    revenueUsd: 4.89
+    source: https://www.sec.gov/Archives/edgar/data/1315098/000131509826000024/rblx-20251231.htm
+
+  - slug: playtika
+    name: Playtika
+    names:
+      - Playtika
+      - Playtika Holding
+    fiscalYear: '2025'
+    revenue: '27.55 亿美元'
+    revenueUsd: 2.76
+    source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+    # 控股股东是中资背景的 Playtika Holding UK II（Joffre 系），不是游戏公司，单列。
+    subsidiaries:
+      - name: SuperPlay
+        stake: 全资（2024 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: InnPlay Labs
+        names: [InnPlay Studios]
+        stake: 全资（2023 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: JustPlay.LOL # 不要写 "JustPlay"：柏林有一家同名的积分应用公司
+        stake: 全资（2022 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: Reworks
+        stake: 全资（2021 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: Seriously Digital Entertainment # 不要写单独的 "Seriously"，是常用词
+        stake: 全资（2019 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: Supertreat
+        stake: 全资（2019 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: Wooga
+        stake: 全资（2018 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+      - name: Jelly Button Games
+        names: [Jelly Button]
+        stake: 全资（2017 年收购）
+        source: https://www.sec.gov/Archives/edgar/data/1828016/000182801626000010/playtika-20251231.htm
+
+  - slug: playrix
+    name: Playrix
+    names:
+      - Playrix
+      - Playrix Entertainment
+      - Playrix Games
+    fiscalYear: '2024'
+    revenue: '约 17 亿美元（AppMagic 估算的 2024 年应用内购买净收入，已扣平台分成；Playrix 不公开财报）'
+    revenueUsd: 1.7
+    source: https://mobilegamer.biz/the-top-grossing-mobile-game-publishers-of-2024/
+    subsidiaries:
+      - name: Eipix Entertainment
+        stake: 控股（2019 年收购）
+        source: https://en.wikipedia.org/wiki/Playrix
+      - name: Zagrava Games
+        stake: 控股（2019 年收购）
+        source: https://en.wikipedia.org/wiki/Playrix
+      - name: Zefir Games
+        stake: 控股（2019 年并入的 Stargaze 改名）
+        source: https://en.wikipedia.org/wiki/Playrix
+      - name: Plexonic
+        stake: 控股（2020 年收购）
+        source: https://en.wikipedia.org/wiki/Playrix
+      - name: Cateia Games
+        stake: 控股（2020 年收购）
+        source: https://en.wikipedia.org/wiki/Playrix
+      - name: Boolat Games
+        stake: 控股（2021 年收购）
+        source: https://en.wikipedia.org/wiki/Playrix
+
+  - slug: dream-games
+    name: Dream Games
+    names:
+      - Dream Games
+    fiscalYear: '2024'
+    revenue: '约 15–17 亿美元（AppMagic 估算的 2024 年应用内购买净收入，文中只给排名：排在网易 16.9 亿美元之后、首次超过 King）'
+    revenueUsd: 1.5
+    source: https://mobilegamer.biz/the-top-grossing-mobile-game-publishers-of-2024/
+
+  - slug: aristocrat
+    name: Aristocrat
+    names:
+      - Aristocrat
+      - Aristocrat Leisure
+      - Aristocrat Gaming
+      - Aristocrat Interactive
+    fiscalYear: '2024.10-2025.09'
+    revenue: '63.0 亿澳元（含博彩机业务）'
+    revenueUsd: 4.1
+    source: https://en.wikipedia.org/wiki/Aristocrat_Leisure
+    subsidiaries:
+      - name: Product Madness
+        stake: 全资（社交博彩手游）
+        source: https://www.aristocrat.com/about/
+      - name: Big Fish Games
+        names: [BFG Entertainment]
+        stake: 全资（2017 年收购，2025 年起只运营老游戏，不再开发新作）
+        source: https://www.aristocrat.com/completion-of-strategic-review-of-casual-and-mid-core-gaming-assets/
+
+  - slug: light-and-wonder
+    name: Light & Wonder
+    names:
+      - Light & Wonder
+      - Scientific Games
+    fiscalYear: '2025'
+    revenue: '33.14 亿美元（含博彩机业务）'
+    revenueUsd: 3.31
+    source: https://www.sec.gov/Archives/edgar/data/750004/000075000426000012/lnw-20251231.htm
+    subsidiaries:
+      - name: SciPlay
+        stake: 全资（2023 年 10 月收购剩余股份）
+        source: https://www.sec.gov/Archives/edgar/data/750004/000075000426000012/lnw-20251231.htm
+
+  - slug: china-mobile
+    name: 中国移动
+    names:
+      - China Mobile
+      - 中国移动
+    fiscalYear: '2025'
+    revenue: 10502 亿元人民币
+    revenueUsd: 146.1
+    source: https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0326/2026032600468.pdf
+    subsidiaries:
+      - name: 咪咕
+        names: [咪咕文化, 咪咕游戏, 咪咕互娱, MIGU, Migu]
+        stake: 全资（中国移动通信有限公司的全资子公司）
+        source: https://www.ithome.com/0/123/742.htm
+
+# ==================== 不收 ====================
+# 查过但不达标、只是少数股权，或已出售、已独立的公司和工作室。
+# 吉比特（雷霆游戏）：已定不算大厂（本次未重新核实收入数字）
+# 心动：已定不算大厂（本次未重新核实收入数字）
+# 完美世界：已定不算大厂（本次未重新核实收入数字）
+# 巨人网络：已定不算大厂（本次未重新核实收入数字）
+# Pearl Abyss：已定不算大厂（本次未重新核实收入数字）
+# Remedy：已定不算大厂；腾讯只是少数股东
+# IOI：已定不算大厂（本次未重新核实收入数字）
+# 505 Games：已定不算大厂（本次未重新核实收入数字）
+# tinyBuild：已定不算大厂（本次未重新核实收入数字）
+# Devolver：已定不算大厂（本次未重新核实收入数字）
+# Splash Damage：2025 年 9 月腾讯已出售给一批未具名的私募投资者，不再控股（https://www.pcgamer.com/gaming-industry/9-months-after-cancelling-transformers-reactivate-splash-damage-splits-from-tencent-and-is-now-owned-by-private-equity-investors）
+# Hypixel Studios：Riot 2025 年 6 月宣布关闭并取消《Hytale》，2025 年 11 月创始人从 Riot 买回 Hytale，现完全独立（https://www.engadget.com/gaming/pc/hypixel-studios-buys-its-ip-from-riot-so-hytale-is-back-in-development-185040959.html）
+# The Chinese Room：2025 年 7 月管理层收购，脱离 Sumo 独立（https://www.thesixthaxis.com/2025/07/21/the-chinese-room-has-gone-independent-again-after-a-management-buyout/）
+# Secret Mode：Sumo 2025 年 3 月出售给 Emona Capital，独立发行商（https://www.gematsu.com/2025/03/secret-mode-splits-from-sumo-group）
+# Auroch Digital：Sumo 2025 年 11 月出售给 Roundtable Interactive（https://en.wikipedia.org/wiki/Sumo_Group）
+# Pipeworks Studios：Sumo 2022 年 7 月已出售给 Jagex（https://en.wikipedia.org/wiki/Sumo_Group）
+# Timbre Games：Sumo 旗下，2024 年 6 月关闭，没有发售过作品，不收
+# Black Shamrock：2017 年起由 Virtuos 控股，不是腾讯控股（https://sparx.com/studio-news/virtuos-acquires-black-shamrock-continues-global-growth-momentum-with-new-ireland-subsidiary）
+# 腾讯的少数股权（公开报道均未过半，不算控股）：Epic Games、Ubisoft（Vantage Studios 由育碧控股，已放在育碧名下）、Remedy、Paradox、Krafton、Netmarble、Kakao、Shift Up、Arrowhead、Frontier、Bloober、Kadokawa、FromSoftware、Playtonic、Triternion、Marvelous、PlatinumGames、Don't Nod、Offworld Industries（战略投资）
+# Grasshopper Manufacture：2026-09-30 宣布 10 月 1 日起脱离网易独立运营，已不属网易
+# Anchor Point Studios：2026-02 脱离网易成为独立工作室
+# PinCool：网易撤资后成为美国 Initiate Games 的子公司，2025 年首作 Pritto Prisoner 由 Initiate 发行
+# T-Minus Zero Entertainment：2025-08 被网易关闭，9 月工作室名称由创始团队买下
+# BulletFarm：网易撤资，现由 Greater Than Group 支持，不再属网易
+# Jackalyptic Games（原 Jackalope Games）：2025-11 网易终止合作、项目取消，未发售作品
+# Worlds Untold、Jar of Sparks：2025-01 网易终止合作，未发售作品
+# Fantastic Pixel Castle、Bad Brain Game Studios：2025-11 被网易关闭，未发售作品，没有可匹配的作品，未列入
+# Mattel163：网易原持股 50% 的合资公司（非过半控股），2026-02 已以 1.59 亿美元把这 50% 卖给 Mattel
+# Rebel Wolves、Liquid Swords：网易 2022 年只是少数股权投资
+# C4Games（《红警 OL》）：字节 2024 年已卖给中国儒意
+# IGG：2025 年收入 54.97 亿港元，约 7.0 亿美元，不到 10 亿美元（https://www.itiger.com/hant/news/1181844063）
+# 恺英网络：2025 年营业收入 53.25 亿元，约 7.4 亿美元，不到 10 亿美元（https://www.cls.cn/detail/2358506）
+# 网龙：2025 年收益 44.8 亿元，约 6.2 亿美元，不到 10 亿美元
+# Com2uS：2025 年合并收入 6,938 亿韩元，约 4.9 亿美元，不到 10 亿美元；控股公司 Com2uS Holdings 更小
+# Wemade：2025 年合并收入 6,140 亿韩元，约 4.3 亿美元，不到 10 亿美元（Wemade Max、Wemade Play 都并在里面）
+# Shift Up：2025 年合并收入 2,942 亿韩元，约 2.1 亿美元，不到 10 亿美元；腾讯只是少数股东
+# Jam City（含 Ludia）：Netmarble 只持少数股权，不并表
+# Pixelberry Studios：2024 年 7 月已由 Nexon 出售给 Series Entertainment
+# Phoenix Labs：2023 年前后经管理层收购脱离 Garena，已不属 Sea
+# Coway：Netmarble 持约 25–26%，按权益法核算，而且不是游戏公司
+# DeNA：2026 年 3 月期（2025.04-2026.03）销售收入约 1,477 亿日元，按约 150 日元/美元约 9.8 亿美元，略低于 10 亿美元（上一年 1,639 亿日元曾过线，《宝可梦 TCG Pocket》热度回落）；汇率到 147 以下才过线
+# GungHo：2025 年（12 月期）营收 932.42 亿日元，约 6.2 亿美元，不到 10 亿美元
+# 光荣特库摩：已定不算
+# HAL Laboratory、Intelligent Systems、Game Freak：都不在任天堂主要关联公司名单里，不是任天堂子公司；三家都是私营小厂，没有公开收入，规模远不到 10 亿美元
+# ILCA：只是和万代南梦宫合资 Bandai Namco Aces（ILCA 持 49%），ILCA 本身不受万代南梦宫控股
+# Relic Entertainment：世嘉 2024 年已出售给外部投资方，现在自己发行（Steam 上《英雄连 3》发行商已是 Relic Entertainment）
+# Amplitude Studios：2024 年管理层回购脱离世嘉，现在自己发行
+# Crystal Dynamics、Eidos-Montréal、Square Enix Montréal：史克威尔艾尼克斯 2022 年已卖给 Embracer，已放在 Embracer 名下
+# 索尼对角川（约 10%）、对 FromSoftware（约 14.09%）只是少数股权；角川、FromSoftware 不放在索尼名下
+# DELiGHTWORKS（ディライトワークス）：《FGO》游戏事业 2022 年拆分为 Lasengle 卖给 Aniplex，剩下的 DELiGHTWORKS 不属索尼
+# CD Projekt：2025 年营收 8.67 亿兹罗提，约 2.4 亿美元，不到 10 亿美元（https://www.cdprojekt.com/en/investors/result-center/fy-2025-earnings/）
+# Paradox Interactive：2025 年营收 21.92 亿瑞典克朗，约 2.2 亿美元，不到 10 亿美元；腾讯只是少数股东
+# Stillfront：2025 年营收 57.10 亿瑞典克朗，约 5.8 亿美元，不到 10 亿美元
+# Ziff Davis：2025 年营收约 14.5 亿美元，本身过线，但游戏发行业务 Humble Games 已在 2026 年 3 月卖给 Good Games Group（改名 Balor Games），剩下的 Humble Bundle 是商店，不是开发商或发行商
+# Humble Games：2026 年 3 月起归 Good Games Group（Balor Games），已不属于 Ziff Davis
+# Toys for Bob：2024 年脱离动视独立
+# Tango Gameworks：2024 年微软关闭后卖给 Krafton，归 Krafton
+# Alpha Dog Games：2024 年被 ZeniMax 关闭，之后以独立公司重启，这个名字现在指独立公司
+# Compulsion Games：2026 年 7 月从微软独立，保留 IP 和作品
+# Double Fine Productions：2026 年 7 月从微软独立，保留 IP 和作品
+# Undead Labs：2026 年脱离微软，成为员工持股的独立工作室
+# Twisted Pixel Games：2015 年脱离微软
+# Private Division：2024 年被 Take-Two 出售（本次未取到出售的官方出处，搜索额度用尽）
+# Arc Games、Cryptic Studios：2025 年 11 月由 Embracer 卖给管理层；Remnant II 等游戏的发行商字段写的 Arc Games 已不是大厂
+# Saber Interactive（含 3D Realms、New World Interactive、Nimble Giant 等）：2024 年 3 月由 Embracer 卖给 Beacon Interactive
+# Coffee Stain Group：2025 年 12 月从 Embracer 分拆上市，按已定结论不算大厂
+# Asmodee：2025 年 2 月从 Embracer 分拆
+# Gearbox：2024 年 6 月卖给 Take-Two，已放在 Take-Two 下
+# Easybrain：2024 年 11 月卖给 Miniclip（腾讯），已放在腾讯名下
+# Shiver Entertainment：2024 年 5 月卖给任天堂，已放在任天堂名下
+# Black Forest Games：2026 年 11 月被 Embracer 剥离
+# Lost Boys Interactive（2025 年 12 月）、34BigThings（2026 年 4 月）、Zapper Games（2025 年 3 月）、Rainbow Studios（2024 年 3 月）、Silent Games（2023 年 7 月）：均已被 Embracer 出售或剥离
+# Amplifier Game Invest：2025 年解散，旗下工作室已分流
+# Voodoo：2023 年收入约 5.7 亿美元（Les Echos，经维基百科），约 0.57 十亿美元，不到 10 亿美元；腾讯、GBL（约 16%）、高盛都是少数股权
+# 华纳兄弟探索（单列）：2026-10-06 已被派拉蒙天舞收购并改名 Skydance，WB Games 放在 skydance 名下
+# Netflix 收购华纳：2026-02 华纳改选派拉蒙，Netflix 没有跟价并拿了 28 亿美元分手费，交易作废
+# Savvy Games Group 并入 EA：PIF 直接持有 EA 约 93.4%，2026 年 9 月有 EA 与 Savvy 合并的报道，未落地；EA 单列
+# Savvy 持有的任天堂、万代南梦宫、光荣特库摩、NCSoft、Nexon、史克威尔艾尼克斯、Take-Two、Embracer 股份：2026 年 1 月从 PIF 划转，都是少数股权
+# 迪士尼持有的 Epic Games 约 9%：少数股权；腾讯持有 Epic 约 28%、索尼约 5%，也都是少数股权
+# Amazon Games Montréal：2025 年 12 月连同在研的 March of Giants 卖给育碧，归育碧
+# Spry Fox：2025 年 12 月从 Netflix 买回独立
+# Team Blue、Moonloot：Netflix 自建团队，没发过游戏，分别于 2024 年 10 月、2026 年 8 月关闭，没有商店写法，不列
+# Cold Iron Studios：2020 年随 FoxNext 归 Scopely，后转卖给 Daybreak（Steam 上 Aliens: Fireteam Elite 2 的发行商是 Daybreak）
+# Niantic Spatial：Niantic 拆出的 AR 平台公司，不属于 Scopely，不是游戏开发商
+# People Can Fly：2015 年从 Epic 管理层回购独立
+# Turtle Rock Studios：2010 年从 Valve 独立（现属腾讯，已放在腾讯名下）；Hopoo Games 只是员工加入 Valve，没有收购公司
+# Plarium：Aristocrat 2025 年 2 月卖给 MTG
+# Avalanche Studios Group：瑞典独立公司，和华纳的 Avalanche Software 不是一家
+# Hazelight、Zoink、Coldwood：只是 EA Originals 发行合作，EA 不控股
+# Nexters：Playrix 2018 年持股约 43%，少数股权
+
+# ==================== 存疑 ====================
+# 控股关系或收入查不清的，写明卡在哪里；补到可靠出处后再决定收不收。
+# Kakao Games（及其控股的 XL Games 52.8%、Lionheart Studio 约 55%、Ocean Drive Studio）：原定按母公司 Kakao 算大厂，但 2026-06-19 起最大股东已换成 LY Corp（LINE Yahoo）出资的 LAAA Investment（33.43%，连同特殊关系人 38.95%），Kakao 从 37.93% 降到 14.68%，Kakao Games 已移出 Kakao 合并报表、列为终止经营（https://www.heraldk.com/article/2026061901371777708 、https://www.mt.co.kr/en/tech/2026/08/06/2026080611005238450）。LY 没过半，也查不到 LY 是否并表（LY 2026 年 4–6 月季报写"合并范围无重大变化"）；Kakao Games 自身 2025 年收入约 4,650 亿韩元（约 3.3 亿美元）不够。已定结论的前提不成立，暂不收；如仍按已定结论收，单列一条 kakao-games 即可
+# Lighthouse Games：腾讯 2023 年、2025 年两轮投资，金额和持股比例都未披露，工作室称保留全部创作和发行控制权，查不到是否过半
+# 10 Chambers：2020 年腾讯取得 "major stake"，Shacknews 称多数股权、WN Hub 称控股，CB Insights 列为少数股权，官方原话没说过半；2026 年 2 月有大规模重组
+# 腾讯：本次联网搜索额度在核实途中用尽，没能再查：腾讯 2025–2026 年是否有新的海外控股收购或出售（上面各家的现状大多以 2024–2025 年的报道为准）、Yager/Turtle Rock/Inflexion/Tequila Works 2026 年的现状、Miniclip 现在的确切持股比例
+# 米哈游：已收入列表，但收入用的是 2022 年（光明日报：主营业务收入 273.4 亿元、净利润 161.45 亿元）；2023–2025 年没有可靠的公司口径数字，流传的"2025 年营收 689 亿元"出自自媒体，没找到米哈游官方发布；AppMagic 口径仅 iOS/Google Play 的《星穹铁道》《原神》2025 年合计约 7.6 亿美元（已扣渠道费），未含国内安卓渠道、PC 和《绝区零》，整体远超 10 亿美元。若坚持只用上一财年数字，应移出列表
+# Anuttacon（《Whispers from the Star》开发商兼发行商）：蔡浩宇创办，没查到是否由米哈游控股，未列入
+# Skystone Games（《Crystal of Atlan》的 Steam 发行商、Marvel Snap 发行合作方，也发行 Tiny Bookshop 等独立游戏）：没查到股东，不清楚和字节是否有关，未列入
+# Ohayoo（字节的休闲游戏发行品牌）、Zero36（字节 2024 年在上海整合的工作室）：本次没能核实现状（搜索额度用完），未写进 names
+# GPTRACK50：官网仍写 NetEase Games 100% 出资，但英文维基称已管理层收购、与世嘉合作《Stupid Never Dies》，没查到收购报道；按官网暂列全资
+# Studio Flare：2023 年由网易出资设立，持股比例未披露，没有已发售作品，未列入
+# Spliced：网易 2023 年在曼彻斯特设立的远程工作室，没查到 2025 年后的状态，没有已发售作品，未列入
+# SoFun：Steam 上《Rusty Rabbit》（网易与 Nitroplus 合作）的发行商写法，没查到是不是网易的发行品牌，未写进 names
+# 哔哩哔哩：控股的游戏工作室没能逐家核实，只列了自研团队 Team Soda；它发行的大量独立游戏 Steam 发行商字段写 bilibili，会被判为大厂发行
+# 叠纸：私营。界面新闻称 2024 年营收"近 10 亿美元"（https://m.jiemian.com/article/13532198.html），霞光社/虎嗅称 2025 年营收 84 亿元（约 11.7 亿美元，https://m.huxiu.com/article/4850850.html），两处都没给出处，只有一个来源说过线
+# 莉莉丝：私营，查不到公司披露或可靠媒体的年收入；Naavik 按 data.ai 估算 2023 年商店流水约 6.25 亿美元（https://naavik.co/rise-fall-lilith-games/），大概率不到 10 亿美元
+# 鹰角网络：私营，查不到任何年收入报道
+# FunPlus（趣加）：私营，最近的官方数字是 2019 年两款游戏累计收入超 13 亿美元、当年目标 15 亿美元（https://www.pocketgamer.biz/between-king-of-avalon-and-guns-of-glory-funplus-has-earned-over-13-billion-in-revenue），之后没有可靠年收入；注意 Kingshot 属于点点互动（Century Games），不是 FunPlus
+# Krafton 的 JOFSOFT、Olivetree Games、Loonshot Games、9B STUDIO：已按 Krafton 2025 年业绩新闻稿"旗下 19 家工作室"名单收进 subsidiaries，但没查到具体持股比例
+# 集英社：100% 持有集英社游戏（Steam 发行商字段 "SHUEISHA GAMES"，约 37 款），按记忆总营收在 2,000 亿日元上下（约 13 亿美元），但本次没能找到可靠出处（非上市，搜索未命中决算报道，官网会社概要页 404），按规则先不收；补到出处后可收，names 建议 集英社、Shueisha、SHUEISHA GAMES、集英社ゲームズ、集英社游戏
+# 任天堂的 Nintendo Software Technology（NST）：通常认为是 Nintendo of America 全资，本次没找到出处，未写入
+# CyberAgent 旗下各游戏公司的持股比例：CyberAgent 官网只把它们列为"主要関連会社"，没写比例；Cygames 等都并入游戏事业的报表，写成"控股（并表子公司）"，具体比例未核实
+# ニトロプラス（Nitroplus）：出现在 CyberAgent 官网"主要関連会社"（媒体与 IP 类），但持股比例和是否并表都没查到，未写入；它开发的《Rusty Rabbit》由网易旗下 SoFun 发行
+# Savage Game Studios（索尼 2022 年收购的手游工作室）：本次没查到现状（是否并入其他工作室或已关闭），未写入
+# UNTIES（索尼音乐日本的独立游戏发行品牌）：本次在 Steam 按发行商名查不到这个写法，现状未核实，未写入
+# 东映（Toei Games 品牌）：不在候选名单里，但情况和东宝类似（集团营收可能过 10 亿美元，2025 年起做游戏发行），本次未核实
+# Arkane Studios（里昂）：微软 2026 年 7 月起就出售、分拆或关闭与工作委员会协商，期限延到 2026-12-13，育碧据报出价；当前仍归微软，结果出来后要改
+# Ninja Theory：两笔出售协议告吹，2026 年 9 月起协商拟关闭，未见最终结论；当前仍归微软
+# Skeleton Key（孩之宝/威世智）：在研项目据报取消，没找到工作室是否仍在运营的官方说法
+# Embracer 子公司清单：官网公司列表是脚本渲染取不到，年报 PDF 超过 10MB 读不了，清单取自维基百科 Embracer 页，个别小工作室可能已变动
+# MTG 的 Hutch、Snowprint、Ninja Kiwi、PlaySimple：官网只说是旗下工作室，没查到是否 100% 持股，stake 写的"控股（并表）"
+# Kongregate：已不在 MTG 官网现有业务列表里，未收；处置情况没查到（搜索额度用尽）
+# Take-Two 子公司以截至 2025-03-31 的 SEC 子公司清单为准，FY2026 的清单没取到；2025–2026 年 Zynga 旗下工作室若有关闭未能逐一核实
+# 沐瞳（Moonton）：Savvy 2026-03-20 签约以 60 多亿美元从字节跳动收购，中国市场监管总局 2026-10-29 无条件批准，截至 2026-11-27 未见交割公告；暂放在字节跳动名下，交割后移到 savvy-games-group 名下（两边都是大厂，不影响判断）
+# Moon Active：2024 年 AppMagic 应用内购买净收入约 9.77 亿美元（不含网页商店和广告），Coin Master 大量走网页支付，总收入很可能过 10 亿美元，但公司未公开，查不到可靠数字
+# Tripledot Studios：2025 年收购 AppLovin 的应用业务后，合并收入没有查到可靠数字（本次搜索额度用完，没能继续查）
+# Wargaming：最近一次公开收入是 2012 年的 2.179 亿欧元（塞浦路斯交易所年报），之后没有可靠数字
+# 收入为估算但已收：Epic Games、Valve、Playrix、Dream Games、Savvy 的收入都是媒体报道或第三方估算（Forbes、AppMagic），不是公司披露；数字远高于门槛的 Epic、Valve 已收，Dream Games 的绝对数没直接给出，按排名推断约 15–17 亿美元

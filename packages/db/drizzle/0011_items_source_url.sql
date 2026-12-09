@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "items_source_url_key" ON "items" USING btree ("source_id","url");

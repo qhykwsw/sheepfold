@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": ["@tailwindcss/postcss", "tailwindcss"],
+  "workspaces": {
+    "apps/agent-runner": {
+      "ignoreDependencies": ["pino-pretty"],
+      "entry": ["src/cli.ts", "src/private.ts"]
+    },
+    "apps/worker": {
+      "ignoreDependencies": ["pino-pretty"],
+      "entry": ["src/private.ts"]
+    }
+  },
+  "ignoreBinaries": ["dsh"]
+}

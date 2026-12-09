@@ -1,0 +1,47 @@
+{
+  "name": "sheepfold",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck && if [ -f private/tsconfig.json ]; then tsc -p private; fi",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "knip": "knip",
+    "deps:check": "pnpm dedupe --check",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:generate": "pnpm --filter @sheepfold/db run generate",
+    "db:migrate": "pnpm --filter @sheepfold/db run migrate",
+    "db:seed": "pnpm --filter @sheepfold/db run seed",
+    "app:up": "mkdir -p -m 700 .secrets/llm && docker compose --profile app build migrate admin web && docker compose --profile app up -d",
+    "app:down": "docker compose --profile app rm --stop --force worker admin web api migrate",
+    "app:logs": "docker compose --profile app logs -f worker",
+    "agent:install": "scripts/agent-runner.sh install",
+    "agent:uninstall": "scripts/agent-runner.sh uninstall",
+    "agent:restart": "scripts/agent-runner.sh restart",
+    "agent:logs": "scripts/agent-runner.sh logs",
+    "deploy": "scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-config-next": "catalog:",
+    "eslint-config-prettier": "catalog:",
+    "globals": "catalog:",
+    "knip": "catalog:",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vitest": "catalog:"
+  }
+}
