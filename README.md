@@ -1,4 +1,4 @@
-# 电子羊圈 · Sheepfold
+<img src="doc/images/banner.png" alt="电子羊圈 · Sheepfold：像素羊标识" width="100%">
 
 **盯着 AI 和游戏两个行业的资讯雷达。** 每天一份两个领域的简报，加上模型排行、独立游戏、财报、手游畅销榜这些专栏的数据，写东西时用 MCP 直接查。
 
