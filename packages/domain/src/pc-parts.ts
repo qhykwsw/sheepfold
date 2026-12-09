@@ -87,7 +87,7 @@ export const PC_PART_BROWSE_PAGES = 18;
 export const PC_PART_BROWSE_MINUTES = 45;
 export const PC_PART_REPEAT_BLOCK_HOURS = 24;
 // 京东搜索搜得太勤会提示「访问频繁导致无法搜索」（界限是推测）
-export const PC_PART_SESSION_SEARCH_LIMIT = 6;
+export const PC_PART_SESSION_SEARCH_LIMIT = 1;
 export const PC_PART_FIND_PICKS = 3;
 
 export const PC_PART_STOP_REASONS = [
