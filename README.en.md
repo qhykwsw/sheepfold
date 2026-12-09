@@ -1,4 +1,4 @@
-<img src="doc/images/banner.png" alt="Sheepfold · 电子羊圈: the pixel-sheep mark" width="100%">
+<img src="doc/images/header.png" alt="Sheepfold · 电子羊圈: the pixel-sheep mark" width="100%">
 
 **A news radar for the AI and games industries.** A daily brief covering both, plus data columns such as model leaderboards, breakout indie games, earnings and the mobile top-grossing chart, all queryable over MCP while you write.
 
