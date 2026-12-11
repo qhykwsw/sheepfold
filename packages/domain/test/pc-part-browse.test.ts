@@ -46,6 +46,20 @@ describe('截图式采价的场次时刻', () => {
     );
   });
 
+  it('同一天的几场落在各自时段里的位置不一样', () => {
+    const clustered = Array.from({ length: 60 }, (_, i) => {
+      const day = new Date(Date.UTC(2026, 11, 1 + i)).toISOString().slice(0, 10);
+      const midnight = new Date(`${day}T00:00:00+08:00`).getTime();
+      const spots = pcPartBrowseStarts(day).map((start, index) => {
+        const slot = PC_PART_BROWSE_SLOTS[index]!;
+        const minutes = (start.getTime() - midnight) / 60_000;
+        return (minutes - slot.from) / (slot.to - slot.from - PC_PART_TICK_MINUTES);
+      });
+      return Math.max(...spots) - Math.min(...spots) < 0.1;
+    }).filter(Boolean).length;
+    expect(clustered).toBeLessThanOrEqual(3);
+  });
+
   it('四场的页数够每天的上限：每款商品每天都开得到', () => {
     expect(PC_PART_BROWSE_SLOTS.length * PC_PART_BROWSE_PAGES).toBeGreaterThanOrEqual(
       PC_PART_DAILY_PAGE_LIMIT,

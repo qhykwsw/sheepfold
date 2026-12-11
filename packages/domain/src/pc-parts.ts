@@ -67,14 +67,19 @@ export const PC_PART_TICK_MINUTES = 5;
 
 const MINUTE_MS = 60_000;
 
-// 按种子算的伪随机数（FNV-1a）：每天、每场不同，又不用存
+// 按种子算的伪随机数，每天、每场不同又不用存；FNV-1a 后面的收尾混合（murmur3 的 fmix32）不能省：没有它，只差最后一个字的种子算出来几乎一样
 function seeded(seed: string): number {
   let hash = 0x811c9dc5;
   for (let i = 0; i < seed.length; i++) {
     hash ^= seed.charCodeAt(i);
-    hash = Math.imul(hash, 0x01000193) >>> 0;
+    hash = Math.imul(hash, 0x01000193);
   }
-  return hash / 2 ** 32;
+  hash ^= hash >>> 16;
+  hash = Math.imul(hash, 0x85ebca6b);
+  hash ^= hash >>> 13;
+  hash = Math.imul(hash, 0xc2b2ae35);
+  hash ^= hash >>> 16;
+  return (hash >>> 0) / 2 ** 32;
 }
 
 export const PC_PART_BROWSE_SLOTS = [
