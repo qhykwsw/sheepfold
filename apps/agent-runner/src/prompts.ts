@@ -8,20 +8,27 @@ import {
   PC_PART_MODEL_RULES,
   PC_PART_FIND_PICKS,
   PC_PART_PENDING_REQUEST_LIMIT,
+  type AgentTaskKind,
 } from '@sheepfold/domain';
 import { QUOTE_RULE } from '@sheepfold/llm';
 import { PC_PART_SEARCH_LIMIT_PER_WEEK, WEB_FETCH_LIMIT, WEB_SEARCH_LIMIT } from './limits';
+
+function timeRule(kind: AgentTaskKind): string {
+  const total = AGENT_TIMEOUT_MINUTES[kind];
+  return `这次运行最长 ${total} 分钟，到点会被直接结束、什么都不留：开始时先用 \`date\` 记下时间，过了 ${total - AGENT_WRAP_UP_MINUTES} 分钟就停手写汇报，没做完的下次接着做`;
+}
 
 const REPORT_RULE = `最后一条消息只输出一个 JSON 对象：{"outcome": "<结果>", "summary": "<中文说明，200 字以内>"}；${QUOTE_RULE}`;
 const USER_AGENT_RULE =
   '对外发请求时 User-Agent 只用 "Mozilla/5.0 (compatible; sheepfold/0.1)"，不要携带任何个人信息';
 
-function opsPreamble(cli: string): string {
+function opsPreamble(cli: string, kind: AgentTaskKind): string {
   return `你是"电子羊圈"的运维 agent。电子羊圈是一个资讯雷达网站：从配置的信源抓取条目，把讲同一件事的条目聚合成事件，再把相关的事件归入话题。
 工作约定：
 - 你在一个空的临时目录里工作。线上数据只能通过运维命令行 \`${cli}\` 读写，命令会先校验再留痕；不要直接连数据库，不要改项目目录里的文件
 - ${USER_AGENT_RULE}
 - 临时文件写在当前目录
+- ${timeRule(kind)}
 - ${REPORT_RULE}`;
 }
 
@@ -30,10 +37,11 @@ const CODE_PREAMBLE = `你是"电子羊圈"的运维 agent，在一个 TypeScrip
 - 对线上数据的改动只能通过 \`bin/sheepfold\` 命令完成，命令会先校验再留痕；不要直接写数据库
 - ${USER_AGENT_RULE}
 - 临时文件写到 /tmp 下，不要留在 worktree 里
+- ${timeRule('repair_source')}
 - ${REPORT_RULE}`;
 
 export function repairConfigSourcePrompt(slug: string, cli: string, schemaFile: string): string {
-  return `${opsPreamble(cli)}
+  return `${opsPreamble(cli, 'repair_source')}
 
 任务：信源 ${slug} 已失效（连续多次抓取失败），找出原因并修复它的声明式配置。
 步骤：
@@ -43,7 +51,7 @@ export function repairConfigSourcePrompt(slug: string, cli: string, schemaFile: 
 4. \`${cli} source apply ${slug} --config <文件> --note "<原因与改动>"\` 让新配置生效
 outcome 取值：
 - fixed：已生效
-- transient：对方临时故障（5xx、超时，但地址和结构都没变），不改配置
+- transient：对方临时故障，不改配置：5xx、超时，或者最近的抓取里同一个配置时好时坏（地址和结构都没变）；是这种就直接汇报
 - not_fixed：修不好，summary 写清原因和建议（如换别的信源）`;
 }
 
@@ -59,11 +67,11 @@ export function repairCodeSourcePrompt(slug: string, adapter: string, branch: st
 4. 跑 \`pnpm exec vitest run packages/sources\` 和 \`pnpm --filter @sheepfold/sources typecheck\`，都要通过
 5. 不要 git commit，校验通过后由 runner 提交、合并并重启 worker
 如果只需改参数（如股票列表），也可以用 \`bin/sheepfold source apply ${slug} --config <文件> --note "<理由>"\`。
-outcome 取值：fixed（已修好）、transient（对方临时故障，不改）、not_fixed（修不好，写清原因）`;
+outcome 取值：fixed（已修好）、transient（对方临时故障，包括同一份代码最近的抓取时好时坏，不改）、not_fixed（修不好，写清原因）`;
 }
 
 export function reviewEventsPrompt(hours: number, cli: string): string {
-  return `${opsPreamble(cli)}
+  return `${opsPreamble(cli, 'review_events')}
 
 任务：巡检最近 ${hours} 小时的事件聚合质量。
 事件的定义：某个当事方在某个时间点对某个对象做的一件事，如"OpenAI 发布 GPT-6"。
@@ -84,7 +92,7 @@ export function maintainTopicsPrompt(
   cli: string,
 ): string {
   const domainList = domains.map((d) => `${d.slug}（${d.name}）`).join('、');
-  return `${opsPreamble(cli)}
+  return `${opsPreamble(cli, 'maintain_topics')}
 
 任务：维护话题表。话题是由一组相关事件构成的长期主题，如"AI 视频生成""国产游戏出海"。话题的身份要稳定：不轻易改名，不重复建，这样趋势曲线才连续。
 粒度：比单个产品大、比整个行业小。"AI 编程助手"合适；"Cursor"太小；"人工智能"太大。中文命名，4 到 12 个字。在用话题保持在 15 到 40 个。
@@ -107,7 +115,7 @@ export function writeTrendPrompt(
   weekEnd: string,
   cli: string,
 ): string {
-  return `${opsPreamble(cli)}
+  return `${opsPreamble(cli, 'write_trend')}
 
 任务：为话题 #${topicId} 写 ${weekStart} 到 ${weekEnd} 这一周的趋势解读，读者是关注这个话题、想看清方向的人。
 步骤：
@@ -138,6 +146,7 @@ export function findCompetitionsPrompt(
 - 所有数据都通过运维命令行 \`${cli}\` 读写（下面简称 sheepfold），命令会先校验再留痕；不要直接连数据库
 - 联网只用 sheepfold 的 web search 和 web fetch 两条命令，不要自己用 curl 抓网页
 - 临时文件写在当前目录
+- ${timeRule('find_competitions')}
 - 最后一条消息只输出一个 JSON 对象：{"outcome": "<结果>", "summary": "<中文说明，200 字以内>"}；${QUOTE_RULE}
 
 任务：更新"AI 比赛"专栏：把新开放的 AI 比赛收录进来，并核对已收录比赛的日期。今天是 ${today}（北京时间）。
@@ -202,7 +211,7 @@ B. 找新的主力型号。线索：
 - 联网只用 sheepfold 的 web search 和 web fetch，不要自己用 curl 抓网页
 - 你不开京东的页面：收录商品（parts track）和按型号的京东站内搜索（parts search --model）都是排请求，在之后的采价场次里办（${sessions}）。收录：在地址栏打开商品链接进到商品页，核对是京东自营才加关注、收下（不用搜索，优先排这种）；按型号站内搜索：在京东搜你给的关键词，只看京东自营的结果，挑标题对得上的那款点进去核对（最多点开 ${PC_PART_FIND_PICKS} 款），对得上就直接收到这个型号下。结果用 parts requests 看，下次运行时接着处理。排着的请求最多 ${PC_PART_PENDING_REQUEST_LIMIT} 个，站内搜索每 7 天最多 ${PC_PART_SEARCH_LIMIT_PER_WEEK} 次
 - 临时文件写在当前目录
-- 这次运行最长 ${AGENT_TIMEOUT_MINUTES.maintain_pc_parts} 分钟，到点会被直接结束、什么都不留：开始时先用 \`date\` 记下时间，过了 ${AGENT_TIMEOUT_MINUTES.maintain_pc_parts - AGENT_WRAP_UP_MINUTES} 分钟就停手写汇报，没做完的下次接着做
+- ${timeRule('maintain_pc_parts')}
 - 最后一条消息只输出一个 JSON 对象：{"outcome": "<结果>", "summary": "<中文说明，200 字以内>"}；${QUOTE_RULE}
 
 今天是 ${today}（北京时间）。概念：

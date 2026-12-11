@@ -15,7 +15,12 @@ import {
   type DbHandle,
 } from '@sheepfold/db';
 import { runMigrations } from '@sheepfold/db/migrate';
-import type { FetchedItem, SourceConfig, SourceSeed } from '@sheepfold/domain';
+import {
+  AGENT_TIMEOUT_MINUTES,
+  type FetchedItem,
+  type SourceConfig,
+  type SourceSeed,
+} from '@sheepfold/domain';
 import { eq, sql } from 'drizzle-orm';
 import { readdir } from 'node:fs/promises';
 import { pino } from 'pino';
@@ -356,6 +361,7 @@ describe('runner', () => {
         log: '$ bin/sheepfold source apply',
         tokens: 1234,
         exitCode: 0,
+        timedOut: false,
       };
     });
     const runId = await runAgentTask(deps, { kind: 'repair_source', slug: 'news' });
@@ -381,6 +387,7 @@ describe('runner', () => {
       log: '',
       tokens: null,
       exitCode: 0,
+      timedOut: false,
     });
     const merged = runnerDeps(report);
     const first = await getAgentRun(
@@ -415,6 +422,7 @@ describe('runner', () => {
       log: '$ curl -i https://example.com\ncontent-encoding: gzip\n\u001f\u008b\b\u0000\u0000正文',
       tokens: null,
       exitCode: 0,
+      timedOut: false,
     }));
     const run = await getAgentRun(handle.db, await runAgentTask(deps, { kind: 'review_events' }));
     expect(run?.run).toMatchObject({ status: 'succeeded', outcome: 'reviewed' });
@@ -422,11 +430,24 @@ describe('runner', () => {
     expect(run?.run.log).not.toContain('\u0000');
   });
 
-  it('agent 没有结果时记为失败', async () => {
-    const deps = runnerDeps(async () => ({ lastMessage: '', log: '', tokens: null, exitCode: 1 }));
-    const run = await getAgentRun(handle.db, await runAgentTask(deps, { kind: 'review_events' }));
-    expect(run?.run).toMatchObject({ status: 'failed' });
-    expect(run?.run.error).toContain('没有给出结果');
+  it('agent 没有结果时记为失败，到点被结束的写明时限', async () => {
+    const failed = async (timedOut: boolean) => {
+      const deps = runnerDeps(async () => ({
+        lastMessage: '',
+        log: '',
+        tokens: null,
+        exitCode: timedOut ? 0 : 1,
+        timedOut,
+      }));
+      return getAgentRun(handle.db, await runAgentTask(deps, { kind: 'review_events' }));
+    };
+    const crashed = await failed(false);
+    expect(crashed?.run).toMatchObject({ status: 'failed' });
+    expect(crashed?.run.error).toContain('没有给出结果');
+    const timedOut = await failed(true);
+    expect(timedOut?.run.error).toContain(
+      `跑满 ${AGENT_TIMEOUT_MINUTES.review_events} 分钟时限被结束`,
+    );
   });
 });
 

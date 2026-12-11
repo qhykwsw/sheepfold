@@ -16,6 +16,7 @@ interface ExecuteResult {
   log: string;
   tokens: number | null;
   exitCode: number | null;
+  timedOut: boolean;
 }
 
 export interface Executor {
@@ -184,9 +185,14 @@ export function createDshExecutor(options: {
           DSH_HOME: join(dir, 'home'),
           [API_KEY_ENV]: await options.apiKey(),
         };
-        const { events, exitCode } = await runDsh(args, { ...input, env });
+        const { events, exitCode, timedOut } = await runDsh(args, { ...input, env });
         const final = events.findLast((event) => event.type === 'final');
-        return { lastMessage: (final?.text ?? '').trim(), ...summarize(events), exitCode };
+        return {
+          lastMessage: (final?.text ?? '').trim(),
+          ...summarize(events),
+          exitCode,
+          timedOut,
+        };
       } finally {
         await rm(dir, { recursive: true, force: true });
       }
@@ -197,7 +203,7 @@ export function createDshExecutor(options: {
 function runDsh(
   args: string[],
   input: ExecuteInput,
-): Promise<{ events: DshEvent[]; exitCode: number | null }> {
+): Promise<{ events: DshEvent[]; exitCode: number | null; timedOut: boolean }> {
   return new Promise((resolve, reject) => {
     const child = spawn('dsh', args, {
       cwd: input.cwd,
@@ -222,16 +228,22 @@ function runDsh(
     child.stderr.setEncoding('utf8').on('data', (chunk: string) => {
       stderr = (stderr + chunk).slice(-4_000);
     });
-    const timer = setTimeout(() => child.kill('SIGTERM'), input.timeoutMs);
+    let timedOut = false;
+    // dsh 收到 SIGTERM 会自己收尾、以退出码 0 退出，光看退出码和信号分不出是到点被结束
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill('SIGTERM');
+    }, input.timeoutMs);
     child.on('error', (error) => {
       clearTimeout(timer);
       reject(error);
     });
     child.on('close', (code, signal) => {
       clearTimeout(timer);
-      if (signal) events.push({ type: 'error', message: `被终止：${signal}` });
+      if (timedOut) events.push({ type: 'error', message: '到了时限，被结束' });
+      else if (signal) events.push({ type: 'error', message: `被终止：${signal}` });
       if (code !== 0 && stderr) events.push({ type: 'error', message: stderr });
-      resolve({ events, exitCode: code });
+      resolve({ events, exitCode: code, timedOut });
     });
     child.stdin.end(input.prompt);
   });

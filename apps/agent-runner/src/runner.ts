@@ -186,7 +186,11 @@ async function execute(
   log.push(result.log);
   await updateAgentRun(deps.db, runId, { tokens: result.tokens });
   if (!result.lastMessage) {
-    throw new Error(`agent 没有给出结果（退出码 ${result.exitCode ?? '?'}）`);
+    throw new Error(
+      result.timedOut
+        ? `agent 跑满 ${Math.round(input.timeoutMs / 60_000)} 分钟时限被结束，没写汇报`
+        : `agent 没有给出结果（退出码 ${result.exitCode ?? '?'}）`,
+    );
   }
   return parseReport(result.lastMessage);
 }

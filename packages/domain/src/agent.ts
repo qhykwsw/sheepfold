@@ -32,7 +32,7 @@ export const AGENT_TIMEOUT_MINUTES = {
   maintain_pc_parts: 40,
   browse_pc_parts: PC_PART_BROWSE_MINUTES + 10,
 } as const satisfies Record<AgentTaskKind, number>;
-export const AGENT_WRAP_UP_MINUTES = 15;
+export const AGENT_WRAP_UP_MINUTES = 10;
 
 export const AgentTask = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('repair_source'), slug: z.string().min(1) }),
