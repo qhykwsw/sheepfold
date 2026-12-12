@@ -11,6 +11,7 @@ next-env.d.ts
 !.env.example
 
 docker/sing-box/outbound.json
+docker/sing-box/*.srs
 
 .secrets/
 

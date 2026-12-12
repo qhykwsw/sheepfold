@@ -13,6 +13,7 @@ private/*
 !.env.example
 .secrets
 docker/sing-box/outbound.json
+docker/sing-box/*.srs
 doc
 AGENTS.md
 CLAUDE.md

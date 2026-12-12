@@ -53,8 +53,7 @@ services:
     restart: unless-stopped
     command: ['run', '-c', '/etc/sing-box/config.json', '-c', '/etc/sing-box/outbound.json']
     volumes:
-      - ./docker/sing-box/config.json:/etc/sing-box/config.json:ro
-      - ./docker/sing-box/outbound.json:/etc/sing-box/outbound.json:ro
+      - ./docker/sing-box:/etc/sing-box:ro
     ports:
       - '127.0.0.1:2080:2080'
 
@@ -70,6 +69,8 @@ services:
       - --max-batch-tokens=1024
     ports:
       - '127.0.0.1:8090:80'
+    environment:
+      HTTPS_PROXY: ${SHEEPFOLD_HTTP_PROXY:-}
     volumes:
       - embedding-models:/data
 

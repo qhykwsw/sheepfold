@@ -92,6 +92,23 @@ agent 只能通过运维命令行 `bin/sheepfold` 改动数据，每次运行的
 - 直连不通的少数站点经 compose 里的 `proxy` 服务（sing-box）转给你自备的代理节点，名单在 `docker/sing-box/config.json` 的路由规则里，其余一律直连。
 - 按 `docker/sing-box/outbound.example.json` 写好 `docker/sing-box/outbound.json`（权限 600，不要提交），`.env` 设 `SHEEPFOLD_HTTP_PROXY=http://proxy:2080`；宿主机上的 agent-runner 和 `bin/sheepfold` 用 `HTTP_PROXY`、`HTTPS_PROXY=http://127.0.0.1:2080`。
 - 新信源直连被拦（403、超时）时，把域名加进名单，再 `docker compose restart proxy`。经节点的流量可能按量计费，名单只放必须的域名。
+- 运行机在国内、海外站点大多直连不通时反过来配：默认走节点、国内直连。在 `outbound.json` 里和 `outbounds` 并列加一段 `route`，规则集文件（[geosite-cn](https://github.com/SagerNet/sing-geosite/tree/rule-set)、[geoip-cn](https://github.com/SagerNet/sing-geoip/tree/rule-set)）放进 `docker/sing-box/`：
+
+  ```json
+  "route": {
+    "rule_set": [
+      { "type": "local", "tag": "geosite-cn", "path": "/etc/sing-box/geosite-cn.srs" },
+      { "type": "local", "tag": "geoip-cn", "path": "/etc/sing-box/geoip-cn.srs" }
+    ],
+    "rules": [
+      { "rule_set": "geosite-cn", "outbound": "direct" },
+      { "action": "resolve" },
+      { "ip_is_private": true, "outbound": "direct" },
+      { "rule_set": "geoip-cn", "outbound": "direct" }
+    ],
+    "final": "proxy"
+  }
+  ```
 
 ## 在别的设备上看
 
