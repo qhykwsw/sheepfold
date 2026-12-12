@@ -2,7 +2,6 @@ import {
   findCompetitionClues,
   findSimilarCompetitions,
   getCompetition,
-  listAgentActions,
   listCompetitionsToVerify,
   listOpenCompetitions,
   rekeyCompetition,
@@ -18,15 +17,14 @@ import {
   competitionClosesAt,
   CompetitionInput,
 } from '@sheepfold/domain';
-import { CommandError, record } from './commands';
-import type { WebCommandDeps } from './web';
+import { CommandError, record, type CommandDeps } from './commands';
 import { USER_AGENT } from '@sheepfold/sources';
 
 const MAX_DAYS_AHEAD = 730;
 const DUE_LIMIT = 30;
 const CLUE_LIMIT = 60;
 
-export interface CompetitionDeps extends WebCommandDeps {
+export interface CompetitionDeps extends CommandDeps {
   reach?: (url: string) => Promise<string | null>;
 }
 
@@ -145,16 +143,10 @@ export async function competitionsSave(
     }
   }
 
-  // 有的站拦直连、不拦读网页接口：这次运行里 web fetch 读到过的就不再直连
-  const fetched =
-    deps.runId !== null &&
-    (await listAgentActions(deps.db, deps.runId)).some(
-      (row) => row.action === 'web.fetch' && canonicalCompetitionUrl(row.subject) === externalId,
-    );
-  const unreachable = fetched ? null : await (deps.reach ?? reachDirectly)(input.url);
+  const unreachable = await (deps.reach ?? reachDirectly)(input.url);
   if (unreachable && !input.needsReview) {
     throw new CommandError(
-      `原页面打不开（${unreachable}）：${input.url}\n先确认链接没写错；用 web fetch 读得到就先读一遍再保存，读不到但页面确实存在的，在 needsReview 里写明再保存`,
+      `原页面打不开（${unreachable}）：${input.url}\n先确认链接没写错；页面确实存在、只是拦了直接请求的，在 needsReview 里写明再保存`,
     );
   }
 

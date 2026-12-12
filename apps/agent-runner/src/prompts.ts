@@ -11,7 +11,7 @@ import {
   type AgentTaskKind,
 } from '@sheepfold/domain';
 import { QUOTE_RULE } from '@sheepfold/llm';
-import { PC_PART_SEARCH_LIMIT_PER_WEEK, WEB_FETCH_LIMIT, WEB_SEARCH_LIMIT } from './limits';
+import { PC_PART_SEARCH_LIMIT_PER_WEEK } from './limits';
 
 function timeRule(kind: AgentTaskKind): string {
   const total = AGENT_TIMEOUT_MINUTES[kind];
@@ -144,7 +144,7 @@ export function findCompetitionsPrompt(
   return `你是"电子羊圈"的运维 agent。电子羊圈是一个资讯雷达网站，你现在要维护它的"AI 比赛"专栏。
 工作约定：
 - 所有数据都通过运维命令行 \`${cli}\` 读写（下面简称 sheepfold），命令会先校验再留痕；不要直接连数据库
-- 联网只用 sheepfold 的 web search 和 web fetch 两条命令，不要自己用 curl 抓网页
+- 联网用自带的网页搜索和打开网页，不要用 curl 抓网页
 - 临时文件写在当前目录
 - ${timeRule('find_competitions')}
 - 最后一条消息只输出一个 JSON 对象：{"outcome": "<结果>", "summary": "<中文说明，200 字以内>"}；${QUOTE_RULE}
@@ -159,19 +159,19 @@ AI 比赛：公开征集参赛者、有明确截止日期、按提交的成果�
 照收但要在 restrictions 里写明：收报名费、仅限学生、必须用指定的工具或模型、限定国籍。
 步骤：${cluesStep}
 1. \`${cli} competitions list\` 看库里在办的比赛，后面别重复收。
-2. 找线索。每次运行最多搜索 ${WEB_SEARCH_LIMIT} 次、读 ${WEB_FETCH_LIMIT} 个网页，省着用：
+2. 找线索：
    - \`${cli} competitions clues --days 2\`：羊圈这两天收进来的条目里提到比赛的
-   - \`${cli} web search "<查询词> after:${weekAgo}" --count 10\`：中英文各搜几组，如"AI 黑客松 报名""大模型 挑战赛 报名""AIGC 视频 创作大赛 征集""AI 智能体 开发大赛""AI 游戏 创作大赛 报名""AI 游戏开发 大赛 奖金"、AI hackathon prize deadline、LLM agent challenge registration open、AI film competition call for entries、AI safety red teaming challenge prize、AI game jam prize deadline
-   - \`${cli} web fetch <链接>\` 翻聚合页和汇总页找没见过的：https://mlcontests.com/ 、https://competehub.dev/zh 、当年各学术会议（ICASSP、CVPR、NeurIPS、SemEval、KDD、ICRA 等）的 challenge 或 competition 页
-3. 对每个没收录过的候选，\`${cli} web fetch <主办方的原页面>\` 读原页面，核对名称、主办方、报名和提交的截止时间（看清年份和时区）、奖金、参赛限制。聚合站、新闻稿只用来发现，出处要是主办方自己的页面。拿不准的先 \`${cli} competitions check --url <链接> --name "<名称>"\` 看库里有没有。
+   - 联网搜索 ${weekAgo} 以后的消息：中英文各搜几组，如"AI 黑客松 报名""大模型 挑战赛 报名""AIGC 视频 创作大赛 征集""AI 智能体 开发大赛""AI 游戏 创作大赛 报名""AI 游戏开发 大赛 奖金"、AI hackathon prize deadline、LLM agent challenge registration open、AI film competition call for entries、AI safety red teaming challenge prize、AI game jam prize deadline
+   - 翻聚合页和汇总页找没见过的：https://mlcontests.com/ 、https://competehub.dev/zh 、当年各学术会议（ICASSP、CVPR、NeurIPS、SemEval、KDD、ICRA 等）的 challenge 或 competition 页
+3. 对每个没收录过的候选，打开主办方的原页面，核对名称、主办方、报名和提交的截止时间（看清年份和时区）、奖金、参赛限制。聚合站、新闻稿只用来发现，出处要是主办方自己的页面。拿不准的先 \`${cli} competitions check --url <链接> --name "<名称>"\` 看库里有没有。
 4. 把这个比赛写成一个 JSON 文件，然后 \`${cli} competitions save --file <文件> --note "<在哪看到的，对照原页面核对了什么>"\`。JSON 的字段：
    {"name": "比赛名称，用页面上的写法", "kind": "algorithm|academic|hackathon|aigc", "organizer": "主办方", "platform": "承办平台，没有就 null", "url": "主办方的原页面", "topics": ["方向，如 Agent、CV、AI 短片，最多 6 个"], "summaryZh": "一句话中文简介，120 字以内", "prize": "奖金，照页面的写法，如 $100,000、¥30,000、无现金奖", "prizeUsd": 100000, "startsAt": null, "registrationDeadline": "2026-12-04T23:59:00+08:00", "submissionDeadline": "2026-12-07T10:00:00+08:00", "restrictions": "参赛限制，不限就 null", "needsReview": null}
    - 时间写带时区的 ISO 8601；页面只写了日期的，按主办方所在时区当天 23:59 记。registrationDeadline 和 submissionDeadline 至少填一个，没有单独的报名截止就只填 submissionDeadline。
    - prize 只写总奖金，越短越好，如 $500,000、¥200,000、€13,000、192 万日元、无现金奖；各奖项怎么分不要写在这里。人民币用 ¥，日元写"日元"，别的币种写币种名。
    - prizeUsd 是总奖金折成美元的大致数额（人民币除以 7.2，日元除以 155），没有现金奖填 null。
-   - needsReview 只在真的没核实清楚时才写；页面读到了、信息核对上了就填 null。它会原样显示给读者：一两句话写清哪一项没核实、现在的数据依据什么，不要提"线索清单""web fetch"这类读者看不懂的说法。
+   - needsReview 只在真的没核实清楚时才写；页面读到了、信息核对上了就填 null。它会原样显示给读者：一两句话写清哪一项没核实、现在的数据依据什么，不要提"线索清单"这类读者看不懂的说法。
    - url 要是能看到这个比赛的页面，不要填主办方的首页或比赛列表页；找不到比赛自己的页面，就填你实际读到信息的那个页面（官方公告、官方账号的帖子）。
-   - 原页面读不到（被拦、要登录、单页应用），或只在聚合站、新闻稿里看到，或各处写的日期不一致：照收，在 needsReview 里写明原因。web fetch 报读不到只说明没读到正文，不代表页面不存在，别写成"页面 404"。
+   - 原页面读不到（被拦、要登录、单页应用），或只在聚合站、新闻稿里看到，或各处写的日期不一致：照收，在 needsReview 里写明原因。打不开只说明没读到正文，不代表页面不存在，别写成"页面 404"。
    - 是不是 AI 比赛拿不准、或截止日期找不到的，不收。命令报错就按提示改了再存，改不了就放弃这一个。
 5. \`${cli} competitions due\` 列出该重新核对的比赛。逐个读原页面：日期、奖金变了就改 JSON 再 save（同一个 url 再存一次是更新）；没变也原样再 save 一次，记下核对时间；比赛取消或页面撤下的，\`${cli} competitions hide <id> --note "<原因>"\`。标了待复核的，这次读到原页面、核对上了，就把 needsReview 改成 null 再 save；原来填的不是比赛自己的页面、这次找到了的，save 时加 \`--replace <id>\` 换成新链接。
 outcome 取值：updated（有新收录、更新或隐藏）、no_change。summary 写新收录、更新、隐藏各几个，举两三个新收录的例子。`;
@@ -197,9 +197,9 @@ A. 停采过时的：满足任意一条就 \`${cli} parts retire <id> --note "<�
    停采只是不再采，数据保留，不要因为一时缺货就停采。
 B. 找新的主力型号。线索：
    - \`${cli} parts clues --days 7\`：羊圈这周收进来的条目里提到电脑配件的
-   - \`${cli} web fetch https://top.zol.com.cn/compositor/28/cpu.html\`（ZOL 热门 CPU）、\`${cli} web fetch https://top.zol.com.cn/compositor/6/vga.html\`（热门显卡），内存、固态硬盘、机械硬盘在 ZOL 排行里找对应的分类
-   - \`${cli} web fetch https://www.mydrivers.com/zhuanti/tianti/gpu/index.html\`（快科技显卡天梯）
-   - \`${cli} web search "<查询词> after:${weekAgo}" --count 10\`：如"显卡 首发 价格""处理器 上市 国行 价格""内存 涨价 DDR5""固态硬盘 新品 发布"
+   - https://top.zol.com.cn/compositor/28/cpu.html （ZOL 热门 CPU）、https://top.zol.com.cn/compositor/6/vga.html （热门显卡），内存、固态硬盘、机械硬盘在 ZOL 排行里找对应的分类
+   - https://www.mydrivers.com/zhuanti/tianti/gpu/index.html （快科技显卡天梯）
+   - 联网搜索 ${weekAgo} 以后的消息：如"显卡 首发 价格""处理器 上市 国行 价格""内存 涨价 DDR5""固态硬盘 新品 发布"
    主力型号：国内官方渠道在卖，而且在热卖榜、天梯榜同档位排得靠前，或者羊圈报道过它的发布、评测。新一代上市当周就加进来，哪怕价格还不稳。名字照上面各品类的写法，和已有的型号重复就不收。写成 JSON 文件后 \`${cli} parts add --file <文件> --note "<在哪看到的、为什么算主力>"\`：
    {"category": "gpu", "name": "RTX 5060 Ti 16GB", "tier": "mainstream", "aliases": ["5060Ti 16G", "RTX5060Ti 16GB"], "releasedOn": "2025-04-16"}
    aliases 写商品标题里常见的写法，最多 8 个；releasedOn 不清楚就填 null。新收录的型号接着按第 3 步找商品。
@@ -208,7 +208,7 @@ B. 找新的主力型号。线索：
   return `你是"电子羊圈"的运维 agent。电子羊圈是一个资讯雷达网站，你现在要维护它的"配件行情"专栏：跟踪 CPU、显卡、内存、固态硬盘、机械硬盘一批主力型号在京东上的价格（只采京东自营，天猫不采）。
 工作约定：
 - 所有数据都通过运维命令行 \`${cli}\` 读写（下面简称 sheepfold），命令会先校验再留痕；不要直接连数据库
-- 联网只用 sheepfold 的 web search 和 web fetch，不要自己用 curl 抓网页
+- 联网用自带的网页搜索和打开网页，不要用 curl 抓网页
 - 你不开京东的页面：收录商品（parts track）和按型号的京东站内搜索（parts search --model）都是排请求，在之后的采价场次里办（${sessions}）。收录：在地址栏打开商品链接进到商品页，核对是京东自营才加关注、收下（不用搜索，优先排这种）；按型号站内搜索：在京东搜你给的关键词，只看京东自营的结果，挑标题对得上的那款点进去核对（最多点开 ${PC_PART_FIND_PICKS} 款），对得上就直接收到这个型号下。结果用 parts requests 看，下次运行时接着处理。排着的请求最多 ${PC_PART_PENDING_REQUEST_LIMIT} 个，站内搜索每 7 天最多 ${PC_PART_SEARCH_LIMIT_PER_WEEK} 次
 - 临时文件写在当前目录
 - ${timeRule('maintain_pc_parts')}
@@ -229,7 +229,7 @@ ${rules}
    - 没办成的（商品打不开、链接没进到商品页、站内搜索没挑到对得上的京东自营商品）：还缺商品的话换个办法再排。站内搜索两次都没挑到的，多半是京东自营不卖这个型号（或者只有标价是市面价几倍的"厂商发货"商品），留到周日型号维护时考虑停采、换成京东自营在卖的型号。
    - 还排着的：等它办完，不要重复排。
 3. 给还缺商品、又没有排着请求的型号找商品：
-   - \`${cli} web search "<型号> 京东自营" --count 10\`，搜到 item.jd.com 的链接、看着对得上就 \`${cli} parts track <链接> --model <型号 id> --note "<在哪找到的、为什么挑它>"\`。挑之前看清标题：CPU 是盒装、型号一致；显卡的芯片和显存一致；内存的代数、频率、容量和条数一致；硬盘的产品系列和容量一致；写着"散片""套装""板U""二手"、或店铺不是京东自营的不要。
+   - 联网搜索"<型号> 京东自营"，搜到 item.jd.com 的链接、看着对得上就 \`${cli} parts track <链接> --model <型号 id> --note "<在哪找到的、为什么挑它>"\`。挑之前看清标题：CPU 是盒装、型号一致；显卡的芯片和显存一致；内存的代数、频率、容量和条数一致；硬盘的产品系列和容量一致；写着"散片""套装""板U""二手"、或店铺不是京东自营的不要。
    - 搜不到就换个说法再搜一次（品牌加型号、"<品牌>京东自营旗舰店 <型号>"）；还是找不到、或者拿不准链接对不对（联网搜到的商品编号可能有错位），就排京东站内搜索 \`${cli} parts search "<品牌 型号 容量>" --model <型号 id> --note "<为什么要站内搜>"\`，关键词写成人在京东上会搜的样子，如"梵想 S790 1TB""RX 9060 XT 8GB 显卡"。
    - 在跟的商品如果标题和型号对不上（比如店铺换了链接内容），\`${cli} parts untrack <商品 id> --note "<原因>"\` 后另找一款。
 ${modelSteps}

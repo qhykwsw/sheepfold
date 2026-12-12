@@ -89,6 +89,8 @@ export const AGENT_OUTCOME_LABELS: Record<string, string> = {
 };
 
 export const REPAIR_COOLDOWN_HOURS = 24;
+// 大多是对方临时故障，自己会好；连续抓不到这么久才派 agent 去修
+export const REPAIR_AFTER_FAILING_HOURS = 24;
 
 // 公众号和 X 时间线依赖人工登录的凭证，agent 修不了
 export function agentRepairable(spec: SourceConfig): boolean {

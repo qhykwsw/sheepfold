@@ -1,6 +1,5 @@
 import { createDb, requireEnv } from '@sheepfold/db';
 import { AgentTask, EARNINGS_WINDOW_DAYS, PC_PART_PENDING_REQUEST_LIMIT } from '@sheepfold/domain';
-import { createWebTools, requireGatewayKey } from '@sheepfold/llm';
 import { enqueueAgentTask, enqueueEarningsBackfill, startQueue } from '@sheepfold/queue';
 import { createHostThrottle, extractPage, fetchSource } from '@sheepfold/sources';
 import { readFile } from 'node:fs/promises';
@@ -55,8 +54,7 @@ import {
   competitionsSave,
   type CompetitionDeps,
 } from './competitions';
-import { webFetch, webSearch } from './web';
-import { PC_PART_SEARCH_LIMIT_PER_WEEK, WEB_FETCH_LIMIT, WEB_SEARCH_LIMIT } from './limits';
+import { PC_PART_SEARCH_LIMIT_PER_WEEK } from './limits';
 
 const DEFAULTS = {
   reviewHours: DEFAULT_REVIEW_HOURS,
@@ -65,7 +63,6 @@ const DEFAULTS = {
   competitionClueDays: 2,
   partClueDays: 7,
   partRequestDays: 3,
-  searchCount: 8,
   backfillDays: EARNINGS_WINDOW_DAYS + 5,
 };
 
@@ -127,10 +124,6 @@ AI 比赛
   parts untrack <商品 id> --note <理由>            不再跟一款商品
   parts clues [--days ${DEFAULTS.partClueDays}]                           近几天收进来的条目里提到电脑配件的，当发现新型号的线索
   （排着的请求最多 ${PC_PART_PENDING_REQUEST_LIMIT} 个）
-
-联网（走 WEB_TOOLS_BASE_URL 的搜索和读网页接口；agent 每次运行最多搜 ${WEB_SEARCH_LIMIT} 次、读 ${WEB_FETCH_LIMIT} 个网页）
-  web search <查询词> [--count ${DEFAULTS.searchCount}]                  搜索，支持 site: after:2026-11-20 lang:zh "精确短语" -排除词
-  web fetch <链接>                                 读一个网页，输出 Markdown；接口读不到时改成直接请求
 
 agent 任务（排进队列，agent-runner 空下来就跑；结果看后台的 Agent 记录）
   agent run review_events                          巡检事件
@@ -393,16 +386,6 @@ async function run(deps: CompetitionDeps): Promise<{ output: string; ok: boolean
       return ok(
         await partsClues(deps, values.days ? id(values.days, '天数') : DEFAULTS.partClueDays),
       );
-    case 'web search':
-      return ok(
-        await webSearch(
-          deps,
-          rest.join(' '),
-          values.count ? id(values.count, '结果数') : DEFAULTS.searchCount,
-        ),
-      );
-    case 'web fetch':
-      return ok(await webFetch(deps, rest[0] ?? ''));
     case 'agent run': {
       const task = AgentTask.safeParse({
         kind: rest[0],
@@ -481,13 +464,6 @@ const databaseUrl = requireEnv('DATABASE_URL');
 const { db, close } = createDb(databaseUrl, { max: 2 });
 const deps: CompetitionDeps = {
   db,
-  web: process.env.WEB_TOOLS_BASE_URL
-    ? createWebTools({ baseUrl: process.env.WEB_TOOLS_BASE_URL, apiKey: () => requireGatewayKey() })
-    : null,
-  read: async (url) => {
-    const page = await extractPage(url, { rsshubBaseUrl: '', timeoutMs: 20_000 });
-    return page && { title: page.title, content: page.markdown };
-  },
   fetcher: (spec) =>
     fetchSource(spec, {
       rsshubBaseUrl: requireEnv('RSSHUB_BASE_URL'),

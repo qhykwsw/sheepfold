@@ -14,13 +14,14 @@ import {
   shanghaiDay,
   shiftDay,
   type AgentTask,
+  type AgentTaskKind,
 } from '@sheepfold/domain';
 import { parseModelJson } from '@sheepfold/llm';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Logger } from 'pino';
-import type { Executor } from './dsh';
+import type { Executor } from './codex';
 import { DEFAULT_REVIEW_HOURS } from './events';
 import {
   findCompetitionsPrompt,
@@ -31,13 +32,13 @@ import {
   reviewEventsPrompt,
   writeTrendPrompt,
 } from './prompts';
+import { AGENT_MODELS } from './models';
 import type { PrivateRunner } from './private';
 import type { CodeWorkspace } from './workspace';
 
 const isSunday = (day: string) => new Date(`${day}T00:00:00Z`).getUTCDay() === 0;
 
 const LOG_LIMIT = 40_000;
-const timeoutMs = (kind: AgentTask['kind']) => AGENT_TIMEOUT_MINUTES[kind] * 60_000;
 
 export interface RunnerDeps {
   db: Database;
@@ -79,7 +80,7 @@ export async function runAgentTask(
     kind: task.kind,
     subject: agentTaskSubject(task),
     executor: deps.executor.name,
-    model: deps.executor.model,
+    model: AGENT_MODELS[task.kind].model,
     startedAt: now(),
   });
   const log: string[] = [];
@@ -121,23 +122,23 @@ async function dispatch(
     case 'review_events':
       return executeInScratch(deps, runId, log, {
         prompt: reviewEventsPrompt(task.hours ?? DEFAULT_REVIEW_HOURS, cli),
-        timeoutMs: timeoutMs('review_events'),
+        kind: 'review_events',
       });
     case 'maintain_topics':
       return executeInScratch(deps, runId, log, {
         prompt: maintainTopicsPrompt(await listDomains(deps.db), cli),
-        timeoutMs: timeoutMs('maintain_topics'),
+        kind: 'maintain_topics',
       });
     case 'write_trend':
       return executeInScratch(deps, runId, log, {
         prompt: writeTrendPrompt(task.topicId, task.weekStart, shiftDay(task.weekStart, 6), cli),
-        timeoutMs: timeoutMs('write_trend'),
+        kind: 'write_trend',
       });
     case 'find_competitions': {
       const today = shanghaiDay(deps.now?.() ?? new Date());
       return executeInScratch(deps, runId, log, {
         prompt: findCompetitionsPrompt(today, shiftDay(today, -7), cli, task.clues),
-        timeoutMs: timeoutMs('find_competitions'),
+        kind: 'find_competitions',
       });
     }
     case 'browse_pc_parts':
@@ -153,7 +154,7 @@ async function dispatch(
       const today = shanghaiDay(deps.now?.() ?? new Date());
       return executeInScratch(deps, runId, log, {
         prompt: maintainPcPartsPrompt(today, shiftDay(today, -7), cli, isSunday(today)),
-        timeoutMs: timeoutMs('maintain_pc_parts'),
+        kind: 'maintain_pc_parts',
       });
     }
   }
@@ -163,7 +164,7 @@ async function executeInScratch(
   deps: RunnerDeps,
   runId: number,
   log: string[],
-  input: { prompt: string; timeoutMs: number },
+  input: { kind: AgentTaskKind; prompt: string },
 ): Promise<Outcome> {
   const dir = await mkdtemp(join(tmpdir(), 'sheepfold-agent-'));
   try {
@@ -177,10 +178,14 @@ async function execute(
   deps: RunnerDeps,
   runId: number,
   log: string[],
-  input: { cwd: string; prompt: string; timeoutMs: number },
+  input: { kind: AgentTaskKind; cwd: string; prompt: string },
 ): Promise<Outcome> {
+  const minutes = AGENT_TIMEOUT_MINUTES[input.kind];
   const result = await deps.executor.execute({
-    ...input,
+    ...AGENT_MODELS[input.kind],
+    cwd: input.cwd,
+    prompt: input.prompt,
+    timeoutMs: minutes * 60_000,
     env: { SHEEPFOLD_AGENT_RUN_ID: String(runId) },
   });
   log.push(result.log);
@@ -188,7 +193,7 @@ async function execute(
   if (!result.lastMessage) {
     throw new Error(
       result.timedOut
-        ? `agent 跑满 ${Math.round(input.timeoutMs / 60_000)} 分钟时限被结束，没写汇报`
+        ? `agent 跑满 ${minutes} 分钟时限被结束，没写汇报`
         : `agent 没有给出结果（退出码 ${result.exitCode ?? '?'}）`,
     );
   }
@@ -213,7 +218,7 @@ async function repairSource(
         join(deps.repoRoot, 'bin/sheepfold'),
         join(deps.repoRoot, 'packages/domain/src/source.ts'),
       ),
-      timeoutMs: timeoutMs('repair_source'),
+      kind: 'repair_source',
     });
     const actions = await listAgentActions(deps.db, runId);
     if (actions.some((a) => a.action === 'source.apply')) await deps.refetch(source.id);
@@ -228,7 +233,7 @@ async function repairSource(
     const report = await execute(deps, runId, log, {
       cwd: dir,
       prompt: repairCodeSourcePrompt(slug, spec.adapter, branch),
-      timeoutMs: timeoutMs('repair_source'),
+      kind: 'repair_source',
     });
     const applied = (await listAgentActions(deps.db, runId)).some(
       (a) => a.action === 'source.apply',

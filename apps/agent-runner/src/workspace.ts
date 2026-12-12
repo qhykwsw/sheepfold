@@ -59,7 +59,7 @@ export function createGitWorkspace(repoRoot: string): CodeWorkspace {
       await run(repoRoot, 'git', ['worktree', 'add', '-b', branch, root, await defaultBranch()]);
       const dir = join(root, await projectPrefix());
       await run(dir, 'pnpm', ['install', '--frozen-lockfile', '--offline']);
-      // 不往 worktree 里放 .env：dsh 见到里面的代理变量会拒绝启动
+      // 不往 worktree 里放 .env：改代码的 agent 用不着里面的凭证，环境变量从 runner 继承
       return dir;
     },
 

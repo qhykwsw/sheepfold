@@ -4,12 +4,12 @@
   "workspaces": {
     "apps/agent-runner": {
       "ignoreDependencies": ["pino-pretty"],
-      "entry": ["src/cli.ts", "src/private.ts"]
+      "entry": ["src/cli.ts", "src/private.ts", "src/command-server.ts"]
     },
     "apps/worker": {
       "ignoreDependencies": ["pino-pretty"],
       "entry": ["src/private.ts"]
     }
   },
-  "ignoreBinaries": ["dsh"]
+  "ignoreBinaries": ["codex"]
 }

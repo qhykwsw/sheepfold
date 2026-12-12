@@ -108,7 +108,7 @@ export async function partsAdd(
   const result = await addPcPartModel(deps.db, parsed.data, note);
   if (!result.ok) throw new CommandError(result.reason);
   await record(deps, 'parts.add', String(result.value.id), { ...parsed.data }, note);
-  return `已收录型号 #${result.value.id}「${result.value.name}」，接着给它找一款京东自营的商品：web search 找到 item.jd.com 的链接就 parts track，找不到或拿不准就 parts search <关键词> --model ${result.value.id}`;
+  return `已收录型号 #${result.value.id}「${result.value.name}」，接着给它找一款京东自营的商品：联网搜到 item.jd.com 的链接就 parts track，找不到或拿不准就 parts search <关键词> --model ${result.value.id}`;
 }
 
 export async function partsRetire(
@@ -217,7 +217,7 @@ export async function partsSearch(
   });
   if (used >= PC_PART_SEARCH_LIMIT_PER_WEEK) {
     throw new CommandError(
-      `${PC_PART_PLATFORM_LABELS[platform]}站内搜索 7 天里已经排了 ${used} 次，上限 ${PC_PART_SEARCH_LIMIT_PER_WEEK} 次；先用 web search 找商品链接`,
+      `${PC_PART_PLATFORM_LABELS[platform]}站内搜索 7 天里已经排了 ${used} 次，上限 ${PC_PART_SEARCH_LIMIT_PER_WEEK} 次；先联网搜商品链接`,
     );
   }
   await requirePendingRoom(deps, platform);

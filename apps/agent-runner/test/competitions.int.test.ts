@@ -10,7 +10,6 @@ import {
 } from '@sheepfold/db';
 import { runMigrations } from '@sheepfold/db/migrate';
 import type { Competition } from '@sheepfold/domain';
-import { WebFetchError, type WebTools } from '@sheepfold/llm';
 import { sql } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { CommandError } from '../src/commands';
@@ -20,25 +19,10 @@ import {
   competitionsSave,
   type CompetitionDeps,
 } from '../src/competitions';
-import { WEB_SEARCH_LIMIT } from '../src/limits';
-import { webFetch, webSearch } from '../src/web';
 
 const databaseUrl = requireEnv('TEST_DATABASE_URL');
 let handle: DbHandle;
 const now = new Date('2026-11-26T04:00:00Z');
-
-const web: WebTools = {
-  search: async (query) => [
-    {
-      title: `${query} 的结果`,
-      url: 'https://example.com/a',
-      summary: '摘要',
-      siteName: 'Example',
-      date: '2026-11-25',
-    },
-  ],
-  fetch: async (url) => ({ title: '页面', content: `# ${url}` }),
-};
 
 function deps(overrides: Partial<CompetitionDeps> = {}): CompetitionDeps {
   return {
@@ -46,7 +30,6 @@ function deps(overrides: Partial<CompetitionDeps> = {}): CompetitionDeps {
     fetcher: async () => [],
     runId: null,
     now: () => now,
-    web,
     reach: async () => null,
     ...overrides,
   };
@@ -180,65 +163,10 @@ describe('competitions save', () => {
     ).toContain('待复核');
   });
 
-  it('这次运行里用 web fetch 读到过的页面，直连被拦也算打得开', async () => {
-    const runId = await startAgentRun(handle.db, {
-      kind: 'find_competitions',
-      subject: null,
-      executor: 'fake',
-      model: 'test',
-      startedAt: now,
-    });
-    const blocked = deps({ runId, reach: async () => 'HTTP 403' });
-    await webFetch(blocked, 'https://www.kiroween.example.com/');
-    expect(await competitionsSave(blocked, entry(), '官网', null)).toContain('已收录');
-    expect((await listOpenCompetitions(handle.db, now))[0]?.needsReview).toBeNull();
-  });
-
   it('核对过的 7 天内不用再核对', async () => {
     await competitionsSave(deps(), entry(), '官网', null);
     expect(await competitionsDue(deps())).toContain('没有该核对的比赛');
     const later = new Date(now.getTime() + 8 * 86_400_000);
     expect(await competitionsDue(deps({ now: () => later }))).toContain('Kiroween 2026');
-  });
-});
-
-describe('联网命令', () => {
-  it('没配接口时报错；agent 运行时计次，用完就停', async () => {
-    await expect(webSearch(deps({ web: null }), 'AI 黑客松', 5)).rejects.toThrow(
-      'WEB_TOOLS_BASE_URL',
-    );
-    const runId = await startAgentRun(handle.db, {
-      kind: 'find_competitions',
-      subject: null,
-      executor: 'fake',
-      model: 'test',
-      startedAt: now,
-    });
-    const run = deps({ runId });
-    expect(await webSearch(run, 'AI 黑客松', 5)).toContain('https://example.com/a');
-    expect(await webFetch(run, 'https://example.com/a')).toContain('# 页面');
-    for (let index = 1; index < WEB_SEARCH_LIMIT; index += 1)
-      await webSearch(run, `查询 ${index}`, 5);
-    await expect(webSearch(run, '超出配额', 5)).rejects.toThrow('次数已用完');
-    const actions = await listAgentActions(handle.db, runId);
-    expect(actions.filter((action) => action.action === 'web.search')).toHaveLength(40);
-    expect(actions.filter((action) => action.action === 'web.fetch')).toHaveLength(1);
-  });
-
-  it('读网页接口读不到时改成直接请求，直接请求也读不到才报错', async () => {
-    const blocked: WebTools = {
-      ...web,
-      fetch: async (url) => {
-        throw new WebFetchError(`读网页接口读不到这个网页：${url}`);
-      },
-    };
-    const read = async (url: string) =>
-      url.includes('static') ? { title: '挑战赛', content: '报名截止 12 月 10 日' } : null;
-    expect(
-      await webFetch(deps({ web: blocked, read }), 'https://static.example.com/challenge'),
-    ).toContain('报名截止 12 月 10 日');
-    await expect(
-      webFetch(deps({ web: blocked, read }), 'https://spa.example.com/'),
-    ).rejects.toThrow('读网页接口读不到');
   });
 });

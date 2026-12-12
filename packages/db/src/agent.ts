@@ -1,7 +1,13 @@
-import { agentRepairable, type AgentRunStatus, type AgentTaskKind } from '@sheepfold/domain';
+import {
+  agentRepairable,
+  REPAIR_AFTER_FAILING_HOURS,
+  REPAIR_COOLDOWN_HOURS,
+  type AgentRunStatus,
+  type AgentTaskKind,
+} from '@sheepfold/domain';
 import { and, count, desc, eq, gte, sql } from 'drizzle-orm';
 import type { Database } from './client';
-import { agentActions, agentRuns, sourceConfigs, sources } from './schema';
+import { agentActions, agentRuns, fetchRuns, sourceConfigs, sources } from './schema';
 
 export async function startAgentRun(
   db: Database,
@@ -84,12 +90,8 @@ export async function countAgentActionsSince(
   return row?.n ?? 0;
 }
 
-export async function listSourcesNeedingRepair(
-  db: Database,
-  now: Date,
-  cooldownHours: number,
-): Promise<string[]> {
-  const since = new Date(now.getTime() - cooldownHours * 3_600_000);
+export async function listSourcesNeedingRepair(db: Database, now: Date): Promise<string[]> {
+  const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 3_600_000).toISOString();
   const rows = await db
     .select({ slug: sources.slug, spec: sourceConfigs.spec })
     .from(sources)
@@ -102,7 +104,14 @@ export async function listSourcesNeedingRepair(
           select 1 from ${agentRuns}
           where ${agentRuns.kind} = 'repair_source'
             and ${agentRuns.subject} = ${sources.slug}
-            and ${agentRuns.startedAt} >= ${since.toISOString()}::timestamptz
+            and ${agentRuns.startedAt} >= ${hoursAgo(REPAIR_COOLDOWN_HOURS)}::timestamptz
+        )`,
+        sql`exists (
+          select 1 from ${fetchRuns}
+          where ${fetchRuns.sourceId} = ${sources.id}
+            and ${fetchRuns.status} = 'failed'
+            and ${fetchRuns.startedAt} > coalesce(${sources.lastSucceededAt}, '-infinity')
+            and ${fetchRuns.startedAt} <= ${hoursAgo(REPAIR_AFTER_FAILING_HOURS)}::timestamptz
         )`,
       ),
     );

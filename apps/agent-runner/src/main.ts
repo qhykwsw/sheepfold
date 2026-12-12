@@ -4,8 +4,7 @@ import {
   listSourcesNeedingRepair,
   requireEnv,
 } from '@sheepfold/db';
-import { AgentTask, REPAIR_COOLDOWN_HOURS, shanghaiDay } from '@sheepfold/domain';
-import { gatewayModels, requireGatewayKey } from '@sheepfold/llm';
+import { AgentTask, shanghaiDay } from '@sheepfold/domain';
 import {
   AGENT_TASK_EXPIRE_SECONDS,
   applySchedule,
@@ -22,7 +21,7 @@ import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pino } from 'pino';
-import { createDshExecutor } from './dsh';
+import { createCodexExecutor } from './codex';
 import { decideBrowse, pcPartsNeedAgent } from './pc-parts';
 import { loadPrivateRunner } from './private';
 import { runAgentTask, type RunnerDeps } from './runner';
@@ -36,7 +35,6 @@ const logger = pino({
 
 const repoRoot = fileURLToPath(new URL('../../..', import.meta.url));
 const databaseUrl = requireEnv('DATABASE_URL');
-await requireGatewayKey();
 
 // 部署脚本拿它判断要不要重启；不能用部署前后的提交比，运行机上可能先拉过代码，agent 也会合并推送
 try {
@@ -57,8 +55,6 @@ const boss = await startQueue(databaseUrl, 'agent', (error) =>
   logger.error({ err: error }, '任务队列出错'),
 );
 
-const model = process.env.AGENT_MODEL || gatewayModels().chatModel;
-
 const privateRunner = await loadPrivateRunner();
 logger.info({ private: Boolean(privateRunner) }, privateRunner ? '已载入私有部分' : '没有私有部分');
 if (privateRunner) {
@@ -78,13 +74,7 @@ const deps: RunnerDeps = {
   logger,
   repoRoot,
   privateRunner,
-  executor: createDshExecutor({
-    model,
-    baseUrl: requireEnv('AGENT_BASE_URL'),
-    // 每次起 dsh 前重新取，密钥轮换后不用重启
-    apiKey: () => requireGatewayKey(),
-    gatewayBaseUrl: process.env.LLM_BASE_URL || undefined,
-  }),
+  executor: createCodexExecutor(),
   workspace: createGitWorkspace(repoRoot),
   refetch: async (sourceId) => {
     await enqueueFetch(boss, { sourceId, trigger: 'agent' });
@@ -103,7 +93,7 @@ await boss.work(QUEUES.agentTask, { localConcurrency: 1 }, async ([job]) => {
 });
 
 await boss.work(QUEUES.agentSweep, async () => {
-  for (const slug of await listSourcesNeedingRepair(db, new Date(), REPAIR_COOLDOWN_HOURS)) {
+  for (const slug of await listSourcesNeedingRepair(db, new Date())) {
     if (await enqueueAgentTask(boss, { kind: 'repair_source', slug })) {
       logger.info({ slug }, '已为失效信源排修复任务');
     }
@@ -136,13 +126,13 @@ await boss.work(QUEUES.trendSweep, async () => {
   }
 });
 
-const webTools = Boolean(process.env.WEB_TOOLS_BASE_URL);
 const schedules: Schedule[] = [
   SCHEDULES.agentSweep,
   SCHEDULES.maintainTopics,
   SCHEDULES.reviewEvents,
   SCHEDULES.trendSweep,
-  ...(webTools ? [SCHEDULES.findCompetitions, SCHEDULES.pcPartSweep] : []),
+  SCHEDULES.findCompetitions,
+  SCHEDULES.pcPartSweep,
   ...(privateRunner ? [SCHEDULES.pcPartBrowse] : []),
 ];
 for (const schedule of schedules) await applySchedule(boss, schedule);
@@ -151,12 +141,9 @@ const agentQueues = Object.values(SCHEDULES)
   .map((schedule) => schedule.queue);
 const removed = await pruneSchedules(boss, agentQueues, schedules);
 if (removed.length > 0) logger.info({ removed }, '已撤掉不再注册的定时任务');
-logger.info(
-  { repoRoot, executor: deps.executor.name, model: deps.executor.model },
-  'agent-runner 已启动',
-);
+logger.info({ repoRoot, executor: deps.executor.name }, 'agent-runner 已启动');
 
-// systemd 只给这个进程发 SIGTERM（KillMode=mixed），dsh 子进程收不到，会照常跑完
+// systemd 只给这个进程发 SIGTERM（KillMode=mixed），codex 子进程收不到，会照常跑完
 let stopping = false;
 async function shutdown(signal: string) {
   if (stopping) return;

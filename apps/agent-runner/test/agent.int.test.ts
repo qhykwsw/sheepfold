@@ -25,7 +25,7 @@ import { eq, sql } from 'drizzle-orm';
 import { readdir } from 'node:fs/promises';
 import { pino } from 'pino';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { Executor } from '../src/dsh';
+import type { Executor } from '../src/codex';
 import { CommandError, type CommandDeps } from '../src/commands';
 import { eventsDetach, eventsMerge, eventsSplit } from '../src/events';
 import { itemsRequeueFailed } from '../src/items';
@@ -335,7 +335,7 @@ describe('runner', () => {
       db: handle.db,
       logger,
       repoRoot: '/repo',
-      executor: { name: 'fake', model: 'test-model', execute: executor },
+      executor: { name: 'fake', execute: executor },
       workspace,
       refetch: vi.fn(async () => {}),
       now: () => now,
@@ -569,15 +569,36 @@ describe('Agent 记录', () => {
 });
 
 describe('自动修复的候选', () => {
+  const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 3_600_000);
+  const failedAt = async (slug: string, hours: number) =>
+    handle.db.insert(schema.fetchRuns).values({
+      sourceId: await sourceId(slug),
+      trigger: 'schedule',
+      status: 'failed',
+      startedAt: hoursAgo(hours),
+    });
+
   it('只挑 agent 能修的失效信源，跳过公众号和 X 时间线', async () => {
     await syncSeedSources(handle.db, [
       seed('wx', { kind: 'wechat', feedId: 'MP_WXS_1' }),
       seed('x-following', { kind: 'rsshub', route: '/twitter/home_latest' }),
     ]);
     await handle.db.update(schema.sources).set({ health: 'broken' });
-    expect((await listSourcesNeedingRepair(handle.db, now, 24)).sort()).toEqual([
-      'adapter',
-      'news',
-    ]);
+    await failedAt('wx', 30);
+    await failedAt('x-following', 30);
+    await failedAt('adapter', 30);
+    await failedAt('news', 30);
+    expect((await listSourcesNeedingRepair(handle.db, now)).sort()).toEqual(['adapter', 'news']);
+  });
+
+  it('连续抓不到满一天才修，中间成功过就从那以后重新算', async () => {
+    await handle.db.update(schema.sources).set({ health: 'broken' });
+    await failedAt('news', 23);
+    await failedAt('adapter', 30);
+    expect(await listSourcesNeedingRepair(handle.db, now)).toEqual(['adapter']);
+
+    await handle.db.update(schema.sources).set({ lastSucceededAt: hoursAgo(20) });
+    await failedAt('adapter', 2);
+    expect(await listSourcesNeedingRepair(handle.db, now)).toEqual([]);
   });
 });

@@ -8,7 +8,7 @@ const unit = readFileSync(
 );
 
 describe('sheepfold-agent-runner.service', () => {
-  // systemd 先到点就会把 dsh 一起强杀
+  // systemd 先到点就会把 codex 一起强杀
   it('TimeoutStopSec 比 agent 任务的队列时限长', () => {
     const minutes = Number(/^TimeoutStopSec=(\d+)min$/m.exec(unit)?.[1]);
     expect(minutes * 60).toBeGreaterThan(AGENT_TASK_EXPIRE_SECONDS);
