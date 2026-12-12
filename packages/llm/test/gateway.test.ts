@@ -1,5 +1,6 @@
 import { APIConnectionError, APIConnectionTimeoutError } from 'openai';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { gatewayChat, gatewayEmbed } from '../src/chat';
 import { createLlm, type LlmCallRecord } from '../src/client';
 import { isGatewayFailureMessage } from '@sheepfold/domain';
 import { asGatewayError, LlmGatewayError } from '../src/gateway';
@@ -19,10 +20,12 @@ function gatewayReplies(status: number, body: unknown) {
 
 function llm(apiKey: string | (() => Promise<string>) = 'test-key') {
   const calls: LlmCallRecord[] = [];
+  const gateway = { baseURL: 'http://gateway.test/v1', apiKey };
   const client = createLlm({
-    baseURL: 'http://gateway.test/v1',
-    apiKey,
+    chat: gatewayChat(gateway),
     chatModel: 'chat',
+    briefModel: 'chat',
+    embed: gatewayEmbed(gateway),
     embeddingModel: 'embedding',
     onCall: (call) => void calls.push(call),
   });

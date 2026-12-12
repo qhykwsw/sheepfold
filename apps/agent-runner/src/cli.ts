@@ -17,6 +17,7 @@ import {
   DEFAULT_REVIEW_HOURS,
 } from './events';
 import { itemsRequeueFailed } from './items';
+import { llmLogin } from './llm';
 import { parseConfig, sourceApply, sourceShow, sourceTry } from './sources';
 import {
   topicsArchive,
@@ -157,6 +158,10 @@ agent 任务（排进队列，agent-runner 空下来就跑；结果看后台的 
 
 财报
   earnings backfill [--days ${DEFAULTS.backfillDays}]                   让 worker 回补最近一段时间各家公司的财报（平时只看最近几天）
+
+ChatGPT 订阅
+  llm login                                        登录 ChatGPT，写进 LLM_CHATGPT_FILE；回调走本机的 1455 端口，
+                                                   在别的机器上开浏览器时先 ssh -L 1455:127.0.0.1:1455 过来
 
 演示站
   demo sync                                        让 worker 立即同步一次演示库，等它跑完
@@ -457,6 +462,8 @@ async function run(deps: CompetitionDeps): Promise<{ output: string; ok: boolean
         await boss.stop();
       }
     }
+    case 'llm login':
+      return ok(await llmLogin((line) => console.error(line)));
     case 'demo sync': {
       const boss = await startQueue(databaseUrl, 'client', (error) => console.error(error));
       try {

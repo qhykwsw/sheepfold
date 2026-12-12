@@ -1,5 +1,5 @@
 import { getGamesByIds, recordLlmCall, type Database } from '@sheepfold/db';
-import { createLlm, gatewayModels, requireGatewayKey } from '@sheepfold/llm';
+import { llmFromEnv, type Llm } from '@sheepfold/llm';
 import { createHostThrottle } from '@sheepfold/sources';
 import { readFile, writeFile } from 'node:fs/promises';
 import { pino } from 'pino';
@@ -11,15 +11,10 @@ import {
 import { applyGameRerun, formatRerun, planGameRerun } from '@sheepfold/worker/game-rerun';
 import { CommandError } from './commands';
 
-function gatewayLlm(db: Database) {
-  const baseURL = process.env.LLM_BASE_URL;
-  if (!baseURL) throw new CommandError('没有配置 LLM_BASE_URL，这条命令要调 LLM 网关');
-  return createLlm({
-    baseURL,
-    apiKey: () => requireGatewayKey(),
-    ...gatewayModels(),
-    onCall: (call) => recordLlmCall(db, call).catch(() => undefined),
-  });
+async function requireLlm(db: Database): Promise<Llm> {
+  const llm = await llmFromEnv((call) => recordLlmCall(db, call).catch(() => undefined));
+  if (!llm) throw new CommandError('没有配 LLM，这条命令要调模型');
+  return llm;
 }
 
 export async function gamesEvalMentions(
@@ -42,7 +37,7 @@ export async function gamesEvalMentions(
     `${labels.length} 对标注，${new Set(labels.map((l) => l.item_id)).size} 条条目，开始评测`,
   );
   let rows: string | undefined;
-  const report = await evalMentionLabels({ db, llm: gatewayLlm(db), progress }, labels, {
+  const report = await evalMentionLabels({ db, llm: await requireLlm(db), progress }, labels, {
     onPredictions: (predictions) => {
       rows = predictions
         .map((p) =>
@@ -74,7 +69,7 @@ export async function gamesRerun(
     db,
     logger: pino({ level: 'warn' }, pino.destination(2)),
     ctx: { rsshubBaseUrl: process.env.RSSHUB_BASE_URL ?? '', throttle: createHostThrottle() },
-    llm: gatewayLlm(db),
+    llm: await requireLlm(db),
   };
   progress('计算重跑计划：核媒体报道、找商店页、分类，要问模型和请求 Steam，需要一段时间');
   if (only) {

@@ -11,9 +11,9 @@ import {
   ItemAnalysis,
   topicText,
 } from '@sheepfold/domain';
-import OpenAI from 'openai';
 import { z } from 'zod';
-import { asGatewayError, LlmGatewayError } from './gateway';
+import type { Chat, Embed, Usage } from './chat';
+import { asGatewayError } from './gateway';
 import { parseModelJson } from './json';
 import {
   analyzeSystemPrompt,
@@ -44,18 +44,12 @@ import {
   type PromptDomain,
 } from './prompts';
 
-// 向量模型的输出维度要和 packages/db 的 EMBEDDING_DIMENSIONS 一致
-export function gatewayModels(env: Record<string, string | undefined> = process.env) {
-  return {
-    chatModel: env.LLM_CHAT_MODEL || 'deepseek-flash',
-    embeddingModel: env.LLM_EMBEDDING_MODEL || 'text-embedding-v4',
-  };
-}
-
 export interface LlmConfig {
-  baseURL: string;
-  apiKey: string | (() => Promise<string>);
+  chat: Chat;
   chatModel: string;
+  // 简报是前台的门面，量又小，可以单独用好一点的模型
+  briefModel: string;
+  embed: Embed;
   embeddingModel: string;
   onCall?: (call: LlmCallRecord) => void | Promise<void>;
 }
@@ -74,9 +68,6 @@ export interface LlmCallRecord {
 
 export const ANALYZE_MAX_CHARS = 6_000;
 const TRANSLATE_CHUNK_CHARS = 5_000;
-
-// 网关上的 DeepSeek 默认会先思考；摘要和翻译用不着，关掉能快约 3 倍
-const NO_THINKING = { thinking: { type: 'disabled' } };
 
 const AnalysisJson = z.object({
   language: z.string(),
@@ -237,31 +228,11 @@ export interface AnalyzeInput {
 export type Llm = ReturnType<typeof createLlm>;
 
 export function createLlm(config: LlmConfig) {
-  const { apiKey } = config;
-  const client = new OpenAI({
-    baseURL: config.baseURL,
-    // 取不到密钥也是网关故障，和这次请求的内容无关
-    apiKey:
-      typeof apiKey === 'string'
-        ? apiKey
-        : () =>
-            apiKey().catch((error: unknown) => {
-              throw new LlmGatewayError(error instanceof Error ? error.message : String(error), {
-                cause: error,
-              });
-            }),
-    timeout: 120_000,
-    maxRetries: 2,
-  });
-
   async function track<T>(
     purpose: LlmCallRecord['purpose'],
     model: string,
     itemId: number | null,
-    run: () => Promise<{
-      value: T;
-      usage?: { prompt_tokens?: number; completion_tokens?: number } | null;
-    }>,
+    run: () => Promise<{ value: T; usage: Usage }>,
   ): Promise<T> {
     const started = Date.now();
     try {
@@ -271,8 +242,8 @@ export function createLlm(config: LlmConfig) {
         model,
         itemId,
         status: 'succeeded',
-        promptTokens: usage?.prompt_tokens ?? null,
-        completionTokens: usage?.completion_tokens ?? null,
+        promptTokens: usage.promptTokens,
+        completionTokens: usage.completionTokens,
         durationMs: Date.now() - started,
         error: null,
       });
@@ -293,16 +264,8 @@ export function createLlm(config: LlmConfig) {
     }
   }
 
-  async function chat(messages: OpenAI.ChatCompletionMessageParam[], json: boolean) {
-    // thinking 是网关透传给 DeepSeek 的扩展参数，SDK 类型里没有
-    const response = await client.chat.completions.create({
-      model: config.chatModel,
-      messages,
-      ...(json ? { response_format: { type: 'json_object' as const } } : {}),
-      ...(NO_THINKING as object),
-    });
-    return { value: response.choices[0]?.message.content ?? '', usage: response.usage };
-  }
+  const chat = (system: string, user: string, json = true) =>
+    config.chat({ model: config.chatModel, effort: 'none', system, user, json });
 
   return {
     chatModel: config.chatModel,
@@ -310,17 +273,11 @@ export function createLlm(config: LlmConfig) {
     analyzeItem(input: AnalyzeInput): Promise<ItemAnalysis> {
       return track('analyze', config.chatModel, input.itemId, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: analyzeSystemPrompt(input.domains) },
-            {
-              role: 'user',
-              content: analyzeUserPrompt({
-                ...input,
-                text: input.text.slice(0, ANALYZE_MAX_CHARS),
-              }),
-            },
-          ],
-          true,
+          analyzeSystemPrompt(input.domains),
+          analyzeUserPrompt({
+            ...input,
+            text: input.text.slice(0, ANALYZE_MAX_CHARS),
+          }),
         );
         return {
           value: parseAnalysis(
@@ -344,15 +301,7 @@ export function createLlm(config: LlmConfig) {
       const parts: string[] = [];
       for (const chunk of chunkByParagraph(markdown, TRANSLATE_CHUNK_CHARS)) {
         parts.push(
-          await track('translate', config.chatModel, itemId, () =>
-            chat(
-              [
-                { role: 'system', content: system },
-                { role: 'user', content: chunk },
-              ],
-              false,
-            ),
-          ),
+          await track('translate', config.chatModel, itemId, () => chat(system, chunk, false)),
         );
       }
       return parts.join('\n\n').trim();
@@ -365,11 +314,8 @@ export function createLlm(config: LlmConfig) {
     ): Promise<number | null> {
       return track('cluster', config.chatModel, itemId, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: JUDGE_EVENT_SYSTEM },
-            { role: 'user', content: judgeEventUserPrompt({ item, candidates }) },
-          ],
-          true,
+          JUDGE_EVENT_SYSTEM,
+          judgeEventUserPrompt({ item, candidates }),
         );
         return { value: parseJudgement(value, candidates.length), usage };
       });
@@ -381,17 +327,14 @@ export function createLlm(config: LlmConfig) {
       sections: readonly BriefSection[],
       options: { scope?: string; previous?: BriefPrevious } = {},
     ): Promise<BriefDraft> {
-      return track('brief', config.chatModel, null, async () => {
-        const { value, usage } = await chat(
-          [
-            { role: 'system', content: BRIEF_SYSTEM },
-            {
-              role: 'user',
-              content: briefUserPrompt(day, candidates, sections, options.scope, options.previous),
-            },
-          ],
-          true,
-        );
+      return track('brief', config.briefModel, null, async () => {
+        const { value, usage } = await config.chat({
+          model: config.briefModel,
+          effort: 'low',
+          system: BRIEF_SYSTEM,
+          user: briefUserPrompt(day, candidates, sections, options.scope, options.previous),
+          json: true,
+        });
         return { value: parseBrief(value, sections), usage };
       });
     },
@@ -403,14 +346,8 @@ export function createLlm(config: LlmConfig) {
     ): Promise<number[]> {
       return track('topic', config.chatModel, null, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: CLASSIFY_TOPICS_SYSTEM.replace('{max}', String(max)) },
-            {
-              role: 'user',
-              content: `事件：${event.title}\n${event.summary ?? ''}\n\n候选话题：\n${numbered(candidates.map(topicText))}`,
-            },
-          ],
-          true,
+          CLASSIFY_TOPICS_SYSTEM.replace('{max}', String(max)),
+          `事件：${event.title}\n${event.summary ?? ''}\n\n候选话题：\n${numbered(candidates.map(topicText))}`,
         );
         const { topics } = TopicsJson.parse(parseModelJson(value));
         return { value: pickIndexes(topics, candidates.length, max), usage };
@@ -420,14 +357,8 @@ export function createLlm(config: LlmConfig) {
     filterTopicEvents(topic: TopicText, events: readonly EventText[]): Promise<number[]> {
       return track('topic', config.chatModel, null, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: FILTER_TOPIC_EVENTS_SYSTEM },
-            {
-              role: 'user',
-              content: `话题：${topicText(topic)}\n\n事件：\n${numbered(events.map((e) => `${e.title}｜${e.summary ?? ''}`))}`,
-            },
-          ],
-          true,
+          FILTER_TOPIC_EVENTS_SYSTEM,
+          `话题：${topicText(topic)}\n\n事件：\n${numbered(events.map((e) => `${e.title}｜${e.summary ?? ''}`))}`,
         );
         const parsed = EventsJson.parse(parseModelJson(value));
         return { value: pickIndexes(parsed.events, events.length), usage };
@@ -436,13 +367,7 @@ export function createLlm(config: LlmConfig) {
 
     judgeGame(game: GameText): Promise<GameJudgement> {
       return track('game', config.chatModel, null, async () => {
-        const { value, usage } = await chat(
-          [
-            { role: 'system', content: JUDGE_GAME_SYSTEM },
-            { role: 'user', content: judgeGameUserPrompt(game) },
-          ],
-          true,
-        );
+        const { value, usage } = await chat(JUDGE_GAME_SYSTEM, judgeGameUserPrompt(game));
         const parsed = JudgeGameJson.parse(parseModelJson(value));
         return { value: { ...parsed, reason: parsed.reason.trim() }, usage };
       });
@@ -459,11 +384,8 @@ export function createLlm(config: LlmConfig) {
     }): Promise<string> {
       return track('game', config.chatModel, null, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: gameBlurbSystem(game.column) },
-            { role: 'user', content: gameBlurbUserPrompt(game) },
-          ],
-          true,
+          gameBlurbSystem(game.column),
+          gameBlurbUserPrompt(game),
         );
         const blurb = BlurbJson.parse(parseModelJson(value)).blurb.trim();
         if (!blurb) throw new Error('上榜原因为空');
@@ -480,13 +402,7 @@ export function createLlm(config: LlmConfig) {
       },
     ): Promise<number[]> {
       return track('game', config.chatModel, itemId, async () => {
-        const { value, usage } = await chat(
-          [
-            { role: 'system', content: MAIN_GAMES_SYSTEM },
-            { role: 'user', content: mainGamesUserPrompt(input) },
-          ],
-          true,
-        );
+        const { value, usage } = await chat(MAIN_GAMES_SYSTEM, mainGamesUserPrompt(input));
         const { main } = MainGamesJson.parse(parseModelJson(value));
         return { value: pickIndexes(main, input.games.length), usage };
       });
@@ -502,11 +418,8 @@ export function createLlm(config: LlmConfig) {
     }): Promise<number | null> {
       return track('game', config.chatModel, null, async () => {
         const { value, usage } = await chat(
-          [
-            { role: 'system', content: gameMatchSystem(input.target) },
-            { role: 'user', content: gameMatchUserPrompt(input) },
-          ],
-          true,
+          gameMatchSystem(input.target),
+          gameMatchUserPrompt(input),
         );
         return { value: parseJudgement(value, input.candidates.length), usage };
       });
@@ -520,13 +433,7 @@ export function createLlm(config: LlmConfig) {
       text: string;
     }): Promise<ExtractedEarnings> {
       return track('earnings', config.chatModel, null, async () => {
-        const { value, usage } = await chat(
-          [
-            { role: 'system', content: EARNINGS_SYSTEM },
-            { role: 'user', content: earningsUserPrompt(input) },
-          ],
-          true,
-        );
+        const { value, usage } = await chat(EARNINGS_SYSTEM, earningsUserPrompt(input));
         return { value: ExtractedEarnings.parse(parseModelJson(value)), usage };
       });
     },
@@ -541,20 +448,14 @@ export function createLlm(config: LlmConfig) {
     ): Promise<({ category: OssCategory | null; descriptionZh: string } | undefined)[]> {
       return track('oss', config.chatModel, null, async () => {
         const { value, usage } = await chat(
-          [
-            {
-              role: 'system',
-              content: ossSystemPrompt(
-                OSS_CATEGORIES.map((slug) => ({
-                  slug,
-                  name: OSS_CATEGORY_LABELS[slug],
-                  hint: OSS_CATEGORY_HINTS[slug],
-                })),
-              ),
-            },
-            { role: 'user', content: ossUserPrompt(repos) },
-          ],
-          true,
+          ossSystemPrompt(
+            OSS_CATEGORIES.map((slug) => ({
+              slug,
+              name: OSS_CATEGORY_LABELS[slug],
+              hint: OSS_CATEGORY_HINTS[slug],
+            })),
+          ),
+          ossUserPrompt(repos),
         );
         const parsed = OssJson.parse(parseModelJson(value));
         const byIndex = new Map(parsed.projects.map((project) => [project.id - 1, project]));
@@ -572,13 +473,8 @@ export function createLlm(config: LlmConfig) {
 
     embed(itemId: number | null, text: string): Promise<number[]> {
       return track('embed', config.embeddingModel, itemId, async () => {
-        const response = await client.embeddings.create({
-          model: config.embeddingModel,
-          input: text,
-        });
-        const vector = response.data[0]?.embedding;
-        if (!vector) throw new Error('向量接口没有返回结果');
-        return { value: vector, usage: { prompt_tokens: response.usage?.prompt_tokens } };
+        const { value, usage } = await config.embed(config.embeddingModel, text);
+        return { value, usage };
       });
     },
   };

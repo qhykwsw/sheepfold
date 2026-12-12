@@ -1,11 +1,5 @@
 import { createDb, interruptRunningRuns, recordLlmCall, requireEnv } from '@sheepfold/db';
-import {
-  createLlm,
-  gatewayKeyFile,
-  gatewayModels,
-  readGatewayKey,
-  requireGatewayKey,
-} from '@sheepfold/llm';
+import { chatgptFile, gatewayKeyFile, llmFromEnv } from '@sheepfold/llm';
 import { pruneSchedules, SCHEDULES, startQueue } from '@sheepfold/queue';
 import { createHostThrottle } from '@sheepfold/sources';
 import { pino } from 'pino';
@@ -32,19 +26,15 @@ const boss = await startQueue(databaseUrl, 'worker', (error) =>
   logger.error({ err: error }, '任务队列出错'),
 );
 
-const llm = (await readGatewayKey())
-  ? createLlm({
-      baseURL: requireEnv('LLM_BASE_URL'),
-      apiKey: () => requireGatewayKey(),
-      ...gatewayModels(),
-      onCall: (call) =>
-        recordLlmCall(db, call).catch((err: unknown) => logger.error({ err }, 'LLM 调用记录失败')),
-    })
-  : null;
-if (!llm) {
+const llm = await llmFromEnv((call) =>
+  recordLlmCall(db, call).catch((err: unknown) => logger.error({ err }, 'LLM 调用记录失败')),
+);
+if (llm) {
+  logger.info({ chatgpt: Boolean(chatgptFile()), model: llm.chatModel }, 'LLM 已配置');
+} else {
   logger.warn(
     { keyFile: gatewayKeyFile() },
-    '没有 LLM 网关密钥（密钥文件没配、不存在或为空，也没设 LLM_API_KEY），条目只做正文提取，不做分析、翻译、向量化和聚合',
+    '没有配 LLM（没登录 ChatGPT，也没有网关密钥），条目只做正文提取，不做分析、翻译、向量化和聚合',
   );
 }
 

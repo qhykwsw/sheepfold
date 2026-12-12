@@ -14,7 +14,7 @@ import {
 } from '@sheepfold/db';
 import { runMigrations } from '@sheepfold/db/migrate';
 import type { FetchedItem, ItemAnalysis, SourceSeed } from '@sheepfold/domain';
-import { LlmGatewayError } from '@sheepfold/llm';
+import { LlmGatewayError, LlmQuotaError } from '@sheepfold/llm';
 import { eq, sql } from 'drizzle-orm';
 import { pino } from 'pino';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -274,6 +274,18 @@ describe('条目处理流程', () => {
     expect(await runEnrich(d, id)).toBe('retry');
     expect(await runEnrich(d, id)).toBe('failed');
     expect(await stageOf(id)).toMatchObject({ stage: 'failed', failedStage: 'enrich' });
+  });
+
+  it('套餐额度用完时条目一直留着等，过了 24 小时也不计数', async () => {
+    const id = await addItem('lab');
+    const d = {
+      ...deps({ analyzeItem: vi.fn(async () => Promise.reject(new LlmQuotaError())) }),
+      now: () => new Date(now.getTime() + 5 * 24 * 3_600_000),
+    };
+    await runExtract(d, id);
+
+    for (let attempt = 0; attempt < 4; attempt++) expect(await runEnrich(d, id)).toBe('deferred');
+    expect(await stageOf(id)).toMatchObject({ stage: 'enrich', attempts: 0 });
   });
 
   it('历史存档直接跳过；派发时不重复认领', async () => {

@@ -12,6 +12,7 @@
     "@sheepfold/domain": "workspace:*",
     "jsonrepair": "catalog:",
     "openai": "catalog:",
+    "openid-client": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

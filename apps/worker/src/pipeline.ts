@@ -24,7 +24,7 @@ import {
   type ItemAnalysis,
   type KnownGame,
 } from '@sheepfold/domain';
-import { ANALYZE_MAX_CHARS, LlmGatewayError, type Llm } from '@sheepfold/llm';
+import { ANALYZE_MAX_CHARS, LlmGatewayError, LlmQuotaError, type Llm } from '@sheepfold/llm';
 import { htmlToMarkdown, type ArticleBody } from '@sheepfold/sources';
 import type { Logger } from 'pino';
 
@@ -58,7 +58,10 @@ async function runStage(
     const message = error instanceof Error ? error.message : String(error);
     const now = deps.now?.() ?? new Date();
     const graceEndsAt = row.item.discoveredAt.getTime() + GATEWAY_GRACE_HOURS * 3_600_000;
-    if (error instanceof LlmGatewayError && now.getTime() < graceEndsAt) {
+    if (
+      error instanceof LlmQuotaError ||
+      (error instanceof LlmGatewayError && now.getTime() < graceEndsAt)
+    ) {
       await recordStageDeferral(deps.db, itemId, stage, message, now);
       deps.logger.warn({ itemId, stage, err: error }, 'LLM 网关故障，条目稍后重试');
       return 'deferred';

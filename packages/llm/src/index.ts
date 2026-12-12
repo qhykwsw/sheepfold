@@ -1,7 +1,7 @@
+export { chatgptAccessToken, chatgptFile, chatgptLogin } from './chatgpt';
 export {
   ANALYZE_MAX_CHARS,
   createLlm,
-  gatewayModels,
   type AnalyzeInput,
   type BriefCandidate,
   type BriefDraft,
@@ -14,7 +14,8 @@ export {
   type LlmCallRecord,
   type LlmConfig,
 } from './client';
-export { LlmGatewayError } from './gateway';
+export { llmFromEnv } from './env';
+export { LlmGatewayError, LlmQuotaError } from './gateway';
 export { parseModelJson, QUOTE_RULE } from './json';
 export { gatewayKeyFile, readGatewayKey, requireGatewayKey } from './key';
 export type { PromptDomain } from './prompts';
