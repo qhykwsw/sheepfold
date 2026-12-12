@@ -102,11 +102,10 @@ agent 只能通过运维命令行 `bin/sheepfold` 改动数据，每次运行的
     ],
     "rules": [
       { "rule_set": "geosite-cn", "outbound": "direct" },
-      { "action": "resolve" },
       { "ip_is_private": true, "outbound": "direct" },
-      { "rule_set": "geoip-cn", "outbound": "direct" }
-    ],
-    "final": "proxy"
+      { "rule_set": "geoip-cn", "outbound": "direct" },
+      { "network": ["tcp", "udp"], "outbound": "proxy" }
+    ]
   }
   ```
 
