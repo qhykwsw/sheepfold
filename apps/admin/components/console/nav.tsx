@@ -79,7 +79,7 @@ export function Nav() {
     <>
       <nav
         aria-label="后台导航"
-        className="sticky top-0 z-20 hidden h-svh w-[72px] shrink-0 flex-col items-center gap-1.5 border-r-[2.5px] border-foreground bg-card py-4 md:flex"
+        className="sticky top-0 z-20 hidden h-svh w-[168px] shrink-0 flex-col gap-1.5 border-r-[2.5px] border-foreground bg-card px-3 py-4 md:flex"
       >
         <Link
           href="/"
@@ -89,42 +89,40 @@ export function Nav() {
           <PixelSheep className="w-8" />
         </Link>
         {NAV.map((group, g) => (
-          <div key={group[0]!.key} className="flex flex-col items-center gap-1">
-            {g > 0 ? <span className="rule-dots my-2 h-0.5 w-7" aria-hidden="true" /> : null}
+          <div key={group[0]!.key} className="flex flex-col gap-1">
+            {g > 0 ? <span className="rule-dots mx-3 my-2 h-0.5" aria-hidden="true" /> : null}
             {group.map((item) => {
               const active = isActive(item, pathname);
               const badge = badges[item.key];
-              return (
+              const link = (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-label={badge ? `${item.label}（${badge}）` : item.label}
+                  aria-current={active ? 'page' : undefined}
+                  className={cn(
+                    'flex h-10 items-center gap-2.5 rounded-full px-3 text-sm font-bold whitespace-nowrap transition-colors active:translate-y-px',
+                    active ? 'bg-foreground text-background' : 'hover:bg-brand',
+                  )}
+                >
+                  <span className="relative">
+                    <item.icon className="size-5" strokeWidth={2.25} />
+                    {badge ? (
+                      <span
+                        className={cn(BADGE, '-top-1 -right-1.5', active && 'border-foreground')}
+                      />
+                    ) : null}
+                  </span>
+                  {item.label}
+                </Link>
+              );
+              return badge ? (
                 <Tooltip key={item.key}>
-                  <TooltipTrigger asChild>
-                    <Link
-                      href={item.href}
-                      aria-label={badge ? `${item.label}（${badge}）` : item.label}
-                      aria-current={active ? 'page' : undefined}
-                      className={cn(
-                        'grid size-11 place-items-center rounded-full transition-colors active:translate-y-px',
-                        active ? 'bg-foreground text-background' : 'hover:bg-brand',
-                      )}
-                    >
-                      <span className="relative">
-                        <item.icon className="size-5" strokeWidth={2.25} />
-                        {badge ? (
-                          <span
-                            className={cn(
-                              BADGE,
-                              '-top-1 -right-1.5',
-                              active && 'border-foreground',
-                            )}
-                          />
-                        ) : null}
-                      </span>
-                    </Link>
-                  </TooltipTrigger>
-                  <TooltipContent side="right">
-                    {item.label}
-                    {badge ? `：${badge}` : ''}
-                  </TooltipContent>
+                  <TooltipTrigger asChild>{link}</TooltipTrigger>
+                  <TooltipContent side="right">{badge}</TooltipContent>
                 </Tooltip>
+              ) : (
+                link
               );
             })}
           </div>
