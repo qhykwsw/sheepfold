@@ -2,8 +2,8 @@ export const TOPIC_STATUSES = ['active', 'archived', 'merged'] as const;
 export type TopicStatus = (typeof TOPIC_STATUSES)[number];
 
 export const TOPIC_ASSIGN_DELAY_MINUTES = 30;
-export const TOPIC_CANDIDATE_SIMILARITY = 0.4;
-export const TOPIC_CANDIDATES = 4;
+export const TOPIC_CANDIDATE_SIMILARITY = 0.33;
+export const TOPIC_CANDIDATES = 6;
 export const MAX_TOPICS_PER_EVENT = 2;
 export const TOPIC_BACKFILL_DAYS = 30;
 

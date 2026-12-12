@@ -26,12 +26,17 @@ describe('codex 的启动参数', () => {
   it('给了命令工具时，自己的命令行只读断网，也不联网搜索', () => {
     const args = codexArgs({
       ...input,
-      tool: { name: 'jd', description: '说明', command: '/tmp/run/jd', timeoutSeconds: 180 },
+      tool: {
+        name: 'screen',
+        description: '说明',
+        command: '/tmp/run/screen',
+        timeoutSeconds: 180,
+      },
     });
     expect(args).toContain('read-only');
     expect(args).toContain('web_search="disabled"');
     expect(args.join(' ')).not.toContain('network_access');
-    const server = args.find((arg) => arg.startsWith('mcp_servers.jd='));
+    const server = args.find((arg) => arg.startsWith('mcp_servers.screen='));
     expect(server).toContain('tool_timeout_sec=180');
     expect(server).toContain('env={SHEEPFOLD_AGENT_RUN_ID="7"}');
   });
@@ -48,7 +53,7 @@ it('从事件流里取最后一条发言、执行记录和用量', () => {
       type: 'item.completed',
       item: {
         type: 'mcp_tool_call',
-        tool: 'jd',
+        tool: 'screen',
         arguments: { args: ['status'] },
         result: { content: [{ type: 'text', text: '还剩 2 件' }, { type: 'image' }] },
       },
@@ -59,7 +64,7 @@ it('从事件流里取最后一条发言、执行记录和用量', () => {
   expect(result.lastMessage).toBe('{"outcome": "updated"}');
   expect(result.tokens).toBe(120);
   expect(result.log).toBe(
-    '> 先看看\n$ date\n23:00\n$ jd {"args":["status"]}\n还剩 2 件\n[image]\n>  {"outcome": "updated"} ',
+    '> 先看看\n$ date\n23:00\n$ screen {"args":["status"]}\n还剩 2 件\n[image]\n>  {"outcome": "updated"} ',
   );
 });
 

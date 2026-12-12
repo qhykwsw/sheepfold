@@ -12,8 +12,8 @@ import { CommandError, time, type CommandDeps } from './commands';
 
 export const DEFAULT_REVIEW_HOURS = 48;
 
-const MERGE_SUSPECT_SIMILARITY = 0.75;
-const SPLIT_SUSPECT_SIMILARITY = 0.6;
+const MERGE_SUSPECT_SIMILARITY = 0.73;
+const SPLIT_SUSPECT_SIMILARITY = 0.55;
 const SUSPECT_LIMIT = 40;
 
 export async function eventsReview(deps: CommandDeps, hours: number): Promise<string> {

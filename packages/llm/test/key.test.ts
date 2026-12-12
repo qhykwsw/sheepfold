@@ -4,7 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { gatewayEmbed } from '../src/chat';
+import { gatewayChat } from '../src/chat';
 import { readGatewayKey, requireGatewayKey } from '../src/key';
 
 let dir: string;
@@ -73,10 +73,7 @@ describe('createLlm 的密钥', () => {
         res.setHeader('content-type', 'application/json');
         res.end(
           JSON.stringify({
-            object: 'list',
-            data: [{ object: 'embedding', index: 0, embedding: [0.1] }],
-            model: 'm',
-            usage: { prompt_tokens: 1, total_tokens: 1 },
+            choices: [{ index: 0, message: { role: 'assistant', content: '好' } }],
           }),
         );
       });
@@ -85,14 +82,15 @@ describe('createLlm 的密钥', () => {
     try {
       const { port } = server.address() as AddressInfo;
       const env = { LLM_API_KEY_FILE: file };
-      const embed = gatewayEmbed({
+      const request = { model: 'm', effort: 'none', system: 's', user: 'u', json: false } as const;
+      const chat = gatewayChat({
         baseURL: `http://127.0.0.1:${port}/v1`,
         apiKey: () => requireGatewayKey(env),
       });
       await replaceKey('old-key\n');
-      await embed('m', 'a');
+      await chat(request);
       await replaceKey('new-key\n');
-      await embed('m', 'b');
+      await chat(request);
       expect(seen).toEqual(['Bearer old-key', 'Bearer new-key']);
     } finally {
       await new Promise((resolve) => server.close(resolve));

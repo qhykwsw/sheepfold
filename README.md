@@ -74,7 +74,7 @@ AI 和游戏是两个配置文件，不写死在代码里。关注对象写上�
 
 ## 跑起来
 
-需要一台常驻的 Linux 机器（Docker、Node.js 24、pnpm 12）和一个 OpenAI 兼容的 LLM 接口。
+需要一台常驻的 Linux 机器（Docker、Node.js 24、pnpm 12），加上一个 OpenAI 兼容的 LLM 接口，或者你自己的 ChatGPT 套餐。
 
 ```bash
 git clone https://github.com/qhykwsw/sheepfold.git && cd sheepfold
@@ -93,7 +93,7 @@ pnpm install && pnpm infra:up && pnpm db:migrate && pnpm db:seed && pnpm app:up
 | [配置领域和信源](doc/customize.md) | 领域、关注对象、信源怎么写，同步规则                           |
 | [AGENTS.md](AGENTS.md)             | 用 Claude Code、Codex 这类编程助手改代码时，给它看的结构和约定 |
 
-技术栈：TypeScript · Node.js · Next.js · Fastify · PostgreSQL + pgvector · Drizzle · pg-boss · Tailwind CSS + shadcn/ui · Docker Compose · DeepSeek Harness（agent）。
+技术栈：TypeScript · Node.js · Next.js · Fastify · PostgreSQL + pgvector · Drizzle · pg-boss · Tailwind CSS + shadcn/ui · Docker Compose · Codex（agent）。
 
 ## 许可
 

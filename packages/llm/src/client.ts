@@ -12,7 +12,7 @@ import {
   topicText,
 } from '@sheepfold/domain';
 import { z } from 'zod';
-import type { Chat, Embed, Usage } from './chat';
+import { EMBEDDING_MODEL, type Chat, type Embed, type Usage } from './chat';
 import { asGatewayError } from './gateway';
 import { parseModelJson } from './json';
 import {
@@ -50,7 +50,6 @@ export interface LlmConfig {
   // 简报是前台的门面，量又小，可以单独用好一点的模型
   briefModel: string;
   embed: Embed;
-  embeddingModel: string;
   onCall?: (call: LlmCallRecord) => void | Promise<void>;
 }
 
@@ -89,6 +88,29 @@ const GameJson = z.object({
 });
 
 const MAX_ITEM_GAMES = 8;
+
+// 交给支持 JSON Schema 的接口照着写；解析仍走上面宽松的定义，兼容不支持的接口
+function analysisSchema(domainSlugs: readonly string[]) {
+  return z.toJSONSchema(
+    z.strictObject({
+      language: z.string(),
+      title_zh: z.string(),
+      summary_zh: z.string(),
+      key_points: z.array(z.string()),
+      domains: z.array(z.enum(domainSlugs)),
+      importance: z.number(),
+      importance_reason: z.string(),
+      games: z.array(
+        z.strictObject({
+          name: z.string(),
+          name_zh: z.string().nullable(),
+          steam_appid: z.number().nullable(),
+          main: z.boolean(),
+        }),
+      ),
+    }),
+  );
+}
 
 function mainFlag(value: unknown): boolean | null {
   if (value === true || value === 'true' || value === 1) return true;
@@ -272,20 +294,16 @@ export function createLlm(config: LlmConfig) {
 
     analyzeItem(input: AnalyzeInput): Promise<ItemAnalysis> {
       return track('analyze', config.chatModel, input.itemId, async () => {
-        const { value, usage } = await chat(
-          analyzeSystemPrompt(input.domains),
-          analyzeUserPrompt({
-            ...input,
-            text: input.text.slice(0, ANALYZE_MAX_CHARS),
-          }),
-        );
-        return {
-          value: parseAnalysis(
-            value,
-            input.domains.map((d) => d.slug),
-          ),
-          usage,
-        };
+        const slugs = input.domains.map((d) => d.slug);
+        const { value, usage } = await config.chat({
+          model: config.chatModel,
+          effort: 'none',
+          system: analyzeSystemPrompt(input.domains),
+          user: analyzeUserPrompt({ ...input, text: input.text.slice(0, ANALYZE_MAX_CHARS) }),
+          json: true,
+          schema: analysisSchema(slugs),
+        });
+        return { value: parseAnalysis(value, slugs), usage };
       });
     },
 
@@ -472,8 +490,8 @@ export function createLlm(config: LlmConfig) {
     },
 
     embed(itemId: number | null, text: string): Promise<number[]> {
-      return track('embed', config.embeddingModel, itemId, async () => {
-        const { value, usage } = await config.embed(config.embeddingModel, text);
+      return track('embed', EMBEDDING_MODEL, itemId, async () => {
+        const { value, usage } = await config.embed(text);
         return { value, usage };
       });
     },

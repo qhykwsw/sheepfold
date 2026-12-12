@@ -10,6 +10,8 @@ export interface ChatRequest {
   system: string;
   user: string;
   json: boolean;
+  // 字段多、容易写坏的输出给出 JSON Schema，支持的接口会保证照着写
+  schema?: Record<string, unknown> | undefined;
 }
 
 export interface Usage {
@@ -18,7 +20,7 @@ export interface Usage {
 }
 
 export type Chat = (request: ChatRequest) => Promise<{ value: string; usage: Usage }>;
-export type Embed = (model: string, text: string) => Promise<{ value: number[]; usage: Usage }>;
+export type Embed = (text: string) => Promise<{ value: number[]; usage: Usage }>;
 
 const TIMEOUT_MS = 120_000;
 // 额度用完后隔这么久才再试一次，免得每条资讯都去碰一次壁
@@ -83,7 +85,7 @@ export function chatgptChat(config: {
   });
   let pausedUntil = 0;
 
-  async function request({ model, effort, system, user, json }: ChatRequest) {
+  async function request({ model, effort, system, user, json, schema }: ChatRequest) {
     const stream = await client.responses.create({
       model,
       // json_object 要求 input 里出现 JSON 字样，写在 instructions 里不算，所以系统提示词也放进 input
@@ -92,7 +94,15 @@ export function chatgptChat(config: {
         { role: 'user', content: user },
       ],
       reasoning: { effort },
-      ...(json ? { text: { format: { type: 'json_object' as const } } } : {}),
+      ...(json
+        ? {
+            text: {
+              format: schema
+                ? { type: 'json_schema' as const, name: 'output', strict: true, schema }
+                : { type: 'json_object' as const },
+            },
+          }
+        : {}),
       store: false,
       stream: true,
     });
@@ -130,10 +140,18 @@ export function chatgptChat(config: {
   };
 }
 
-export function gatewayEmbed(config: { baseURL: string; apiKey: ApiKey }): Embed {
-  const client = openai(config);
-  return async (model, text) => {
-    const response = await client.embeddings.create({ model, input: text });
+// 相似度门槛都是按这个模型调的（CANDIDATE_EVENT_SIMILARITY、TOPIC_CANDIDATE_SIMILARITY 等），
+// 换模型要重调它们，并重算库里全部向量；compose.yaml 的 embeddings 服务跑的就是它
+export const EMBEDDING_MODEL = 'Qwen3-Embedding-0.6B';
+
+export function localEmbed(baseURL: string): Embed {
+  const client = openai({ baseURL, apiKey: 'none' });
+  return async (text) => {
+    const response = await client.embeddings.create({
+      model: EMBEDDING_MODEL,
+      input: text,
+      encoding_format: 'float',
+    });
     const vector = response.data[0]?.embedding;
     if (!vector) throw new Error('向量接口没有返回结果');
     return {

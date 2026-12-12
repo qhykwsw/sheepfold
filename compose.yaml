@@ -9,14 +9,16 @@ x-app-env: &app-env
   SEC_CONTACT_EMAIL: ${SEC_CONTACT_EMAIL:-}
   HTTP_PROXY: ${SHEEPFOLD_HTTP_PROXY:-}
   HTTPS_PROXY: ${SHEEPFOLD_HTTP_PROXY:-}
-  NO_PROXY: localhost,127.0.0.1,postgres,rsshub,we-mp-rss${SHEEPFOLD_NO_PROXY:+,}${SHEEPFOLD_NO_PROXY:-}
+  NO_PROXY: localhost,127.0.0.1,postgres,rsshub,we-mp-rss,embeddings${SHEEPFOLD_NO_PROXY:+,}${SHEEPFOLD_NO_PROXY:-}
 
 x-llm-env: &llm-env
   LLM_BASE_URL: ${LLM_BASE_URL:-}
   LLM_API_KEY_FILE: /run/llm-key/key
   LLM_API_KEY: ${LLM_API_KEY:-}
-  LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-deepseek-flash}
-  LLM_EMBEDDING_MODEL: ${LLM_EMBEDDING_MODEL:-text-embedding-v4}
+  LLM_CHATGPT_FILE: ${LLM_CHATGPT_FILE:+/run/llm-key/chatgpt.json}
+  LLM_CHAT_MODEL: ${LLM_CHAT_MODEL:-}
+  LLM_BRIEF_MODEL: ${LLM_BRIEF_MODEL:-}
+  EMBEDDING_BASE_URL: http://embeddings/v1
 
 services:
   postgres:
@@ -55,6 +57,21 @@ services:
       - ./docker/sing-box/outbound.json:/etc/sing-box/outbound.json:ro
     ports:
       - '127.0.0.1:2080:2080'
+
+  # 向量模型跑在本机，约占 2.5 GB 内存，第一次启动要下载 1.2 GB；换模型要重调相似度门槛、重算全部向量
+  embeddings:
+    image: ghcr.io/huggingface/text-embeddings-inference@sha256:83cf30c2b32dcea10a2f09f51ee6728c10b7d25195cbe4927b8baa3d50c32024
+    restart: unless-stopped
+    # 批量设小：默认值按大批量预热，没有显卡时几分钟都起不来
+    command:
+      - --model-id=Qwen/Qwen3-Embedding-0.6B
+      - --revision=97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+      - --auto-truncate
+      - --max-batch-tokens=1024
+    ports:
+      - '127.0.0.1:8090:80'
+    volumes:
+      - embedding-models:/data
 
   # 带浏览器的镜像：B 站排行等路由要用浏览器先取 Cookie 才拿得到数据，普通镜像会报 Playwright 找不到浏览器
   rsshub:
@@ -128,16 +145,17 @@ services:
       DEMO_RETENTION_DAYS: ${DEMO_RETENTION_DAYS:-60}
       SHEEPFOLD_FULL_TEXT: ${SHEEPFOLD_FULL_TEXT:-1}
     volumes:
-      # 挂整个目录：轮换工具 rename 替换 key 文件，单文件挂载看不到新文件；不自动建目录，免得以 root 建出轮换工具写不进的目录
+      # 挂整个目录：密钥和 ChatGPT 登录文件都是 rename 替换的，单文件挂载看不到新文件；要能写，刷新后的令牌得存回去。
+      # 不自动建目录，免得以 root 建出宿主机上写不进的目录
       - type: bind
         source: ${LLM_KEY_DIR:-./.secrets/llm}
         target: /run/llm-key
-        read_only: true
         bind: { create_host_path: false }
     stop_grace_period: 40s
     depends_on:
       migrate: { condition: service_completed_successfully }
       rsshub: { condition: service_started }
+      embeddings: { condition: service_started }
       proxy: { condition: service_started }
 
   admin:
@@ -182,4 +200,5 @@ services:
 
 volumes:
   postgres-data:
+  embedding-models:
   we-mp-rss-data:

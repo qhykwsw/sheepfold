@@ -8,15 +8,15 @@
 
 ## 结构
 
-- `apps/worker`：日常处理流程，pg-boss 调度。入口 `src/main.ts` 只连库和队列，任务和定时按组注册在 `src/jobs/`。条目经取正文 → 分析与翻译 → 向量化（`src/pipeline.ts`），再归入事件、重算讨论度、生成每日简报（`src/events.ts`）、归入话题（`src/topics.ts`）；专栏各在自己的文件里。配了 `DEMO_DATABASE_URL` 时把展示用的数据推到演示库（`src/demo.ts`）。条目在某个阶段失败后留在原阶段等重新投递；条目自身的问题满 `MAX_ITEM_ATTEMPTS` 次标为失败，LLM 网关故障（`LlmGatewayError`）不计次数。
+- `apps/worker`：日常处理流程，pg-boss 调度。入口 `src/main.ts` 只连库和队列，任务和定时按组注册在 `src/jobs/`。条目经取正文 → 分析与翻译 → 向量化（`src/pipeline.ts`），再归入事件、重算讨论度、生成每日简报（`src/events.ts`）、归入话题（`src/topics.ts`）；专栏各在自己的文件里。配了 `DEMO_DATABASE_URL` 时把展示用的数据推到演示库（`src/demo.ts`）。条目在某个阶段失败后留在原阶段等重新投递；条目自身的问题满 `MAX_ITEM_ATTEMPTS` 次标为失败，LLM 网关故障（`LlmGatewayError`）不计次数，套餐额度用完（`LlmQuotaError`）一直等到重置。
 - `apps/web`：前台，Next.js。`apps/admin`：后台，Next.js，只监听 127.0.0.1。修改前先读 `node_modules/next/dist/docs/`，这个 Next.js 版本的 API 可能和训练数据不同。
 - `apps/api`：匿名只读的 REST 接口（`/api/*`）和 MCP 服务（`POST /mcp`，Streamable HTTP，无状态），Fastify，按 IP 限流；两者共用 `src/queries.ts`，能力和前台板块对应，各专栏的查询和工具写在各自的文件里，经 `createMcpServer` 的 `extend` 注册。返回的前台链接用 domain 的 `paths.ts`。
-- `apps/agent-runner`：在运行机上常驻（systemd 用户服务），用 DeepSeek Harness（dsh）执行 agent 任务。`src/cli.ts` 是运维命令行 `bin/sheepfold`，agent 只能通过它改动线上数据；各组命令按组分文件，共用的依赖和留痕在 `commands.ts`。每种任务的时限是 domain 的 `AGENT_TIMEOUT_MINUTES`，一次运行的配额在 `src/limits.ts`。每次运行用临时的 `DSH_HOME` 和一份覆盖配置（`src/dsh.ts`）；dsh 会读启动目录下的 `.env`，所以 agent 不在项目目录里跑：多数任务在一个空的临时目录里跑，提示词里的 `bin/sheepfold` 写绝对路径，修代码信源在 `.worktrees/` 里建 worktree。新加任务照这两种方式之一来，给 agent 用的环境变量不要以 `DSH_` 开头。
+- `apps/agent-runner`：在运行机上常驻（systemd 用户服务），用 Codex CLI 执行 agent 任务。`src/cli.ts` 是运维命令行 `bin/sheepfold`，agent 只能通过它改动线上数据；各组命令按组分文件，共用的依赖和留痕在 `commands.ts`。每种任务的时限是 domain 的 `AGENT_TIMEOUT_MINUTES`，各任务用哪个模型、多深的推理在 `src/models.ts`。多数任务在一个空的临时目录里跑，提示词里的 `bin/sheepfold` 写绝对路径；修代码信源在 `.worktrees/` 里建 worktree。新加任务照这两种方式之一来。只让 agent 用一个命令行程序时传执行器的 `tool`（`src/codex.ts`）：它在沙箱外执行、输出里的截图直接附给模型，agent 自己的命令行则只读断网。
 - `packages/domain`：领域类型与规则，其他包都从这里取类型。前台页面的地址在 `src/paths.ts`。
 - `packages/sources`：按信源配置抓取并清洗条目；声明式配置表达不了的信源在 `src/adapters/` 写代码适配器；专栏数据的抓取在 `src/columns/`。
 - `packages/db`：Drizzle schema、迁移和查询。改 `src/schema.ts` 后运行 `pnpm db:generate` 生成迁移，迁移文件一起提交。`src/seed.ts` 把配置同步进数据库：有 `private/config/` 时读它，没有时读 `config/`。
 - `packages/queue`：队列名、任务载荷，以及定时任务的唯一来源 `SCHEDULES`（`src/schedules.ts`）：worker 和 agent-runner 按它注册、启动时撤掉这次没注册的旧定时，后台和前台写的更新周期也从它取（前台引 `@sheepfold/queue/schedules`，不带 pg-boss）。
-- `packages/llm`：LLM 网关（任何 OpenAI 兼容接口）的客户端与提示词。模型取 `.env` 的 `LLM_CHAT_MODEL`、`LLM_EMBEDDING_MODEL`，默认值在 `gatewayModels`（向量的维度要和 `packages/db/src/schema.ts` 的 `EMBEDDING_DIMENSIONS` 一致）。密钥用 `readGatewayKey`/`requireGatewayKey` 取，每次调用都重新取；密钥不写进仓库、日志和命令行参数。和请求内容无关的失败由客户端换成 `LlmGatewayError` 抛出（`src/gateway.ts`）。模型输出的 JSON 一律用 `parseModelJson` 解析；要求输出中文 JSON 的提示词带上 `QUOTE_RULE`。联网搜索和读网页的客户端在 `src/web.ts`，只给 agent 经 `bin/sheepfold web search`、`web fetch` 使用。
+- `packages/llm`：模型的客户端与提示词，入口是 `llmFromEnv`。对话有两种接法（`src/chat.ts`）：自己的 ChatGPT 套餐额度（`src/chatgpt.ts` 登录和刷新令牌），或任何 OpenAI 兼容的接口；默认模型在 `src/env.ts`。向量模型固定是本机的 `EMBEDDING_MODEL`，相似度门槛都按它调，换模型要重调门槛并重算全部向量。密钥和令牌每次调用都重新取，不写进仓库、日志和命令行参数。和请求内容无关的失败抛 `LlmGatewayError`，其中套餐额度用完是 `LlmQuotaError`（`src/gateway.ts`）。模型输出的 JSON 一律用 `parseModelJson` 解析；要求输出中文 JSON 的提示词带上 `QUOTE_RULE`，字段多的另给 JSON Schema。
 - `packages/ui`：shadcn 组件源码和两边共用的主题、标识、切换组，前台与后台共用。
 - `config/`：领域、关注对象与信源的配置样例，字段见 `packages/domain/src/config.ts`、`entity.ts`、`source.ts`；`major-studios.yaml` 是区分独立游戏和大厂游戏的名单。
 - `private/`：TapTap 的抓取和配件行情的取价在里面。公开代码只经两个接缝用它：`apps/worker/src/private.ts`、`apps/agent-runner/src/private.ts`，各定接口、启动时按路径载入；它要用的公开代码也只从这两个文件取，不进包清单和锁文件。没有它时公开仓库照样能装、能构建、能过检查（CI 就是这样），只是没有 TapTap 的数据和配件价格。

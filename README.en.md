@@ -74,7 +74,7 @@ AI and games are two config files, not code. List an entity's accounts (X, Huggi
 
 ## Run it
 
-You need an always-on Linux machine (Docker, Node.js 24, pnpm 12) and an OpenAI-compatible LLM API.
+You need an always-on Linux machine (Docker, Node.js 24, pnpm 12) plus either an OpenAI-compatible LLM API or your own ChatGPT plan.
 
 ```bash
 git clone https://github.com/qhykwsw/sheepfold.git && cd sheepfold
@@ -93,7 +93,7 @@ The site is at http://127.0.0.1:3000 and the admin console at http://127.0.0.1:3
 | [Configuring domains and sources](doc/customize.md) | How to write domains, entities and sources, and how syncing works             |
 | [AGENTS.md](AGENTS.md)                              | Structure and conventions for coding agents such as Claude Code and Codex     |
 
-The docs are in Chinese. Stack: TypeScript · Node.js · Next.js · Fastify · PostgreSQL + pgvector · Drizzle · pg-boss · Tailwind CSS + shadcn/ui · Docker Compose · DeepSeek Harness (agent).
+The docs are in Chinese. Stack: TypeScript · Node.js · Next.js · Fastify · PostgreSQL + pgvector · Drizzle · pg-boss · Tailwind CSS + shadcn/ui · Docker Compose · Codex (agent).
 
 ## License
 

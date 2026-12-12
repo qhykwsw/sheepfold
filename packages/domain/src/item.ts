@@ -64,7 +64,8 @@ export function isFeedExcerpt(input: {
   return !/[。！？!?.」』”"）)】》]$/u.test(text);
 }
 
-export const IMPORTANT_THRESHOLD = 70;
+// 按 GPT-6 Luna 的打分定：达到它的约占一成
+export const IMPORTANT_THRESHOLD = 65;
 
 export const ItemAnalysis = z.object({
   language: z.string().min(2).max(8),

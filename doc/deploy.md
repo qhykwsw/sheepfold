@@ -12,7 +12,7 @@ git clone https://github.com/qhykwsw/sheepfold.git && cd sheepfold
 cp .env.example .env
 ```
 
-在 `.env` 里填 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_CHAT_MODEL`、`LLM_EMBEDDING_MODEL`，以及必填的 `WEMP_SECRET_KEY`（`openssl rand -hex 32` 生成）。其余变量的用途写在 `.env.example` 的注释里。
+在 `.env` 里填必填的 `WEMP_SECRET_KEY`（`openssl rand -hex 32` 生成），再选一种对话模型的接法：填 `LLM_BASE_URL`、`LLM_API_KEY`、`LLM_CHAT_MODEL` 用任何 OpenAI 兼容的接口，或者用自己的 ChatGPT 套餐额度，见下面的「ChatGPT 套餐额度」。向量模型跑在本机，约占 2.5 GB 内存，第一次启动时下载。其余变量的用途写在 `.env.example` 的注释里。
 
 抓取代理的出站配置不进仓库，要自己放一份。没有代理节点时写一个直连的出站：
 
@@ -49,7 +49,6 @@ pnpm app:up       # 常驻运行 worker、前台、后台和接口
 | 开源项目            | 填 `GITHUB_TOKEN`（只勾公开仓库只读的细粒度令牌），留空则开源项目专栏不更新                                                       |
 | 游戏封面图          | 填 `RAWG_API_KEY`，没有 Steam 头图的游戏到 RAWG 找封面                                                                            |
 | agent               | 见下面的「agent」                                                                                                                 |
-| AI 比赛联网收录     | 先装好 agent，再填 `WEB_TOOLS_BASE_URL`（联网搜索和读网页接口的地址），agent 每天联网收录不在固定平台上的比赛                     |
 | 抓取代理            | 见下面的「抓取代理」                                                                                                              |
 
 开源的部分不含配件行情的取价、TapTap 的小游戏榜和手游收入的估算：配件行情只有型号没有价格，小游戏只有微信、抖音的榜单，手游收入榜只有 App Store 的畅销榜名次。
@@ -69,13 +68,22 @@ pnpm app:up       # 常驻运行 worker、前台、后台和接口
 - 关注对象写了公众号名称、没写 `feedId` 时，worker 每天按名称搜索并订阅，订阅成功后自动生成信源。公众平台的搜索会限频，新增公众号时放慢节奏。
 - 要暂停公众号采集，在 `.env` 设 `WECHAT_REFRESH_PAUSED_UNTIL`（如 `2026-12-31T00:00:00+08:00`）并执行 `pnpm app:up`。
 
+## ChatGPT 套餐额度
+
+对话模型可以用自己 ChatGPT 套餐的额度，走 OpenAI 官方的 [Sign in with ChatGPT](https://developers.openai.com/siwc/token-sharing-open-source)，和 Codex 共用一份额度。
+
+1. 在 `.env` 里把 `LLM_KEY_DIR` 设成一个只有自己能读的目录，`LLM_CHATGPT_FILE` 设成这个目录里的 `chatgpt.json`，都写绝对路径。
+2. 运行 `bin/sheepfold llm login`，在浏览器里打开它给的地址，允许使用套餐额度。授权后浏览器回到运行命令那台机器的 1455 端口；在别的机器上开浏览器时，先在那台机器上 `ssh -L 1455:127.0.0.1:1455 <运行机>`。
+3. `pnpm app:up`。
+
+令牌每小时自动刷新，30 天没刷新过就要重新登录。额度用完时条目停在原地，重置后接着处理；给它设每周上限在 ChatGPT 的 Settings → Usage。
+
 ## agent
 
-修失效的信源、巡检事件、维护话题、写趋势解读、收录 AI 比赛都由 agent 完成，它在宿主机上作为 systemd 用户服务运行，用 DeepSeek Harness（dsh）执行任务。
+修失效的信源、巡检事件、维护话题、写趋势解读、收录 AI 比赛都由 agent 完成，它在宿主机上作为 systemd 用户服务运行，用 Codex CLI 执行任务，联网搜索也用它自带的。
 
-1. 装好 zsh 和 dsh：`npm install -g @deepseek-ai/dsh@0.2.2-rc.5`。
-2. `.env` 的 `AGENT_BASE_URL` 填 Anthropic Messages 兼容接口的根地址（DeepSeek 官方是 `https://api.deepseek.com/anthropic`），模型默认用 `LLM_CHAT_MODEL`，要单独指定就设 `AGENT_MODEL`。
-3. `loginctl enable-linger`，然后 `pnpm agent:install`。之后 `pnpm agent:restart` 重启，`pnpm agent:logs` 看日志。
+1. 装好 zsh 和 Codex CLI，运行 `codex login`。agent 和你自己开的 Codex 共用一份额度；各任务用哪个模型在 `apps/agent-runner/src/models.ts`。
+2. `loginctl enable-linger`，然后 `pnpm agent:install`。之后 `pnpm agent:restart` 重启，`pnpm agent:logs` 看日志。
 
 agent 只能通过运维命令行 `bin/sheepfold` 改动数据，每次运行的汇报和改动都在后台的 Agent 记录里。手动跑一次：`bin/sheepfold agent run <任务>`，任务名见 `bin/sheepfold --help`。修代码信源时，agent 在 `.worktrees/` 里改代码，校验通过后合并、推送主分支并重建 worker，所以运行机要有推送权限。
 

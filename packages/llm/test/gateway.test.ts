@@ -1,6 +1,6 @@
 import { APIConnectionError, APIConnectionTimeoutError } from 'openai';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { gatewayChat, gatewayEmbed } from '../src/chat';
+import { gatewayChat, localEmbed } from '../src/chat';
 import { createLlm, type LlmCallRecord } from '../src/client';
 import { isGatewayFailureMessage } from '@sheepfold/domain';
 import { asGatewayError, LlmGatewayError } from '../src/gateway';
@@ -25,8 +25,7 @@ function llm(apiKey: string | (() => Promise<string>) = 'test-key') {
     chat: gatewayChat(gateway),
     chatModel: 'chat',
     briefModel: 'chat',
-    embed: gatewayEmbed(gateway),
-    embeddingModel: 'embedding',
+    embed: localEmbed(gateway.baseURL),
     onCall: (call) => void calls.push(call),
   });
   return { client, calls };
@@ -57,17 +56,17 @@ describe('LLM 网关故障', () => {
   ])('网关返回 %i 时抛 LlmGatewayError，调用记录里带原因', async (status, body, reason) => {
     gatewayReplies(status, body);
     const { client, calls } = llm();
-    const error = await client.embed(1, '文本').catch((e: unknown) => e);
+    const error = await analyze(client).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(LlmGatewayError);
     expect((error as Error).message).toContain(reason);
-    expect(calls).toMatchObject([{ purpose: 'embed', status: 'failed' }]);
+    expect(calls).toMatchObject([{ purpose: 'analyze', status: 'failed' }]);
     expect(calls[0]!.error).toContain(reason);
   });
 
   it('取不到密钥时不发请求，算网关故障', async () => {
     const fetch = gatewayReplies(200, {});
     const { client } = llm(() => Promise.reject(new Error('没有 LLM 网关密钥：key 不存在或为空')));
-    const error = await client.embed(1, '文本').catch((e: unknown) => e);
+    const error = await analyze(client).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(LlmGatewayError);
     expect((error as Error).message).toContain('没有 LLM 网关密钥');
     expect(fetch).not.toHaveBeenCalled();

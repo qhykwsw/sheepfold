@@ -1,4 +1,4 @@
-import { chatgptChat, gatewayChat, gatewayEmbed, type Chat } from './chat';
+import { chatgptChat, gatewayChat, localEmbed, type Chat } from './chat';
 import { chatgptAccessToken, chatgptFile } from './chatgpt';
 import { createLlm, type Llm, type LlmConfig } from './client';
 import { readGatewayKey, requireGatewayKey } from './key';
@@ -36,17 +36,11 @@ export async function llmFromEnv(
 ): Promise<Llm | null> {
   const source = await chatFromEnv(env);
   if (!source) return null;
-  const embeddingUrl = env.LLM_EMBEDDING_BASE_URL;
   return createLlm({
     chat: source.chat,
     chatModel: env.LLM_CHAT_MODEL || source.model,
     briefModel: env.LLM_BRIEF_MODEL || source.brief,
-    embed: gatewayEmbed(
-      embeddingUrl
-        ? { baseURL: embeddingUrl, apiKey: env.LLM_EMBEDDING_API_KEY || 'none' }
-        : { baseURL: required(env, 'LLM_BASE_URL'), apiKey: () => requireGatewayKey(env) },
-    ),
-    embeddingModel: env.LLM_EMBEDDING_MODEL || 'text-embedding-v4',
+    embed: localEmbed(required(env, 'EMBEDDING_BASE_URL')),
     ...(onCall ? { onCall } : {}),
   });
 }

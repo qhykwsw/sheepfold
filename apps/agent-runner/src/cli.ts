@@ -1,7 +1,7 @@
 import { createDb, requireEnv } from '@sheepfold/db';
 import { AgentTask, EARNINGS_WINDOW_DAYS, PC_PART_PENDING_REQUEST_LIMIT } from '@sheepfold/domain';
 import { enqueueAgentTask, enqueueEarningsBackfill, startQueue } from '@sheepfold/queue';
-import { createHostThrottle, extractPage, fetchSource } from '@sheepfold/sources';
+import { createHostThrottle, fetchSource } from '@sheepfold/sources';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
