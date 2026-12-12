@@ -59,7 +59,7 @@ services:
 
   # 向量模型跑在本机，约占 2.5 GB 内存，第一次启动要下载 1.2 GB；换模型要重调相似度门槛、重算全部向量
   embeddings:
-    image: ghcr.io/huggingface/text-embeddings-inference@sha256:83cf30c2b32dcea10a2f09f51ee6728c10b7d25195cbe4927b8baa3d50c32024
+    image: ${EMBEDDINGS_IMAGE:-ghcr.io/huggingface/text-embeddings-inference@sha256:83cf30c2b32dcea10a2f09f51ee6728c10b7d25195cbe4927b8baa3d50c32024}
     restart: unless-stopped
     # 批量设小：默认值按大批量预热，没有显卡时几分钟都起不来
     command:
